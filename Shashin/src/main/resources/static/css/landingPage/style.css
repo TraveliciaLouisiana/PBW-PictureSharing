@@ -1,0 +1,192 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+  border: none;
+  font-family: "Quicksand", sans-serif;
+}
+body {
+  background-color: #faf7f2;
+}
+#navbar {
+  width: 100%;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(
+    to bottom,
+    rgba(250, 247, 242, 0.85) 0%,
+    rgba(250, 247, 242, 0.55) 65%,
+    rgba(250, 247, 242, 0.1) 100%
+  );
+  backdrop-filter: blur(20px);
+  top: 0;
+  left: 0;
+  position: sticky;
+  z-index: 50;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  .menu {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    a {
+      text-decoration: none;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #272321;
+    }
+  }
+  .brand {
+    font-size: 2rem;
+    font-weight: 600;
+  }
+}
+
+.CTA {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  cursor: pointer;
+  button {
+    padding-inline: 1rem;
+    padding-block: 0.6rem;
+    border-radius: 1.5rem;
+  }
+  .log-in {
+    background-color: #ffffff;
+    transition: all 0.2s ease-in;
+    a {
+      text-decoration: none;
+      color: #272321;
+      font-size: 1.2rem;
+      font-weight: 600;
+      background-color: transparent;
+    }
+  }
+  .log-in:hover {
+    background-color: transparent;
+  }
+  .sign-up {
+    background-color: #a34a3a;
+    a {
+      text-decoration: none;
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 600;
+      background-color: transparent;
+    }
+  }
+  #CTA_footer {
+    font-size: 1.2rem;
+    padding-inline: 1.2rem;
+  }
+}
+#hero {
+  width: 100%;
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  justify-content: center;
+  align-items: center;
+  h1 {
+    font-size: 5rem;
+    font-weight: 700;
+  }
+  .searchBar {
+    border-radius: 2.6rem;
+    padding-inline: 1rem;
+    display: flex;
+    align-items: center;
+    padding-block: 0.8rem;
+    gap: 8px;
+    background-color: #9e2a2b;
+    width: 800px;
+    height: 80px;
+    i {
+      width: 40px;
+      height: 40px;
+      background: transparent;
+      color: white;
+    }
+    input {
+      width: 100%;
+      height: 100%;
+      background-color: #ffffff;
+      border-radius: 1.8rem;
+      padding-inline: 1rem;
+      padding-block: 0.6rem;
+      border: none;
+      font-size: 1.3rem;
+    }
+  }
+  #CTA_SignUp {
+    margin-top: 1.2rem;
+    background-color: #540b0e;
+    font-size: 1.6rem;
+    font-weight: 600;
+    border-radius: 1.8rem;
+    padding-inline: 1rem;
+    padding-block: 0.8rem;
+    color: white;
+    transition: all 0.25s ease-out;
+  }
+  #CTA_SignUp:hover {
+    background-color: #a34a3a;
+  }
+}
+#feature {
+  width: 100%;
+  height: 100%;
+  padding: 2rem;
+  display: flex;
+  background-color: white;
+  flex-direction: column;
+  gap: 0.5rem;
+  h2 {
+    font-size: 2.5rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+  }
+  h3 {
+    font-size: 1.8rem;
+  }
+  .carousel {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 1rem;
+    .card {
+      width: 300px;
+      height: 400px;
+      border-radius: 1rem;
+      box-shadow:
+        0 4px 8px rgba(0, 0, 0, 0.15),
+        0 10px 24px rgba(0, 0, 0, 0.12);
+      padding: 0.5rem;
+      background-color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      .card_capt {
+        background-color: #ffffff;
+      }
+    }
+  }
+}
+footer {
+  background-color: #e8e1d8;
+  width: 100%;
+  height: 100%;
+  padding: 2rem;
+  h2 {
+    font-size: 4rem;
+  }
+  .left_section {
+    width: 450px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
