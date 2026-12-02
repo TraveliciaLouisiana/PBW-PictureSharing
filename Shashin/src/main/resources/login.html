@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shasin | Login</title>
+
+    <style>
+        :root {
+            --primary : #540B0E;
+            --secondary : #9E2A2B;
+            --background_color : #FAF7F2;
+            --border : #E8E1D8; 
+            --primary_text : #272321;
+        }
+
+        *{
+            pad: 0;
+            margin: 0;
+            font-family: system-ui, -apple-system, sans-serif;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--background_color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .logo {
+            color: #540B0E;
+            font-family: Gerorgia, serif;
+            font-size: 40px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .container{
+            background-color: white;
+            border: 2px solid var(--border);
+            font-size: 20px;
+            padding: 40px;
+            border-radius: 12px;
+        }
+
+        h2 {
+            font-family: system-ui, -apple-system, sans-serif;
+            color: #540B0E;
+            font-weight: bolder;
+            font-size: 25px;
+        }
+
+        form{
+            display: flex;
+            flex-direction: column;
+            gap : 20px
+        }
+
+        label{
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 500px;
+            color: var(--secondary);
+        }
+
+
+        .errors{
+            color: red;
+            font-size: 18px;
+        }
+
+        .submit_button {
+            border-radius: 12px;
+            background-color: var(--primary);
+            color: white;
+            font-weight: bold;
+        }
+
+        input {
+            border-radius: 12px;
+            border: solid black 1px;
+            padding: 10px;
+        }
+
+        a {
+            text-align: center;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1 class="logo">shashin.</h1>
+    <div class="container">
+        <h2>Welcome Back!</h2>
+        <form method="post" action="login">
+            <p th:if="${}==failed" class="errors">Please Check username or password</p>
+            <label>
+                <span class="form_label">Name : </span>
+                <input type="text" name="username">
+            </label>
+    
+            <label>
+                <span class="form_label">Password : </span>
+                <input type="text" name="password">
+            </label>
+            <input type="submit" value="Log In" class="submit_button">
+    
+            <label class="signup">
+                <a href="register.html">Sign Up</a> 
+            </label>
+        </form>
+    </div>
+</body>
+
+</html>
