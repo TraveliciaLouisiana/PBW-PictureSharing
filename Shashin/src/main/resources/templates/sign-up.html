@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shashin | Register</title>
-    <link rel="stylesheet" href="../static/css/sign-upPage/style.css">
+    <link rel="stylesheet" th:href="@{/css/sign-upPage/style.css}">
 </head>
 
 <body>
@@ -13,9 +13,9 @@
 
     <div class="container">
         <h2>Register</h2>
-        <form method="post" action="register">
+        <form method="get" th:action="@{/sign-up}">
             <label>
-                <span class="input_form">Username : </span>
+                <span class=" input_form">Username : </span>
                 <input type="text" placeholder="Enter your username">
             </label>
             <span th:if="${#fields.hasErrors()}" th:errors="*{username}" class="errors">Username Error</span>

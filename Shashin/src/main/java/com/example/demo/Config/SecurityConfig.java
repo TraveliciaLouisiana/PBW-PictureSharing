@@ -12,8 +12,17 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http.authorizeHttpRequests(
-                home -> home.requestMatchers("/", "/sign-up", "/log-in", "/css/**").permitAll().anyRequest()
-                        .authenticated());
+                home -> home.requestMatchers("/", "/sign-up", "/log-in", "/css/**", "/login").permitAll()
+                        .anyRequest()
+                        .authenticated())
+                .formLogin(form -> form
+                        .loginPage("/log-in")
+                        .loginProcessingUrl("/login")
+                        .defaultSuccessUrl("/", true)
+                        .failureUrl("/log-in?error")
+                        .permitAll());
+        ;
         return http.build();
     }
+
 }
