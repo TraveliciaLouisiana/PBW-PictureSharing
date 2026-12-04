@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" th:href="@{css/profilePage/style.css}">
+    <script th:src="@{js/profilePage/script.js}" defer></script>
     <title>Profile</title>
 </head>
 
@@ -24,16 +25,36 @@
             <p class="email">jose@gmail.com</p>
         </div>
 
-        <button class="edit-profile">Edit Profile</button>
+        <button type="button" class="edit-profile" id="edit-profile">Edit Profile</button>
+    </div>
+
+    <div class="profile_detail" id="popup">
+        <div class="popup_content">
+            <h2>Edit Profile</h2>
+            <label>Username</label>
+            <input type="text" name="username">
+
+            <label>Email</label>
+            <input type="text" name="email">
+
+            <button id="close_button" class="button">Cancel</button>
+            <button id="save_changes" class="button">Save Changes</button>
+        </div>
     </div>
 
     <div class="tabs">
-        <a href="#" class="tab active">My Photo</a>
-        <a href="#" class="tab">Saved Photos</a>
+        <a href="#" class="tab active" id="my-photos">My Photo</a>
+        <a href="#" class="tab" id="saved-photos">Saved Photos</a>
     </div>
 
-    <div class="content">
+    <div class="content" id="my-content">
+        <h2>No photos here</h2>
+        <p>Your photos will appear here</p>
+    </div>
 
+      <div class="content" id="saved-content" hidden>
+        <h2>No saved photos here</h2>
+        <p>Your saved photos will appear here</p>
     </div>
 </body>
 
