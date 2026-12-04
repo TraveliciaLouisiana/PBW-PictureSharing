@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shashin | Register</title>
+    <link rel="stylesheet" th:href="@{/css/sign-upPage/style.css}">
+</head>
+
+<body>
+    <h1 class="logo">shashin.</h1>
+
+    <div class="container">
+        <h2>Register</h2>
+        <form method="get" th:action="@{/sign-up}">
+            <label>
+                <span class=" input_form">Username : </span>
+                <input type="text" placeholder="Enter your username">
+            </label>
+            <!-- <span th:if="${#fields.hasErrors()}" th:errors="*{username}" class="errors">Username Error</span> -->
+
+            <label>
+                <span class="input_form">Email : </span>
+                <input type="text" placeholder="Enter your email">
+            </label>
+            <!-- <span th:if="${#fields.hasErrors()}" th:errors="*{email}" class="errors">Email Error</span> -->
+
+            <label>
+                <span class="input_form">Password : </span>
+                <input type="password" placeholder="Enter your password">
+            </label>
+            <!-- <span th:if="${#fields.hasErrors()}" th:errors="*{password}" class="errors">Password Error</span> -->
+
+            <input type="submit" value="Register" class="submit_button">
+            <a th:href="@{/}">Back to explore page</a>
+        </form>
+    </div>
+</body>
+
+</html>
