@@ -30,4 +30,9 @@ public class UserController {
     public String logInPost() {
         return "log-in";
     }
+
+    @GetMapping("/profile")
+    public String profilePage(){
+        return "profile";
+    }
 }

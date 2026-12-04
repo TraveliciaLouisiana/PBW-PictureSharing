@@ -1,0 +1,135 @@
+ :root {
+     --primary: #540B0E;
+     --secondary: #9E2A2B;
+     --background_color: #FAF7F2;
+     --border: #E8E1D8;
+     --primary_text: #272321;
+ }
+
+ * {
+     pad: 0;
+     margin: 0;
+     font-family: system-ui, -apple-system, sans-serif;
+     box-sizing: border-box;
+ }
+
+ body {
+     background-color: var(--background_color);
+     color: var(--primary);
+ }
+
+ a {
+     color: var(--primary);
+     text-decoration: none;
+ }
+
+ .container {
+     padding: 20px;
+     margin: 40px auto;
+ }
+
+ .profile {
+     background-color: white;
+     border: 2px solid var(--border);
+     border-radius: 12px;
+     padding: 30px;
+
+     display: flex;
+     flex-direction: column;
+     align-items: center;
+     gap: 10px;
+ }
+
+ .avatar {
+     width: 100px;
+     height: 100px;
+     border-radius: 50%;
+     background-color: var(--border);
+     color: var(--primary);
+
+     display: flex;
+     justify-content: center;
+     align-items: center;
+
+     font-size: 40px;
+     font-weight: bold;
+ }
+
+ .username,
+ .email {
+     color: var(--primary_text);
+ }
+
+ .edit-profile {
+     background-color: var(--primary);
+     color: white;
+     padding: 20px;
+     border-radius: 12px;
+     border: none;
+     margin-top: 10px;
+     font-weight: bold;
+ }
+
+ .tabs {
+     display: flex;
+     gap: 30px;
+     margin-top: 30px;
+     border-bottom: 1px solid var(--border);
+ }
+
+ .tab {
+     padding: 15px 0;
+     color: #6B625C;
+ }
+
+ .active {
+     color: var(--primary);
+     font-weight: bold;
+     border-bottom: 2px solid var(--primary);
+ }
+
+ .content {
+     text-align: center;
+     padding: 60px 20px;
+ }
+
+ .content p {
+     color: #6B625C;
+     font-size: 14px;
+     margin-top: 10px;
+ }
+
+ #popup {
+     display: none;
+     position: fixed;
+
+     top: 0;
+     left: 0;
+     width: 100%;
+     height: 100%;
+     background-color: rgba(0, 0, 0, 0.5);
+
+     justify-content: center;
+     align-items: center;
+ }
+
+ .popup_content {
+     background-color: var(--background_color);
+     padding: 30px;
+     border-radius: 12px;
+     width: 400px;
+     max-width: 90%;
+
+     display: flex;
+     flex-direction: column;
+     gap: 10px;
+ }
+
+ button {
+     border-radius: 12px;
+     background-color: var(--primary);
+     color: white;
+     font-weight: bold;
+     border: none;
+     font-size: 15px;
+ }
