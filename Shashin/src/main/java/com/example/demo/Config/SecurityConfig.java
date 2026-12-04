@@ -12,7 +12,7 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http.authorizeHttpRequests(
-                home -> home.requestMatchers("/", "/sign-up", "/log-in", "/css/**", "/login").permitAll()
+                home -> home.requestMatchers("/", "/sign-up", "/log-in", "/css/**", "/login", "/profile").permitAll()
                         .anyRequest()
                         .authenticated())
                 .formLogin(form -> form
