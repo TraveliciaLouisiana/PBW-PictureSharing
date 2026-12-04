@@ -2,7 +2,10 @@ package com.example.demo.user;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import com.example.demo.dto.SignUpClass;
 
 @Controller
 public class UserController {
@@ -12,14 +15,11 @@ public class UserController {
     }
 
     @GetMapping("/sign-up")
-    public String signUp() {
+    public String signUp(Model model) {
+        model.addAttribute("signUpForm", new SignUpClass());
         return "sign-up";
     }
-
-    @PostMapping("/sign-up")
-    public String signUpPost() {
-        return "sign-up";
-    }
+    
 
     @GetMapping("/log-in")
     public String logIn() {
@@ -35,4 +35,4 @@ public class UserController {
     public String profilePage(){
         return "profile";
     }
-}
+} 
