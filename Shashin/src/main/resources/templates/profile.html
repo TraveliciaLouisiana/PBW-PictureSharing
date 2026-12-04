@@ -50,9 +50,23 @@
     <div class="content" id="my-content">
         <h2>No photos here</h2>
         <p>Your photos will appear here</p>
+
+        <div class="photo-grid">
+            <div? class="photo-card">
+                <img th:src="@{/images/images.jpeg}">
+                <div class="photo-option">
+                    <button type="button" class="menu-button">...</button>
+                    <div class="dropdown-menu">
+                        <button class="replace-photo">Replace Photo</button>
+                        <button class="delete-photo">Delete Photo</button>
+                    </div>
+                </div>
+                <div class="picture-detail">Nature</div>
+        </div>
+    </div>
     </div>
 
-      <div class="content" id="saved-content" hidden>
+    <div class="content" id="saved-content" hidden>
         <h2>No saved photos here</h2>
         <p>Your saved photos will appear here</p>
     </div>

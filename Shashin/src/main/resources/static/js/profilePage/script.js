@@ -32,3 +32,21 @@ editButton.addEventListener("click", (event) =>{
 closeButton.addEventListener("click", (event) =>{
     popup.style.display = "none"
 });
+
+const menuButtons = document.querySelectorAll(".menu-button");
+
+menuButtons.forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        const menu = button.nextElementSibling;
+
+        if (menu.style.display === "block") {
+            menu.style.display = "none";
+        } else {
+            menu.style.display = "block";
+        }
+
+    });
+
+});

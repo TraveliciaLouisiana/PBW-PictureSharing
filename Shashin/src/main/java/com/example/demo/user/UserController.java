@@ -35,4 +35,9 @@ public class UserController {
     public String profilePage(){
         return "profile";
     }
+
+    @GetMapping ("/admin")
+    public String adminPage(){
+        return "admin";
+    }
 }
