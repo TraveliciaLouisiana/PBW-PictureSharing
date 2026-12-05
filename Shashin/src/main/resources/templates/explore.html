@@ -8,30 +8,41 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
         integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
         crossorigin="anonymous" referrerpolicy="no-referrer">
-    <link rel="stylesheet" href="../static/css/explorePage/style.css">
+    <link rel="stylesheet" th:href="@{/css/explorePage/style.css}">
 </head>
 
 <body>
     <div class="container">
         <aside>
-            <a href=""><i class="fa-regular fa-house"></i></a></i>
-            <a href=""><i class="fa-regular fa-compass"></i></a>
-            <a href><i class="fa-regular fa-square-plus"></i></a>
-            <a href=""><i class="fa-regular fa-bookmark"></i></a>
+            <div class="top-section">
+                <span class="sidebarTitle">Shashin</span>
+                <a th:href="@{/explore}" class="menuTab"><i class="fa-regular fa-house"></i>Home</a></i>
+                <a th:href="@{/search}" class="menuTab"><i class="fa-regular fa-compass"></i>Search</a>
+                <a th:href="@{/upload}" class="menuTab"><i class="fa-regular fa-square-plus"></i>Upload</a>
+                <a th:href="@{/save}" class="menuTab"><i class="fa-regular fa-bookmark"></i>Bookmark</a>
+            </div>
+            <div class="bottom-section">
+                <button type="">Log Out</button>
+            </div>
         </aside>
         <main>
-            <div>
-                <button>All</button>
-                <button>Typography</button>
-                <button>Cars</button>
-                <button>Technology</button>
-                <button>Nature</button>
-                <button>Food</button>
+            <div class="search-section">
+                <input type="text" id="search" placeholder="search image">
+                <div class="quick-filter">
+                    <button>All</button>
+                    <button>Typography</button>
+                    <button>Cars</button>
+                    <button>Technology</button>
+                    <button>Nature</button>
+                    <button>Food</button>
+                    <button>portrait</button>
+                    <button>wallpaper</button>
+                </div>
             </div>
             <section>
                 <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8_GmkHI_CfvbucEvu6OJMJLwtkA1e0zsSpVytazUN0Q&s=10"
                     alt="">
-                <!-- <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhkLu3TppRBNPsBodG1zSZDT9PkNBPiDQZ8ipe2d3ASwj_Fw0TtkeODNx3&s=10"
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhkLu3TppRBNPsBodG1zSZDT9PkNBPiDQZ8ipe2d3ASwj_Fw0TtkeODNx3&s=10"
                     alt="">
                 <img src="https://www.salzburgerland.com/en/wp-content/uploads/2016/10/salzburger-saalachtal-sommer10-1200x1200.jpg"
                     alt="">
@@ -48,10 +59,11 @@
                 <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2nb92ga5PAd5T6IFcQ0C8SK7O1U9XMw3Uj-8xve3u1eHeZMItBQ2xCR0&s=10"
                     alt="">
                 <img src="https://i0.wp.com/www.printmag.com/wp-content/uploads/2026/01/Group-1-3.png?resize=860%2C1024&quality=80&ssl=1"
-                    alt=""> -->
+                    alt="">
             </section>
         </main>
     </div>
+    <script th:src="@{js/explore/script.js}"></script>
 </body>
 
 </html>

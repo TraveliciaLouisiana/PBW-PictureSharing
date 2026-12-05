@@ -10,16 +10,129 @@ body {
 }
 .container {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
+  justify-content: center;
   width: 100%;
-  height: 100vh;
+  min-height: 100vh;
 }
 aside {
-  position: fixed;
+  flex-shrink: 0;
   top: 0;
-  left: 0;
-  width: 260px;
+  position: sticky;
+  width: 300px;
   height: 100vh;
+  background-color: #faf7f2;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem;
+  .top-section {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    flex-grow: 1;
+    .sidebarTitle {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: 6px;
+    }
+    a {
+      text-decoration: none;
+      color: #6b625c;
+      font-size: 1.3rem;
+      display: flex;
+      justify-content: left;
+      align-items: center;
+      gap: 1rem;
+      font-weight: 600;
+      padding: 0.5rem 0.6rem;
+      border-radius: 1rem;
+      transition: all 0.25s ease-out;
+      i {
+        font-size: 1.5rem;
+      }
+    }
+  }
+  .menuTab:hover {
+    background-color: #f2e3e1;
+    color: #540b0e;
+  }
+  .menuTab.active {
+    background-color: #e9d4d2;
+    color: #540b0e;
+  }
+  .bottom-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    flex-grow: 1;
+    button {
+      cursor: pointer;
+    }
+  }
+}
+main {
+  flex-grow: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  .search-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    padding: 1rem;
+    top: 0;
+    width: 100%;
+    position: sticky;
+    background-color: #faf7f2;
+    #search {
+      background-color: #ffffff;
+      border: 1px solid #e8e1d8;
+      height: 40px;
+      border-radius: 1.4rem;
+      padding: 0.8rem;
+    }
+    #search:focus {
+      border: 1px solid #9e2a2b;
+    }
+  }
+  .quick-filter {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    button {
+      cursor: pointer;
+      background-color: transparent;
+      border-radius: 1rem;
+      color: #6b625c;
+      border: 1px solid #e8e1d8;
+      font-weight: 600;
+      height: 36px;
+      text-transform: capitalize;
+      padding: 0.5rem 1rem;
+      transition: all 0.25s ease;
+    }
+    button:hover {
+      background-color: #f2e3e1;
+      color: #540b0e;
+      border: 1px solid #9e2a2b;
+    }
+  }
+  section {
+    padding: 1rem;
+    column-count: 4;
+    column-width: 220px;
+    column-gap: 16px;
+    img {
+      width: 100%;
+      display: block;
+      height: auto;
+      break-inside: auto;
+      border-radius: 1rem;
+      margin-bottom: 1rem;
+    }
+  }
 }
