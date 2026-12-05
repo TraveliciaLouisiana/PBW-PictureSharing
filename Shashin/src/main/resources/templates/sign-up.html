@@ -33,12 +33,17 @@
             <span th:if="${#fields.hasErrors('password')}" th:errors="*{password}" class="errors">Password Error</span>
             <label>
                 <span class="input_form">Confirm Password : </span>
-                <input type="password" placeholder="Enter your password" th:field="*{confirmPass}">
+                <input type="password" placeholder="Enter your password" th:field="*{confirmPassword}">
             </label>
-            <span th:if="${#fields.hasErrors('confirmPass')}">Confirm Password Error</span>
+            <span th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}" class="errors">Confirm
+                Password
+                Error</span>
 
             <input type="submit" value="Register" class="submit_button">
-            <a th:href="@{/}">Back to explore page</a>
+            <div th:if="${#fields.hasGlobalErrors()}" class="errors">
+                <p th:each="err : ${#fields.globalErrors()}" th:text="${err.defaultMessage}"></p>
+            </div>
+            <a th:href="@{/}">Back to landing page</a>
         </form>
     </div>
 </body>

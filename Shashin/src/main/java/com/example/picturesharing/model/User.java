@@ -5,7 +5,7 @@ import lombok.NoArgsConstructor;
 import lombok.Data;
 
 // class ini adalah representasi data pengguna
-@Data // pembuatan getter dan setter 
+@Data // pembuatan getter dan setter
 @NoArgsConstructor // jika butuh new User() tanpa parameter
 @AllArgsConstructor // pembuatan constructor
 public class User {
@@ -13,5 +13,6 @@ public class User {
     private String username;
     private String email;
     private String passwordHash;
+    private String confirmPassword;
     private String role;
 }

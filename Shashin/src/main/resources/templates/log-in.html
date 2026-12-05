@@ -13,8 +13,8 @@
     <h1 class="logo">shashin.</h1>
     <div class="container">
         <h2>Welcome Back!</h2>
-        <form method="get" th:action="@{/login}">
-            <p th:if="${param.error}" class="errors">Please Check username or password</p>
+        <form method="post" th:action="@{/login}" th:object="${logInForm}">
+            <p th:if=" ${param.error}" class="errors">Please Check username or password</p>
             <label>
                 <span class="form_label">Name : </span>
                 <input type="text" name="username">
@@ -30,7 +30,7 @@
                 <a th:href="@{/sign-up}">Sign Up</a>
             </label>
 
-            <a th:href="@{/}">Back to explore page</a>
+            <a th:href="@{/}">Back to landing page</a>
         </form>
     </div>
 </body>
