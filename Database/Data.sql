@@ -1,15 +1,24 @@
 CREATE DATABASE TubesPBW;
-
 -- check database
 SELECT datname
 FROM pg_database
 ORDER BY datname;
+DROP TABLE IF EXISTS users;
+DROP TABLE IF EXISTS pengguna;
+DROP TABLE IF EXISTS admin;
+DROP TABLE IF EXISTS gambar;
+DROP TABLE IF EXISTS tag;
+DROP TABLE IF EXISTS tag_mapping;
+DROP TABLE IF EXISTS collection;
+DROP TABLE IF EXISTS laporan;
+DROP TABLE IF EXISTS log_laporan;
+DROP TABLE IF EXISTS collection_gambar;
 
 CREATE TABLE users (
     id_user INTEGER not null GENERATED ALWAYS AS IDENTITY,
-    name varchar(100) not null,
+    username varchar(100) not null,
     email varchar(255) not null,
-    pass varchar(255) not null,
+    password_hash varchar(255) not null,
     constraint pk_user PRIMARY KEY (id_user),
     CONSTRAINT users_email_unique UNIQUE (email)
 );
