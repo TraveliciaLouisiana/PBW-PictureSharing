@@ -21,16 +21,16 @@ public class AuthService {
 
     @Transactional // memastikan proses penyimpanan akun dan role menjadi satu transaksi
     public User register(RegisterRequest request){
-        String username = request.getUsername().trim(); // menghapus spasi diawal dan di akhir username
+        String username = request.getUsername().trim(); 
         String email = request.getEmail().trim().toLowerCase();
         String rawPasword = request.getPassword(); 
 
         if(userRepository.exsistByUsername(username)){
-            throw new BadRequestException("Username has been used");
+            throw new BadRequestException("Username has been used.");
         }
 
-        if(userRepository.exsistByUsername(email)){
-            throw new BadRequestException("email has been used");
+        if(userRepository.exsistByEmail(email)){
+            throw new BadRequestException("Email has already been used.");
         }
 
         String hashedPassword = passwordEncoder.encode(rawPasword);

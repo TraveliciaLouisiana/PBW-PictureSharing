@@ -7,7 +7,7 @@ ORDER BY datname;
 
 CREATE TABLE users (
     id_user INTEGER not null GENERATED ALWAYS AS IDENTITY,
-    name varchar(100) not null,
+    username varchar(100) not null,
     email varchar(255) not null,
     pass varchar(255) not null,
     constraint pk_user PRIMARY KEY (id_user),
