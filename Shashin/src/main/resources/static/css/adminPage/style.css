@@ -1,0 +1,142 @@
+:root {
+    --primary: #540B0E;
+    --secondary: #9E2A2B;
+    --background_color: #FAF7F2;
+    --border: #E8E1D8;
+    --primary_text: #272321;
+}
+
+* {
+    pad: 0;
+    margin: 0;
+    font-family: system-ui, -apple-system, sans-serif;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--background_color);
+    color: var(--primary);
+}
+
+.dashbord-heading {
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.statistics{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.stat-card {
+    background-color: white;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+.stat-card h2 {
+    font-size: 30px;
+    color: var(--primary);
+}
+
+.stat-card p {
+    font-size: 20px;
+}
+
+.graph {
+    background-color: white;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    margin: 15px;
+    padding: 20px;
+}
+
+.graph h2 {
+    font-size: 30px;
+    color: var(--primary);
+}
+
+.chart {
+    position: relative;
+    height: 350px;
+    margin-top: 25px;
+}
+
+.container {
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.container > aside {
+    position: sticky;
+    top: 0;
+    flex-shrink: 0;
+    width: 300px;
+    height: 100vh;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: var(--background_color);
+    border-right: 1px solid var(--border);
+}
+
+.top-section {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.sidebarTitle {
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: 6px;
+}
+
+.menuTab {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.5rem 0.6rem;
+    border-radius: 1rem;
+    text-decoration: none;
+    color: #6b625c;
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.menuTab i {
+    width: 1.5rem;
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+.menuTab:hover {
+    background-color: #f2e3e1;
+    color: var(--primary);
+}
+
+.menuTab.active {
+    background-color: #e9d4d2;
+    color: var(--primary);
+}
+
+.bottom-section button {
+    cursor: pointer;
+}
+
+.container > main {
+    flex: 1;
+    min-width: 0;
+}
+
+.dashboard-heading {
+    margin: 40px auto;
+    padding: 20px;
+}
