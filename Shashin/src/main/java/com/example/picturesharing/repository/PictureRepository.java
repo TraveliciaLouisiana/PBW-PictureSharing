@@ -12,15 +12,15 @@ public class PictureRepository {
         this.jdbcTemplate = jdbcTemplate;
     }
 
-    public int savePicture(int userId, String description, String imageUrl, long fileSize) {
-        //query
+    public int savePicture(int userId, String title, String description, String imageUrl, long fileSize) {
+        // query
         String sql = """
                 INSERT INTO gambar
-                    (id_pengguna, deskripsi, image_url, file_size)
+                    (id_pengguna, judul, deskripsi, image_url, file_size)
                 VALUES
-                    (?,?,?,?)
+                    (?,?,?,?,?)
                 """;
 
-        return jdbcTemplate.update(sql, userId, description, imageUrl, fileSize);
+        return jdbcTemplate.update(sql, userId, title, description, imageUrl, fileSize);
     }
 }
