@@ -45,7 +45,9 @@
                 </div>
             </div>
             <section>
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8_GmkHI_CfvbucEvu6OJMJLwtkA1e0zsSpVytazUN0Q&s=10"
+                <img th:each="photo: ${photos}" th:src="${photo.image_url}" th:alt="${photo.judul}">
+                <img src="
+                    https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8_GmkHI_CfvbucEvu6OJMJLwtkA1e0zsSpVytazUN0Q&s=10"
                     alt="">
                 <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhkLu3TppRBNPsBodG1zSZDT9PkNBPiDQZ8ipe2d3ASwj_Fw0TtkeODNx3&s=10"
                     alt="">
