@@ -68,7 +68,7 @@ CREATE TABLE tag_mapping(
         foreign key (id_tag)
         references tag(id_tag)
         on delete cascade,
-    CONSTRAINT pk_collection_gambar
+    CONSTRAINT pk_tag_mapping
     PRIMARY KEY (id_tag, id_gambar)
 );
 
