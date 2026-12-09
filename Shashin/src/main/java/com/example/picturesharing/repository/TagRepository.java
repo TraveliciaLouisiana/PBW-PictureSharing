@@ -40,12 +40,15 @@ public class TagRepository {
 
     public List<Tag> findAll() {
         String sql = """
-                    SELECT
-                        id_tag, nama_tag
-                    FROM
-                        tag
-                    ORDER BY
-                        nama_tag
+             SELECT 
+                t.id_tag, t.nama_tag, COUNT(tm.id_gambar) AS image_count
+            FROM 
+                tag t
+            LEFT JOIN 
+                tag_mapping tm ON tm.id_tag = t.id_tag
+            GROUP BY 
+                t.id_tag, t.nama_tag
+            ORDER BY t.nama_tag
                 """;
         return jdbcTemplate.query(sql, this::mapRow);// dari tiap SQL panggil; maprow untuk ubah jadi Object tag
     }

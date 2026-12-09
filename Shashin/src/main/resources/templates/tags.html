@@ -20,17 +20,17 @@
                 <span class="sidebarTitle">Shashin</span>
 
                 <a th:href="@{/admin}" class="menuTab">
-                    <i class="fa-solid fa-chart-column" aria-hidden="true"></i>
+                    <i class="fa-solid fa-chart-column" hidden="true"></i>
                     Dashboard
                 </a>
 
-                <a th:href="@{/admin/users}" class="menuTab" aria-current="page">
-                    <i class="fa-solid fa-users" aria-hidden="true"></i>
+                <a th:href="@{/admin/users}" class="menuTab" current="page">
+                    <i class="fa-solid fa-users" hidden="true"></i>
                     Users
                 </a>
 
                 <a th:href="@{/admin/tags}" class="menuTab active">
-                    <i class="fa-solid fa-tags" aria-hidden="true"></i>
+                    <i class="fa-solid fa-tags" hidden="true"></i>
                     Tags
                 </a>
             </div>
@@ -64,9 +64,9 @@
                     </thead>
 
                     <tbody>
-                        <tr>
-                            <td>Typography</td>
-                            <td>10</td>
+                        <tr th:each="tag : ${tags}">
+                            <td th:text="${tag.namaTag}"></td>
+                            <td th:text="${tag.count}"></td>
                             <td><button type="button" class="delete-button" data-id="1"
                                     data-name="typography">Delete</button></td>
                         </tr>
@@ -98,7 +98,7 @@
         </main>
     </div>
 
-    <div class="popup" id="delete-popup" role="dialog" aria-modal="true" aria-labelledby="delete-title">
+    <div class="popup" id="delete-popup" role="dialog" modal="true" labelledby="delete-title">
         <div class="popup_content">
             <h2 id="delete-title">Delete Tag?</h2>
 
