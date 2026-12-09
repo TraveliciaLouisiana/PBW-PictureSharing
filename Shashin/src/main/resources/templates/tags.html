@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shashin | Tag Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+        integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" th:href="@{/css/adminPage/style.css}">
+    <link rel="stylesheet" th:href="@{/css/adminPage/userStyle.css}">
+    <script th:src="@{/js/admin/management.js}" defer></script>
+</head>
+
+<body>
+    <div class="container">
+        <aside>
+            <div class="top-section">
+                <span class="sidebarTitle">Shashin</span>
+
+                <a th:href="@{/admin}" class="menuTab">
+                    <i class="fa-solid fa-chart-column" aria-hidden="true"></i>
+                    Dashboard
+                </a>
+
+                <a th:href="@{/admin/users}" class="menuTab" aria-current="page">
+                    <i class="fa-solid fa-users" aria-hidden="true"></i>
+                    Users
+                </a>
+
+                <a th:href="@{/admin/tags}" class="menuTab active">
+                    <i class="fa-solid fa-tags" aria-hidden="true"></i>
+                    Tags
+                </a>
+            </div>
+
+            <div class="bottom-section">
+                <form th:action="@{/logout}" method="post">
+                    <button type="submit">Log Out</button>
+                </form>
+            </div>
+        </aside>
+
+        <main class="users-main">
+            <div class="page-title">
+                <h1>Tag Management</h1>
+                <p>View and manage existing tags.</p>
+            </div>
+
+            <div class="table-container">
+                <form method="get" th:action="@{/admin/tags}" class="toolbar">
+                    <input type="search" name="search" placeholder="Search tag name">
+                    <button type="submit">Search</button>
+                </form>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tag</th>
+                            <th>Total Tags</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Typography</td>
+                            <td>10</td>
+                            <td><button type="button" class="delete-button" data-id="1"
+                                    data-name="typography">Delete</button></td>
+                        </tr>
+
+                        <tr>
+                            <td>Cars</td>
+                            <td>20</td>
+                            <td><button type="button" class="delete-button" data-id="2" data-name="cars">Delete</button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Nature</td>
+                            <td>15</td>
+                            <td><button type="button" class="delete-button" data-id="3"
+                                    data-name="nature">Delete</button></td>
+                        </tr>
+
+                        <tr>
+                            <td>Food</td>
+                            <td>30</td>
+                            <td><button type="button" class="delete-button" data-id="4" data-name="food">Delete</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+        </main>
+    </div>
+
+    <div class="popup" id="delete-popup" role="dialog" aria-modal="true" aria-labelledby="delete-title">
+        <div class="popup_content">
+            <h2 id="delete-title">Delete Tag?</h2>
+
+            <p>Are you sure you want to delete <strong id="delete-name"></strong>?</p>
+
+            <p class="warning">
+                All images uploaded by this user will also be permanently deleted.
+            </p>
+
+            <form method="post" th:action="@{/admin/tags/delete}">
+                <input type="hidden" name="id" id="delete-id">
+
+                <div class="popup-actions">
+                    <button type="button" class="cancel-button" id="cancel-delete">
+                        Cancel
+                    </button>
+                    <button type="submit" class="delete-button-confirm">
+                        Delete
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

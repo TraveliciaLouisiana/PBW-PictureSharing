@@ -2,7 +2,6 @@ package com.example.picturesharing.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 // class ini merupakan DTO (Data Transfer Object) dimana tempatnya untuk menampung data yang dikirim saat register

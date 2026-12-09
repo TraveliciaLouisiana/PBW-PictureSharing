@@ -89,15 +89,15 @@ public class UserController {
         model.addAttribute("tags", tagService.getAllTags());
     }
 
-    private void addPicturesToModel(Model model) {
-        model.addAttribute("pictures", pictureService.getAllPictures());
+    private void addPhotosToModel(Model model) {
+        model.addAttribute("photos", pictureService.getAllPicture());
     }
 
     @GetMapping("/explore")
     public String explorePage(Model model) {
         model.addAttribute("postPhoto", new UploadPhoto());
         addTagToModel(model);
-        addPicturesToModel(model);
+        addPhotosToModel(model);
         return "explore";
     }
 
@@ -107,10 +107,9 @@ public class UserController {
         if (bindingResult.hasErrors()) {
             model.addAttribute("openUploadForm", true);
             addTagToModel(model);
-            addPicturesToModel(model);
+            addPhotosToModel(model);
             return "explore";
         } else {
-
             String username = authentication.getName();
             try {
                 User user = userRepository.findByUsername(username)
@@ -126,7 +125,7 @@ public class UserController {
                 bindingResult.reject("failed.Upload", "failed to store the picture, try again!");
                 model.addAttribute("openUploadForm", true);
                 addTagToModel(model);
-                addPicturesToModel(model);
+                addPhotosToModel(model);
                 return "explore";
             }
         }
@@ -140,5 +139,15 @@ public class UserController {
     @GetMapping("/admin")
     public String adminPage() {
         return "admin";
+    }
+
+    @GetMapping("/admin/users")
+    public String users() {
+        return "users";
+    }
+
+    @GetMapping("/admin/tags")
+    public String tags() {
+        return "tags";
     }
 }

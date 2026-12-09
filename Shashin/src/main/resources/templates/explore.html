@@ -45,12 +45,12 @@
                 </div>
             </div>
             <section>
-                <img th:each="picture : ${pictures}"
-                    th:src="@{/uploads/{filename}(filename=${picture.imageUrl})}"
-                    th:alt="${picture.judul}"
-                    th:title="${picture.judul}"
+                <img th:each="photo : ${photos}"
+                    th:src="${photo.image_url}"
+                    th:alt="${photo.judul}"
+                    th:title="${photo.judul}"
                     loading="lazy">
-                <p th:if="${#lists.isEmpty(pictures)}">Belum ada foto yang di-upload.</p>
+                <p th:if="${#lists.isEmpty(photos)}">Belum ada foto yang di-upload.</p>
             </section>
         </main>
     </div>
