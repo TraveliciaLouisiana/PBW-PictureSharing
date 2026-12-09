@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shashin | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+        integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" th:href="@{/css/adminPage/style.css}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js" defer></script>
+    <script th:src="@{/js/admin/script.js}" defer></script>
+</head>
+
+<body>
+    <div class="container">
+        <aside>
+            <div class="top-section">
+                <span class="sidebarTitle">Shashin</span>
+
+                <a th:href="@{/admin}" class="menuTab active" aria-current="page">
+                    <i class="fa-solid fa-chart-column" aria-hidden="true"></i>Dashboard
+                </a>
+                <a th:href="@{/admin/users}" class="menuTab">
+                    <i class="fa-solid fa-users" aria-hidden="true"></i>Users
+                </a>
+                <a th:href="@{/admin/tags}" class="menuTab">
+                    <i class="fa-solid fa-tags" aria-hidden="true"></i>Tags
+                </a>
+            </div>
+
+            <div class="bottom-section">
+                <form th:action="@{/logout}" method="post">
+                    <button type="submit">Log Out</button>
+                </form>
+            </div>
+        </aside>
+        <main>
+            <div class="dashboard-heading">
+                <h1>Admin Dashboard</h1>
+                <p>Welcome back, Admin</p>
+            </div>
+
+            <div class="statistics">
+                <div class="stat-card">
+                    <p>Total User</p>
+                    <h2>100</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total Image</p>
+                    <h2>200</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total tags</p>
+                    <h2>100</h2>
+                </div>
+            </div>
+
+            <div class="graph">
+                <h2>Statistics Graph</h2>
+                <p>Number of images using each tag</p>
+
+                <div class="chart">
+                    <canvas id="tag-chart"></canvas>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

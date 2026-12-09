@@ -13,27 +13,37 @@
 
     <div class="container">
         <h2>Register</h2>
-        <form method="get" th:action="@{/sign-up}">
+        <form method="post" th:action="@{/sign-up}" th:object="${signUpForm}">
             <label>
                 <span class=" input_form">Username : </span>
-                <input type="text" placeholder="Enter your username">
+                <input type="text" placeholder="Enter your username" th:field="*{username}">
             </label>
-            <!-- <span th:if="${#fields.hasErrors()}" th:errors="*{username}" class="errors">Username Error</span> -->
+            <span th:if="${#fields.hasErrors('username')}" th:errors="*{username}" class="errors">Username Error</span>
 
             <label>
                 <span class="input_form">Email : </span>
-                <input type="text" placeholder="Enter your email">
+                <input type="text" placeholder="Enter your email" th:field="*{email}">
             </label>
-            <!-- <span th:if="${#fields.hasErrors()}" th:errors="*{email}" class="errors">Email Error</span> -->
+            <span th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="errors">Email Error</span>
 
             <label>
                 <span class="input_form">Password : </span>
-                <input type="password" placeholder="Enter your password">
+                <input type="password" placeholder="Enter your password" th:field="*{password}">
             </label>
-            <!-- <span th:if="${#fields.hasErrors()}" th:errors="*{password}" class="errors">Password Error</span> -->
+            <span th:if="${#fields.hasErrors('password')}" th:errors="*{password}" class="errors">Password Error</span>
+            <label>
+                <span class="input_form">Confirm Password : </span>
+                <input type="password" placeholder="Enter your password" th:field="*{confirmPassword}">
+            </label>
+            <span th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}" class="errors">Confirm
+                Password
+                Error</span>
 
             <input type="submit" value="Register" class="submit_button">
-            <a th:href="@{/}">Back to explore page</a>
+            <div th:if="${#fields.hasGlobalErrors()}" class="errors">
+                <p th:each="err : ${#fields.globalErrors()}" th:text="${err.defaultMessage}"></p>
+            </div>
+            <a th:href="@{/}">Back to landing page</a>
         </form>
     </div>
 </body>

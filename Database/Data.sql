@@ -1,15 +1,24 @@
 CREATE DATABASE TubesPBW;
-
 -- check database
 SELECT datname
 FROM pg_database
 ORDER BY datname;
+DROP TABLE IF EXISTS users;
+DROP TABLE IF EXISTS pengguna;
+DROP TABLE IF EXISTS admin;
+DROP TABLE IF EXISTS gambar;
+DROP TABLE IF EXISTS tag;
+DROP TABLE IF EXISTS tag_mapping;
+DROP TABLE IF EXISTS collection;
+DROP TABLE IF EXISTS laporan;
+DROP TABLE IF EXISTS log_laporan;
+DROP TABLE IF EXISTS collection_gambar;
 
 CREATE TABLE users (
     id_user INTEGER not null GENERATED ALWAYS AS IDENTITY,
     username varchar(100) not null,
     email varchar(255) not null,
-    pass varchar(255) not null,
+    password_hash varchar(255) not null,
     constraint pk_user PRIMARY KEY (id_user),
     CONSTRAINT users_email_unique UNIQUE (email)
 );
@@ -32,6 +41,7 @@ create table admin(
 create table gambar(
     id_gambar INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
     id_pengguna INTEGER not null,
+    judul varchar(20),
     deskripsi varchar(120),
     image_url varchar(500),
     file_size BIGINT,
@@ -58,7 +68,7 @@ CREATE TABLE tag_mapping(
         foreign key (id_tag)
         references tag(id_tag)
         on delete cascade,
-    CONSTRAINT pk_collection_gambar
+    CONSTRAINT pk_tag_mapping
     PRIMARY KEY (id_tag, id_gambar)
 );
 
@@ -124,6 +134,3 @@ create table log_laporan(
     CONSTRAINT jenis_action CHECK (action in('hapus', 'tidak hapus')),
     CONSTRAINT id_lapor UNIQUE (id_laporan)
 );
-
-
-

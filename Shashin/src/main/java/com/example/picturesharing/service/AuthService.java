@@ -8,13 +8,13 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-@Service 
+@Service
 // class ini berfungsi sebagai logika register dan login
 public class AuthService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
 
-    public AuthService(UserRepository userRepository, PasswordEncoder passwordEncoder){
+    public AuthService(UserRepository userRepository, PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
     }
@@ -23,7 +23,7 @@ public class AuthService {
     public User register(RegisterRequest request){
         String username = request.getUsername().trim(); 
         String email = request.getEmail().trim().toLowerCase();
-        String rawPasword = request.getPassword(); 
+        String rawPasword = request.getPassword();
 
         if(userRepository.exsistByUsername(username)){
             throw new BadRequestException("Username has been used.");
@@ -42,7 +42,8 @@ public class AuthService {
 
         User savedUser = userRepository.save(user); // menyimpan akun ke tabel users dan mengambil id
 
-        userRepository.SaveAsRegularUser(savedUser.getIdUser()); //memasukkan id yang sama ke tabel pengguna agar role otomatis user
+        userRepository.SaveAsRegularUser(savedUser.getIdUser()); // memasukkan id yang sama ke tabel pengguna agar role
+                                                                 // otomatis user
         savedUser.setPasswordHash(null);
         savedUser.setRole("USER");
 

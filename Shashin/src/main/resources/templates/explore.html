@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+        integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" th:href="@{/css/explorePage/style.css}">
+</head>
+
+<body>
+    <div class="container">
+        <aside>
+            <div class="top-section">
+                <span class="sidebarTitle">Shashin</span>
+                <a th:href="@{/explore}" class="menuTab"><i class="fa-regular fa-house"></i>Home</a></i>
+                <a th:href="@{/search}" class="menuTab"><i class="fa-regular fa-compass"></i>Search</a>
+                <button type="button" id="openUpload" class="menuTab">
+                    <i class="fa-regular fa-square-plus"></i>Upload
+                </button>
+                <a th:href="@{/save}" class="menuTab"><i class="fa-regular fa-bookmark"></i>Bookmark</a>
+            </div>
+            <div class="bottom-section">
+                <button type="">Log Out</button>
+            </div>
+        </aside>
+        <main>
+            <div class="search-section">
+                <div class="searchNavigation">
+                    <input type="text" id="search" placeholder="search image">
+                    <a th:href="@{/profile}" class="profile"><i class="fa-regular fa-circle-user"></i></a>
+                </div>
+                <div class="quick-filter">
+                    <button>All</button>
+                    <button>Typography</button>
+                    <button>Cars</button>
+                    <button>Technology</button>
+                    <button>Nature</button>
+                    <button>Food</button>
+                    <button>portrait</button>
+                    <button>wallpaper</button>
+                </div>
+            </div>
+            <section>
+                <img th:each="photo : ${photos}"
+                    th:src="${photo.image_url}"
+                    th:alt="${photo.judul}"
+                    th:title="${photo.judul}"
+                    loading="lazy">
+                <p th:if="${#lists.isEmpty(photos)}">Belum ada foto yang di-upload.</p>
+            </section>
+        </main>
+    </div>
+    <div class="upload-overlay" th:attr="data-open=${openUploadForm}">
+        <form method="post" th:object="${postPhoto}" th:action="@{/explore}" enctype="multipart/form-data">
+            <header>
+                <div>
+                    <h2>Post a photo</h2>
+                    <p>upload your photo</p>
+                </div>
+                <button id="closeForm" type="button">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </header>
+            <div class="form-section">
+                <div class="photo-preview">
+                    <div class="placeholder">
+                        <i class="fa-regular fa-image"></i>
+                        <p>upload your image</p>
+                        <span>JPG or PNG up to 20 MB</span>
+                    </div>
+                    <div class="preview-container">
+                        <img src="" id="mainPreview">
+                        <button type="button" id="deletePreview"><i class="fa-regular fa-trash-can"></i></button>
+                    </div>
+                    <input type="file" id="fileUpload" class="file-uploader" accept="image/*" name="file">
+                </div>
+                <div class="form-input">
+                    <label for="title">Title</label>
+                    <input type="text" name="title" id="title">
+                    <label for="description">Description</label>
+                    <input type="text" name="description" id="description">
+                    <label for="tagIds">Tags</label>
+                    <select th:field="*{tagIds}" id="tagIds" multiple>
+                        <option
+                        th:each="tag : ${tags}"
+                        th:value="${tag.idTag}"
+                        th:text="${tag.namaTag}"
+                        >
+                        </option>
+                    </select>
+                    <div class="buttonForm">
+                        <button type="submit">Upload</button>
+                        <button type="button">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    <script th:src="@{js/explore/script.js}"></script>
+    <script th:src="@{/js/upload/script.js}"></script>
+</body>
+
+</html>
