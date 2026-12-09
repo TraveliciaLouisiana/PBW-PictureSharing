@@ -89,6 +89,7 @@ public class UserController {
     @GetMapping("/explore")
     public String explorePage(Model model) {
         model.addAttribute("postPhoto", new UploadPhoto());
+        model.addAttribute("photos", pictureService.getAllPicture());
         return "explore";
     }
 
@@ -99,7 +100,6 @@ public class UserController {
             model.addAttribute("openUploadForm", true);
             return "explore";
         } else {
-
             String username = authentication.getName();
             try {
                 User user = userRepository.findByUsername(username)

@@ -1,10 +1,14 @@
 package com.example.picturesharing.service;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.example.picturesharing.dto.PhotoResponse;
+import com.example.picturesharing.model.Photo;
 import com.example.picturesharing.repository.PictureRepository;
 
 //class untuk ngatur proses upload gambar dengan mengecekek deskripsi gambar(max 120 char), trus
@@ -44,5 +48,21 @@ public class PictureService {
             throw new IllegalStateException("Failed to save picture metadata");
         }
         return storedFileName;
+    }
+
+    public List<PhotoResponse> getAllPicture() {
+        List<Photo> photos = pictureRepository.getAllPicture();
+        List<PhotoResponse> responses = new ArrayList<>();
+        for (Photo photo : photos) {
+            PhotoResponse response = new PhotoResponse();
+            response.setId_gambar(photo.getIdGambar());
+            response.setJudul(photo.getTitle());
+            response.setDeskripsi(photo.getDescription());
+            response.setImage_url("/uploads/" + photo.getUrl());
+            response.setUploaded_at(photo.getUploadedAt());
+            responses.add(response);
+        }
+        return responses;
+
     }
 }
