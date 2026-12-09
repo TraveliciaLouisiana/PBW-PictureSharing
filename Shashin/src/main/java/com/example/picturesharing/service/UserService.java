@@ -1,0 +1,66 @@
+package com.example.picturesharing.service;
+
+import java.util.List;
+import org.springframework.stereotype.Service;
+import com.example.picturesharing.exception.BadRequestException;
+import com.example.picturesharing.dto.UserPageResponse;
+import com.example.picturesharing.dto.UserResponse;
+import com.example.picturesharing.model.User;
+import com.example.picturesharing.repository.UserRepository;
+
+@Service    
+public class UserService {
+    private final UserRepository userRepository;
+
+    public UserService(UserRepository userRepository){
+        this.userRepository = userRepository;
+    }
+    
+    public UserPageResponse getUsers(String search, String role, String sortBy, String sortDirection, int page, int size){
+        if(page < 1){
+            throw new BadRequestException("Page must be at least 1");
+        }
+
+        if(size < 1 || size > 100){
+            throw new BadRequestException("Page size must be between 1 and 100");
+        }
+
+        if(sortBy == null || sortBy.isBlank()){
+            sortBy = "username";
+        }
+
+        if(!"ASC".equalsIgnoreCase(sortDirection) && !"DESC".equalsIgnoreCase(sortDirection)){
+            sortDirection = "ASC";
+        }
+
+        int offset = (page - 1) * size; // mengubah halaman menjadi posisi awal di db 
+
+        List<User> userList = userRepository.findAllUsers(search, role, sortBy, sortDirection, size, offset);
+
+        List<UserResponse> responseList = userList.stream().map(user -> new UserResponse(user.getIdUser(), user.getUsername(), user.getEmail(), user.getRole())).toList();
+
+        long totalItems = userRepository.countUsers(search, role);
+
+        return new UserPageResponse(responseList, page, size, totalItems);
+    }
+
+    public UserResponse getUserById(Integer idUser){
+        if(idUser == null || idUser <= 0){
+            throw new BadRequestException("Invalid user ID");
+        }
+
+        User user = userRepository.findById(idUser).orElseThrow(() -> new BadRequestException("User not found"));
+
+        return new UserResponse(user.getIdUser(), user.getUsername(), user.getEmail(), user.getRole());
+    }
+
+    public void deleteUser(Integer idUser) {
+        if(idUser == null || idUser <= 0){
+            throw new BadRequestException("Invalid user ID");
+        }
+
+        userRepository.findById(idUser).orElseThrow(() -> new BadRequestException("User not found"));
+
+        userRepository.deleteById(idUser);
+    }
+}
