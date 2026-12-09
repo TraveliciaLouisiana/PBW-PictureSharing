@@ -41,6 +41,7 @@ create table admin(
 create table gambar(
     id_gambar INTEGER PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
     id_pengguna INTEGER not null,
+    judul varchar(20),
     deskripsi varchar(120),
     image_url varchar(500),
     file_size BIGINT,
@@ -133,6 +134,3 @@ create table log_laporan(
     CONSTRAINT jenis_action CHECK (action in('hapus', 'tidak hapus')),
     CONSTRAINT id_lapor UNIQUE (id_laporan)
 );
-
-
-
