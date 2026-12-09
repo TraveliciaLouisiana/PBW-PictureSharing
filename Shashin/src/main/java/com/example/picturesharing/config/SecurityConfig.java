@@ -31,10 +31,9 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http.authorizeHttpRequests(
                 auth -> auth
-                        .requestMatchers("/", "/sign-up", "/log-in", "/css/**", "/js/**", "/admin",
-                                "/images/**")
+                        .requestMatchers("/", "/sign-up", "/log-in", "/css/**", "/js/**","/images/**")
                         .permitAll()
-                        .requestMatchers("/admin**").hasRole("admin")
+                        .requestMatchers("/admin", "/admin/**").hasRole("ADMIN")
                         .requestMatchers("/explore").hasAnyRole("ADMIN", "USER")
                         .requestMatchers("/profile").hasAnyRole("ADMIN", "USER")
                         .anyRequest().authenticated())

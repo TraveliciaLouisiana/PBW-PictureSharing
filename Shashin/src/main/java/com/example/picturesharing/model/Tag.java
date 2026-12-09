@@ -11,5 +11,6 @@ import lombok.Setter;
 public class Tag {
     private Integer idTag;
     private String namaTag;
+    private long count;
 }
 

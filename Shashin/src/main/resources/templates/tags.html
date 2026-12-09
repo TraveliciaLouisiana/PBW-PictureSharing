@@ -64,9 +64,9 @@
                     </thead>
 
                     <tbody>
-                        <tr>
-                            <td>Typography</td>
-                            <td>10</td>
+                        <tr th:each="tag : ${tags}">
+                            <td th:text="${tag.namaTag}"></td>
+                            <td th:text="${tag.count}"></td>
                             <td><button type="button" class="delete-button" data-id="1"
                                     data-name="typography">Delete</button></td>
                         </tr>

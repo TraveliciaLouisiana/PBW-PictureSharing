@@ -6,6 +6,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import java.io.IOException;
+import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
@@ -118,20 +119,5 @@ public class UserController {
     @GetMapping("/profile")
     public String profilePage() {
         return "profile";
-    }
-
-    @GetMapping("/admin")
-    public String adminPage() {
-        return "admin";
-    }
-
-    @GetMapping("/admin/users")
-    public String users() {
-        return "users";
-    }
-
-    @GetMapping("/admin/tags")
-    public String tags() {
-        return "tags";
     }
 }
