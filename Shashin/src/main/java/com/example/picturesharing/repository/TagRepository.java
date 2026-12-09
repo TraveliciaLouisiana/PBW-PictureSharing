@@ -17,7 +17,7 @@ public class TagRepository {
     public TagRepository(JdbcTemplate jdbcTemplate) {
         this.jdbcTemplate = jdbcTemplate;
     }
-    
+
     public int save(String namaTag) {
         String sql = """
                     INSERT INTO
@@ -28,16 +28,16 @@ public class TagRepository {
         return jdbcTemplate.update(sql, namaTag);
     }
 
-    public int deleteById(Integer idTag){
+    public int deleteById(Integer idTag) {
         String sql = """
-            DELETE FROM
-                tag
-            WHERE
-                id_tag = ?
-        """;
+                    DELETE FROM
+                        tag
+                    WHERE
+                        id_tag = ?
+                """;
         return jdbcTemplate.update(sql, idTag);
     }
-    
+
     public List<Tag> findAll() {
         String sql = """
                     SELECT
@@ -47,9 +47,21 @@ public class TagRepository {
                     ORDER BY
                         nama_tag
                 """;
-        return jdbcTemplate.query(sql, this::mapRow);// dari tiap SQL panggi; mamprow untuk ubah jadi Object tag
+        return jdbcTemplate.query(sql, this::mapRow);// dari tiap SQL panggil; maprow untuk ubah jadi Object tag
     }
 
+    // setting tag baru dari id kalau ada peruabhan nama tag
+    public int updateTag(Integer idTag, String namaTag) {
+        String sql = """
+                    UPDATE
+                        tag
+                    SET
+                        nama_tag = ?
+                    WHERE
+                        id_tag = ?
+                """;
+        return jdbcTemplate.update(sql, namaTag, idTag);
+    }
 
     private Tag mapRow(ResultSet rs, int rowNum) throws SQLException {
         Tag tag = new Tag();

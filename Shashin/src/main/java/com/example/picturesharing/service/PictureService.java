@@ -1,11 +1,15 @@
 package com.example.picturesharing.service;
 
 import java.io.IOException;
+import java.util.List;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
+import com.example.picturesharing.model.Picture;
 import com.example.picturesharing.repository.PictureRepository;
+import com.example.picturesharing.repository.TagMappingRepository;
 
 //class untuk ngatur proses upload gambar dengan mengecekek deskripsi gambar(max 120 char), trus
 //file storage simpen file gambar, pic repo simpen metadata gambar
@@ -13,14 +17,17 @@ import com.example.picturesharing.repository.PictureRepository;
 public class PictureService {
     private final FileStorageService fileStorageService;
     private final PictureRepository pictureRepository;
+    private final TagMappingRepository tagMappingRepository;
 
-    public PictureService(FileStorageService fileStorageService, PictureRepository pictureRepository) {
+    public PictureService(FileStorageService fileStorageService, PictureRepository pictureRepository, TagMappingRepository tagMappingRepository) {
         this.fileStorageService = fileStorageService;
         this.pictureRepository = pictureRepository;
+        this.tagMappingRepository = tagMappingRepository;
     }
 
-    // nnt user id harus konek ke authnya ali, abis penguna login
-    public String uploadPicture(int userId, String title, String description, MultipartFile file)
+    //dari hasil picture repo, id gambar kemudian di cek
+    @Transactional
+    public String uploadPicture(int userId, String title, String description, MultipartFile file, List<Integer> tagIds)
             throws IOException {
         if (title != null) {
             title = title.trim();
@@ -38,11 +45,21 @@ public class PictureService {
         }
 
         String storedFileName = fileStorageService.store(file);
-        int rows = pictureRepository.savePicture(userId, title, description, storedFileName, file.getSize());
+        Integer idGambar = pictureRepository.savePicture(userId, title, description, storedFileName, file.getSize());
 
-        if (rows != 1) {
+        if (idGambar == null) {
             throw new IllegalStateException("Failed to save picture metadata");
         }
+
+        if(tagIds != null){
+            for(Integer idTag : tagIds){
+                tagMappingRepository.saveMapping(idGambar, idTag);
+            }
+        }
         return storedFileName;
+    }
+
+    public List<Picture> getAllPictures() {
+        return pictureRepository.findAllPictures();
     }
 }

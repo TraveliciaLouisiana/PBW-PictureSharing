@@ -45,26 +45,12 @@
                 </div>
             </div>
             <section>
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8_GmkHI_CfvbucEvu6OJMJLwtkA1e0zsSpVytazUN0Q&s=10"
-                    alt="">
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhkLu3TppRBNPsBodG1zSZDT9PkNBPiDQZ8ipe2d3ASwj_Fw0TtkeODNx3&s=10"
-                    alt="">
-                <img src="https://www.salzburgerland.com/en/wp-content/uploads/2016/10/salzburger-saalachtal-sommer10-1200x1200.jpg"
-                    alt="">
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLA73JOfPKbyUyfMDX7LHpn9CvlNh7pDW8rsquW_zafA&s=10"
-                    alt="">
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_IS7Kj5oWCR4-_XCpBvV_0yieCFBVLbd32r4oLvGO3w&s=10"
-                    alt="">
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyrv5XkQWExRIambBh07SeE31ohnlfAzYZjbB_ZcckGA&s=10"
-                    alt="">
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmoT-XTjTZR_CYqhDBtGqKkXvKBNxU7zJLBd-9SZ67wrymTrbbHSKA2tV2&s=10"
-                    alt="">
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZAb47Q0UbYZAIm7zqw2lhbypfnlqwTXHh0sWbOP3FCQ&s=10"
-                    alt="">
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2nb92ga5PAd5T6IFcQ0C8SK7O1U9XMw3Uj-8xve3u1eHeZMItBQ2xCR0&s=10"
-                    alt="">
-                <img src="https://i0.wp.com/www.printmag.com/wp-content/uploads/2026/01/Group-1-3.png?resize=860%2C1024&quality=80&ssl=1"
-                    alt="">
+                <img th:each="picture : ${pictures}"
+                    th:src="@{/uploads/{filename}(filename=${picture.imageUrl})}"
+                    th:alt="${picture.judul}"
+                    th:title="${picture.judul}"
+                    loading="lazy">
+                <p th:if="${#lists.isEmpty(pictures)}">Belum ada foto yang di-upload.</p>
             </section>
         </main>
     </div>
@@ -97,15 +83,14 @@
                     <input type="text" name="title" id="title">
                     <label for="description">Description</label>
                     <input type="text" name="description" id="description">
-                    <label for="tag">Tag</label>
-                    <select name="tag" id="tag">
-                        <option value="">Choose tag of the picture</option>
-                        <option value="Car">Car</option>
-                        <option value="Nature">Nature</option>
-                        <option value="Portrait">Portrait</option>
-                        <option value="Photography">Photography</option>
-                        <option value="Wallpaper">Wallpaper</option>
-                        <option value="Food">Food</option>
+                    <label for="tagIds">Tags</label>
+                    <select th:field="*{tagIds}" id="tagIds" multiple>
+                        <option
+                        th:each="tag : ${tags}"
+                        th:value="${tag.idTag}"
+                        th:text="${tag.namaTag}"
+                        >
+                        </option>
                     </select>
                     <div class="buttonForm">
                         <button type="submit">Upload</button>

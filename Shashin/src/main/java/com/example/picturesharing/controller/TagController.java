@@ -10,13 +10,11 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.picturesharing.model.Tag;
 import com.example.picturesharing.service.TagService;
-//post dan delete bisa diganti responsenya pake format JSON nanti di akhir abis ada 
-//konfig security beres
-
 //handle http req untuk tag
 @RestController
 @RequestMapping("/api/tags")
@@ -38,7 +36,7 @@ public class TagController {
     public ResponseEntity<String> addTag(@RequestBody Tag tag) {
         try {
             tagService.addTag(tag.getNamaTag());
-            return ResponseEntity.status(HttpStatus.CREATED).body("Succesfully add tag");
+            return ResponseEntity.status(HttpStatus.CREATED).body("Successfully add tag");
         } catch (IllegalArgumentException e) {
             return ResponseEntity.badRequest().body(e.getMessage());
         }
@@ -57,4 +55,25 @@ public class TagController {
             return ResponseEntity.badRequest().body(e.getMessage());
         }
     }
+
+    // ubah nama tag base on ID tag
+    @RequestMapping(
+        value = "/{idTag}", 
+        method = RequestMethod.PUT
+    )
+    public ResponseEntity<String> updateTag(
+            @PathVariable Integer idTag,
+            @RequestBody Tag tag) {
+        try {
+            int rowsUpdated = tagService.updateTag(idTag, tag.getNamaTag());
+
+            if (rowsUpdated == 0) {
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Tag not found");
+            }
+            return ResponseEntity.ok("Successfully update tag");
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
+    }
+
 }

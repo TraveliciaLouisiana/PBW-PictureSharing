@@ -33,4 +33,17 @@ public class TagService {
         }
         return tagRepository.deleteById(idTag);
     }
+
+    public int updateTag(Integer idTag, String namaTag){
+        if(idTag == null || idTag <= 0){
+            throw new IllegalArgumentException("Invalid ID tag");
+        }
+
+        if(namaTag == null || namaTag.trim().isEmpty()){
+            throw new IllegalArgumentException("Tag name cannot be empty");
+        }
+
+        String namaTagClean = namaTag.trim();
+        return tagRepository.updateTag(idTag, namaTagClean);
+    }
 }
