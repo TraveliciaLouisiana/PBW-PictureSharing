@@ -41,11 +41,16 @@ public class SecurityConfig {
                 .formLogin(form -> form
                         .loginPage("/log-in")
                         .loginProcessingUrl("/login")
-                        .defaultSuccessUrl("/explore", true).permitAll()
+                        .successHandler((request, response, authentication) ->{
+                            boolean isAdmin = authentication.getAuthorities().stream().anyMatch(authority -> "ROLE_ADMIN".equals(authority.getAuthority()));
+
+                            String destinaton = isAdmin ? "/admin" : "/explore";
+                            response.sendRedirect(request.getContextPath() + destinaton);
+                        })
                         .failureUrl("/log-in?error")
                         .permitAll());
         ;
         return http.build();
     }
-
+    
 }
