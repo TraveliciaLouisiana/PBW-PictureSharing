@@ -1,5 +1,8 @@
 package com.example.picturesharing.dto;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.springframework.web.multipart.MultipartFile;
 
 import jakarta.validation.constraints.NotBlank;
@@ -11,7 +14,7 @@ public class UploadPhoto {
     private String title;
     @Size(max = 120, message = "maximum 120 character")
     private String description;
-    private String tag;
+    private List<Integer> tagIds = new ArrayList<>();
 
     private MultipartFile file;
 
@@ -31,12 +34,12 @@ public class UploadPhoto {
         this.description = description;
     }
 
-    public String getTag() {
-        return tag;
+    public List<Integer> getTagIds() {
+        return tagIds;
     }
 
-    public void setTag(String tag) {
-        this.tag = tag;
+    public void setTagIds(List<Integer> tagIds) {
+        this.tagIds = tagIds;
     }
 
     public MultipartFile getFile() {

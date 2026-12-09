@@ -35,6 +35,7 @@ public class SecurityConfig {
                         .permitAll()
                         .requestMatchers("/admin", "/admin/**").hasRole("ADMIN")
                         .requestMatchers("/explore").hasAnyRole("ADMIN", "USER")
+                        .requestMatchers("/explore", "/uploads/**").hasAnyRole("ADMIN", "USER")
                         .requestMatchers("/profile").hasAnyRole("ADMIN", "USER")
                         .anyRequest().authenticated())
                 .formLogin(form -> form
