@@ -80,7 +80,17 @@ public class UserController {
     }
 
     @GetMapping("/admin")
-    public String adminPage(){
+    public String adminPage() {
         return "admin";
+    }
+
+    @GetMapping("/admin/users")
+    public String users() {
+        return "users";
+    }
+
+    @GetMapping("/admin/tags")
+    public String tags() {
+        return "tags";
     }
 }
