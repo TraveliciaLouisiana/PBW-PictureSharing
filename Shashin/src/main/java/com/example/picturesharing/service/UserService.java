@@ -81,4 +81,31 @@ public class UserService {
     public long countRegularUsers() {
         return userRepository.countUsers("", "USER");
     }
+
+    public void updateUser(Integer idUser, String username, String email) {
+        String newUsername = username.trim();
+        String newEmail = email.trim();
+
+        if (newUsername.length() < 6 || newUsername.length() > 100) {
+            throw new IllegalArgumentException("Username must be 6 to 100 characters.");
+        }
+
+        if (!newEmail.matches("^[a-z0-9.]{6,30}@gmail\\.com$")) {
+            throw new IllegalArgumentException("Enter a valid @gmail.com address.");
+        }
+
+        boolean usernameTaken = userRepository.findByUsername(newUsername).isPresent() && !userRepository.findByUsername(newUsername).get().getIdUser().equals(idUser);
+        if (usernameTaken) {
+            throw new IllegalArgumentException("Username is already in use");
+        }
+
+        boolean emailTaken = userRepository.findByEmail(newEmail).isPresent() && !userRepository.findByEmail(newEmail).get().getIdUser().equals(idUser);
+        if (emailTaken) {
+            throw new IllegalArgumentException("Email is already in use");
+        }
+
+        if (userRepository.updateUser(idUser, newUsername, newEmail) == 0) {
+            throw new IllegalArgumentException("User not found.");
+        }
+    }
 }

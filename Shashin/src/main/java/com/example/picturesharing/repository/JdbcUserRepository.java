@@ -238,4 +238,17 @@ public class JdbcUserRepository implements UserRepository {
         String sql = "SELECT COUNT(id_gambar) from gambar WHERE id_pengguna = ?";
         return jdbcTemplate.queryForObject(sql, Integer.class, idUser);
     }
+
+    @Override
+    public int updateUser(Integer idUser, String username, String email){
+        String sql = """
+        UPDATE users
+        SET username = ?, email = ?
+        WHERE id_user = ?
+            AND id_user IN (SELECT id_user FROM pengguna)
+            AND id_user NOT IN (SELECT id_user FROM admin)
+        """;
+
+        return jdbcTemplate.update(sql, username, email, idUser);
+    }
 }

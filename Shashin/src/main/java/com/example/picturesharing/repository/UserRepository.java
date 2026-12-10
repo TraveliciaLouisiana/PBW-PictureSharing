@@ -32,4 +32,6 @@ public interface UserRepository {
     void deleteById(Integer idUser); // menghapus akun berdasarkan ID
     
     int countPicturesUploaded(Integer idUser);
+
+    int updateUser(Integer idUser, String username, String email);
 }

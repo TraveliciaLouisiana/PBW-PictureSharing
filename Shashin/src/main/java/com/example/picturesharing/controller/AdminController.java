@@ -64,6 +64,15 @@ public class AdminController {
         return "users";
     }
 
+    @PostMapping("users/edit")
+    public String editUser(
+    @RequestParam("id") Integer idUser,
+    @RequestParam String username,
+    @RequestParam String email){
+        userService.updateUser(idUser, username, email);
+        return "redirect:/admin/users";
+    }
+
     // menghapus user bedasarkan ID
     @PostMapping("/users/delete/{idUser}")
     public String deleteUser(@PathVariable Integer idUser, RedirectAttributes redirectAttributes){

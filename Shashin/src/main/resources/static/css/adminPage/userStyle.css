@@ -162,3 +162,9 @@ td {
 .warning {
     color: var(--secondary);
 }
+
+#edit-popup form {
+    display: flex;
+    flex-direction: column;
+    gap : 10px;
+}   
