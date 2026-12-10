@@ -49,6 +49,15 @@
             </div>
 
             <div class="table-container">
+                <form method="post" th:action="@{/admin/tags/add}" class="toolbar">
+                    <input type="text" name="namaTag" aria-label="New tag name" placeholder="New tag name"
+                        maxlength="255" required>
+                    <button type="submit">Add Tag</button>
+                </form>
+
+                <p th:if="${successMessage}" th:text="${successMessage}" role="status"></p>
+                <p th:if="${errorMessage}" th:text="${errorMessage}" class="warning" role="alert"></p>
+
                 <form method="get" th:action="@{/admin/tags}" class="toolbar">
                     <input type="search" name="search" placeholder="Search tag name">
                     <button type="submit">Search</button>
@@ -67,7 +76,8 @@
                         <tr th:each="tag : ${tags}">
                             <td th:text="${tag.namaTag}"></td>
                             <td th:text="${tag.count}"></td>
-                            <td><button type="button" class="delete-button" th:attr="data-id=${tag.idTag}, data-name=${tag.namaTag}">Delete</button></td>
+                            <td><button type="button" class="delete-button"
+                                    th:attr="data-id=${tag.idTag}, data-name=${tag.namaTag}">Delete</button></td>
                         </tr>
                     </tbody>
                 </table>

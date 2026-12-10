@@ -89,6 +89,12 @@ public class AdminController {
         return "tags";
     }
 
+    @PostMapping("/tags/add")
+    public String addTag(@RequestParam("namaTag") String namaTag){
+        tagService.addTag(namaTag);
+        return "redirect:/admin/tags";
+    }
+
     @PostMapping("tags/delete")
     public String deletetag(@RequestParam("id") Integer idTag){
         tagService.deleteTag(idTag);
