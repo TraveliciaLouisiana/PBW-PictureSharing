@@ -31,20 +31,26 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http.authorizeHttpRequests(
                 auth -> auth
-                        .requestMatchers("/", "/sign-up", "/log-in", "/css/**", "/js/**", "/admin",
-                                "/images/**")
+                        .requestMatchers("/", "/sign-up", "/log-in", "/css/**", "/js/**","/images/**")
                         .permitAll()
-                        .requestMatchers("/admin**").hasRole("admin")
+                        .requestMatchers("/admin", "/admin/**").hasRole("ADMIN")
+                        .requestMatchers("/explore").hasAnyRole("ADMIN", "USER")
                         .requestMatchers("/explore", "/uploads/**").hasAnyRole("ADMIN", "USER")
                         .requestMatchers("/profile").hasAnyRole("ADMIN", "USER")
                         .anyRequest().authenticated())
                 .formLogin(form -> form
                         .loginPage("/log-in")
                         .loginProcessingUrl("/login")
-                        .defaultSuccessUrl("/explore", true).permitAll()
+                        .successHandler((request, response, authentication) ->{
+                            boolean isAdmin = authentication.getAuthorities().stream().anyMatch(authority -> "ROLE_ADMIN".equals(authority.getAuthority()));
+
+                            String destinaton = isAdmin ? "/admin" : "/explore";
+                            response.sendRedirect(request.getContextPath() + destinaton);
+                        })
                         .failureUrl("/log-in?error")
                         .permitAll());
         ;
         return http.build();
     }
+    
 }

@@ -52,7 +52,7 @@
 
             <div class="table-container">
                 <form method="get" th:action="@{/admin/users}" class="toolbar">
-                    <input type="search" name="search" placeholder="Search username or name">
+                    <input type="search" name="search" th:value="${search}" placeholder="Search username or name">
 
                     <button type="submit">Search</button>
                 </form>
@@ -68,9 +68,9 @@
                     </thead>
 
                     <tbody>
-                        <tr>
-                            <td>josejeha</td>
-                            <td>Jose</td>
+                        <tr th:each="user : ${users}">
+                            <td th:text="${user.username}"></td>
+                            <td th:text="${user.email}"></td>
                             <td>12</td>
                             <td>
                                 <button type="button" class="delete-button" data-id="1" data-name="josejeha">
@@ -79,15 +79,8 @@
                             </td>
                         </tr>
 
-                        <tr>
-                            <td>ivankumara</td>
-                            <td>Ivan</td>
-                            <td>30</td>
-                            <td>
-                                <button type="button" class="delete-button" data-id="2" data-name="ivankumara">
-                                    Delete
-                                </button>
-                            </td>
+                        <tr th:if="${#lists.isEmpty(users)}">
+                            <td colspan="2">No users found.</td>
                         </tr>
                     </tbody>
                 </table>

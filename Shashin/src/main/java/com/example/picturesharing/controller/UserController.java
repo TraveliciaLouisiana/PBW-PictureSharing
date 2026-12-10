@@ -1,6 +1,7 @@
 package com.example.picturesharing.controller;
 
 import java.io.IOException;
+import java.util.List;
 
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -134,20 +135,5 @@ public class UserController {
     @GetMapping("/profile")
     public String profilePage() {
         return "profile";
-    }
-
-    @GetMapping("/admin")
-    public String adminPage() {
-        return "admin";
-    }
-
-    @GetMapping("/admin/users")
-    public String users() {
-        return "users";
-    }
-
-    @GetMapping("/admin/tags")
-    public String tags() {
-        return "tags";
     }
 }
