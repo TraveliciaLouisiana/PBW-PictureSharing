@@ -61,7 +61,7 @@
                     <thead>
                         <tr>
                             <th>Username</th>
-                            <th>Full Name</th>
+                            <th>Email</th>
                             <th>Total Images</th>
                             <th>Action</th>
                         </tr>
@@ -71,9 +71,9 @@
                         <tr th:each="user : ${users}">
                             <td th:text="${user.username}"></td>
                             <td th:text="${user.email}"></td>
-                            <td>12</td>
+                            <td th:text="${user.totalImages}"></td>
                             <td>
-                                <button type="button" class="delete-button" data-id="1" data-name="josejeha">
+                                <button type="button" class="delete-button" th:attr="data-id=${user.idUser}, data-name=${user.username}">
                                     Delete
                                 </button>
                             </td>

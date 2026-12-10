@@ -232,4 +232,10 @@ public class JdbcUserRepository implements UserRepository {
         String sql = "DELETE FROM users WHERE id_user = ?";
         jdbcTemplate.update(sql, idUser);
     }
+
+    @Override
+    public int countPicturesUploaded(Integer idUser){
+        String sql = "SELECT COUNT(id_gambar) from gambar WHERE id_pengguna = ?";
+        return jdbcTemplate.queryForObject(sql, Integer.class, idUser);
+    }
 }

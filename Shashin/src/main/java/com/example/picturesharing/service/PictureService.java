@@ -78,4 +78,8 @@ public class PictureService {
 
         return responses;
     }
+
+    public int countAllPictures(){
+        return pictureRepository.countAllPicture();
+    }
 }

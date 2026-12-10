@@ -46,4 +46,8 @@ public class TagService {
         String namaTagClean = namaTag.trim();
         return tagRepository.updateTag(idTag, namaTagClean);
     }
+
+    public int countAllTags(){
+        return tagRepository.countAllTags();
+    }
 }

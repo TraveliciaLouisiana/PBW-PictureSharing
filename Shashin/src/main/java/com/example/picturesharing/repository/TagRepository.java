@@ -72,4 +72,9 @@ public class TagRepository {
         tag.setNamaTag(rs.getString("nama_tag"));
         return tag;
     }
+
+    public int countAllTags(){
+        String sql = "SELECT COUNT(*) FROM tag";
+        return jdbcTemplate.queryForObject(sql, Integer.class);
+    }
 }

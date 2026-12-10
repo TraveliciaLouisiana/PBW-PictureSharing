@@ -30,4 +30,6 @@ public interface UserRepository {
     long countUsers(String search, String role); // menghitung jumlah user berdasarkan filter
 
     void deleteById(Integer idUser); // menghapus akun berdasarkan ID
+    
+    int countPicturesUploaded(Integer idUser);
 }

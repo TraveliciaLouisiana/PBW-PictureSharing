@@ -15,4 +15,5 @@ public class User {
     private String passwordHash;
     private String confirmPassword;
     private String role;
+    private int totalImages;
 }

@@ -6,6 +6,7 @@ public class UserResponse {
     private String username;
     private String email;
     private String role;
+    private int totalImages;
 
     public UserResponse(Integer idUser, String username, String email, String role){
         this.idUser = idUser; 
@@ -14,8 +15,16 @@ public class UserResponse {
         this.role = role;
     }
 
-    public Integer getUser(){
-        return idUser;
+    public Integer getIdUser(){
+        return idUser;  
+    }
+
+    public int getTotalImages(){
+        return totalImages;
+    }
+
+    public void setTotalImages(int totalImages){
+        this.totalImages = totalImages;
     }
 
     public String getUsername(){
