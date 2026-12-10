@@ -12,7 +12,6 @@ public class RegisterRequest {
 
     @NotBlank(message = "Email is required")
     @Email(message = "Please provide a valid email address")
-    // @Pattern(regexp = "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.com$")
     private String email;
 
     @NotBlank(message = "Password is required")

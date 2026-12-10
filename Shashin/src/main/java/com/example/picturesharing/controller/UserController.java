@@ -72,19 +72,7 @@ public class UserController {
     public String logInView() {
         return "log-in";
     }
-    // kalau mau manual pake login req sendiri, sementara gw pake security config
-    // buat post login (pros)
-    // referensi dan alur ada di readme
-    // @PostMapping("/login")
-    // public String logInPost(@Valid @ModelAttribute("logInForm") LoginRequest
-    // loginRequest,
-    // BindingResult bindingResult, Model model) {
-    // if (bindingResult.hasErrors()) {
-    // return "log-in";
-    // }
-    // return "log-in";
-    // }
-
+   
     // Bagian Tag
     private void addTagToModel(Model model) {
         model.addAttribute("tags", tagService.getAllTags());
