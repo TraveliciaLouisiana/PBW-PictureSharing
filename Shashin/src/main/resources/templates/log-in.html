@@ -6,7 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shasin | Login</title>
     <link rel="stylesheet" th:href="@{/css/log-inPage/style.css}">
-
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script th:src="@{/js/login/script.js}" defer></script>
 </head>
 
 <body>
@@ -16,13 +17,18 @@
         <form method="post" th:action="@{/login}" th:object="${logInForm}">
             <p th:if=" ${param.error}" class="errors">Please Check username or password</p>
             <label>
-                <span class="form_label">Name : </span>
+                <span class="form_label">Username : </span>
                 <input type="text" name="username">
             </label>
 
             <label>
                 <span class="form_label">Password : </span>
-                <input type="password" name="password">
+                <div class="password_container"> 
+                    <input type="password" id="password" name="password">
+                    <button type="button" id="togglePassword" class="toggle_password">
+                        <i class="fa-solid fa-eye"></i>
+                    </button>
+                </div>
             </label>
             <input type="submit" value="Log In" class="submit_button">
 
