@@ -74,8 +74,8 @@ public class AdminController {
     }
 
     // menghapus user bedasarkan ID
-    @PostMapping("/users/delete/{idUser}")
-    public String deleteUser(@PathVariable Integer idUser, RedirectAttributes redirectAttributes){
+    @PostMapping("/users/delete")
+    public String deleteUser(@RequestParam("id") Integer idUser, RedirectAttributes redirectAttributes){
         userService.deleteUser(idUser);
         redirectAttributes.addFlashAttribute("successMessage", "User successfully deleted");
         return "redirect:/admin/users";

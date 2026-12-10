@@ -118,7 +118,7 @@ public class JdbcUserRepository implements UserRepository {
                     FROM users u
                     LEFT JOIN admin a ON a.id_user = u.id_user
                     LEFT JOIN pengguna p ON p.id_user = u.id_user
-                    WHERE LOWER(u.email) = LOWER(?)
+                    WHERE u.id_user = ?
                 """; // query untuk mengambil akun sekaligus menentukan role
 
         try {
@@ -229,7 +229,10 @@ public class JdbcUserRepository implements UserRepository {
 
     @Override
     public void deleteById(Integer idUser) { // menghapus akun berdasarkan id
-        String sql = "DELETE FROM users WHERE id_user = ?";
+        String sql = """
+                    DELETE FROM users 
+                    WHERE id_user = ?
+                    """;
         jdbcTemplate.update(sql, idUser);
     }
 
