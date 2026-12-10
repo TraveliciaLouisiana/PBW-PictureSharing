@@ -64,9 +64,18 @@ public class AdminController {
         return "users";
     }
 
+    @PostMapping("users/edit")
+    public String editUser(
+    @RequestParam("id") Integer idUser,
+    @RequestParam String username,
+    @RequestParam String email){
+        userService.updateUser(idUser, username, email);
+        return "redirect:/admin/users";
+    }
+
     // menghapus user bedasarkan ID
-    @PostMapping("/users/delete/{idUser}")
-    public String deleteUser(@PathVariable Integer idUser, RedirectAttributes redirectAttributes){
+    @PostMapping("/users/delete")
+    public String deleteUser(@RequestParam("id") Integer idUser, RedirectAttributes redirectAttributes){
         userService.deleteUser(idUser);
         redirectAttributes.addFlashAttribute("successMessage", "User successfully deleted");
         return "redirect:/admin/users";
@@ -78,6 +87,12 @@ public class AdminController {
         List<Tag> tags = tagService.getAllTags();
         model.addAttribute("tags", tags);
         return "tags";
+    }
+
+    @PostMapping("/tags/add")
+    public String addTag(@RequestParam("namaTag") String namaTag){
+        tagService.addTag(namaTag);
+        return "redirect:/admin/tags";
     }
 
     @PostMapping("tags/delete")

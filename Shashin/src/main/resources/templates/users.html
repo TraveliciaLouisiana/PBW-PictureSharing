@@ -50,6 +50,9 @@
                 <p>View and manage registered users.</p>
             </div>
 
+            <p th:if="${successMessage}" th:text="${successMessage}" role="status"></p>
+            <p th:if="${errorMessage}" th:text="${errorMessage}" class="warning" role="alert"></p>
+
             <div class="table-container">
                 <form method="get" th:action="@{/admin/users}" class="toolbar">
                     <input type="search" name="search" th:value="${search}" placeholder="Search username or name">
@@ -73,7 +76,12 @@
                             <td th:text="${user.email}"></td>
                             <td th:text="${user.totalImages}"></td>
                             <td>
-                                <button type="button" class="delete-button" th:attr="data-id=${user.idUser}, data-name=${user.username}">
+                                <button type="edit-button" class="edit-button"
+                                    th:attr="data-id=${user.idUser}, data-username=${user.username}, data-email=${user.email}">
+                                    Edit
+                                </button>
+                                <button type="button" class="delete-button"
+                                    th:attr="data-id=${user.idUser}, data-name=${user.username}">
                                     Delete
                                 </button>
                             </td>
@@ -108,6 +116,29 @@
                     <button type="submit" class="delete-button-confirm">
                         Delete
                     </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="popup" id="edit-popup" role="dialog" aria-modal="true" aria-labelledby="edit-title">
+        <div class="popup_content">
+            <h2 id="edit-title">Edit User</h2>
+
+            <form method="post" th:action="@{/admin/users/edit}">
+                <input type="hidden" name="id" id="edit-id">
+
+                <label for="edit-username">Username</label>
+                <input type="text" name="username" id="edit-username" minlength="6" maxlength="100" required>
+
+                <label for="edit-email">Email</label>
+                <input type="email" name="email" id="edit-email" maxlength="255" required>
+
+                <div class="popup-actions">
+                    <button type="button" class="cancel-button" id="cancel-edit">
+                        Cancel
+                    </button>
+                    <button type="submit">Save Changes</button>
                 </div>
             </form>
         </div>
