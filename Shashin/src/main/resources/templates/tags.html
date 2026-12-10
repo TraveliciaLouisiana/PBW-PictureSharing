@@ -67,29 +67,7 @@
                         <tr th:each="tag : ${tags}">
                             <td th:text="${tag.namaTag}"></td>
                             <td th:text="${tag.count}"></td>
-                            <td><button type="button" class="delete-button" data-id="1"
-                                    data-name="typography">Delete</button></td>
-                        </tr>
-
-                        <tr>
-                            <td>Cars</td>
-                            <td>20</td>
-                            <td><button type="button" class="delete-button" data-id="2" data-name="cars">Delete</button>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>Nature</td>
-                            <td>15</td>
-                            <td><button type="button" class="delete-button" data-id="3"
-                                    data-name="nature">Delete</button></td>
-                        </tr>
-
-                        <tr>
-                            <td>Food</td>
-                            <td>30</td>
-                            <td><button type="button" class="delete-button" data-id="4" data-name="food">Delete</button>
-                            </td>
+                            <td><button type="button" class="delete-button" th:attr="data-id=${tag.idTag}, data-name=${tag.namaTag}">Delete</button></td>
                         </tr>
                     </tbody>
                 </table>

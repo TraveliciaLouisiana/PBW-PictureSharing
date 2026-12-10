@@ -67,4 +67,9 @@ public class PictureRepository {
             return photo;
         });
     }
+
+    public int countAllPicture(){
+        String sql = "SELECT COUNT(*) FROM gambar";
+        return jdbcTemplate.queryForObject(sql, Integer.class);
+    }
 }

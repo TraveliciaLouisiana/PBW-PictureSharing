@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.example.picturesharing.model.Tag;
+import com.example.picturesharing.service.PictureService;
 import com.example.picturesharing.service.TagService;
 import com.example.picturesharing.service.UserService;
 
@@ -20,14 +21,19 @@ import com.example.picturesharing.service.UserService;
 public class AdminController {
     private TagService tagService;
     private UserService userService;
+    private PictureService pictureService;
 
-    public AdminController(TagService tagService, UserService userService) {
+    public AdminController(TagService tagService, UserService userService, PictureService pictureService) {
         this.tagService = tagService;
         this.userService = userService;
+        this.pictureService = pictureService;
     }
 
     @GetMapping()
-    public String dashboard() {
+    public String dashboard(Model model) {
+        model.addAttribute("totalUsers",userService.countRegularUsers());
+        model.addAttribute("totalImages", pictureService.countAllPictures());
+        model.addAttribute("totalTags", tagService.countAllTags());
         return "admin";
     }
 
@@ -41,7 +47,7 @@ public class AdminController {
             @RequestParam(defaultValue = "10") int size,
             Model model) {
 
-        var result = userService.getUsers(search, role, sortBy, sortDirection, page, size);
+        var result = userService.getUsers(search, "USER", sortBy, sortDirection, page, size);
 
         model.addAttribute("users", result.getUsers());
         model.addAttribute("currentPage", result.getCurrentPage());
@@ -72,5 +78,11 @@ public class AdminController {
         List<Tag> tags = tagService.getAllTags();
         model.addAttribute("tags", tags);
         return "tags";
+    }
+
+    @PostMapping("tags/delete")
+    public String deletetag(@RequestParam("id") Integer idTag){
+        tagService.deleteTag(idTag);
+        return "redirect:/admin/tags";
     }
 }
