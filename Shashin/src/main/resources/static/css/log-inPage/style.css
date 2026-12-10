@@ -83,3 +83,26 @@ a {
     text-align: center;
     font-size: 14px;
 }
+
+.password_container{
+    position: relative;
+    width: 100%;
+}
+
+.password_container input{
+    width: 100%;
+    padding-right: 45px;
+    box-sizing: border-box;
+}
+
+.toggle_password{
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #666;
+    font-size: 16px;
+}
