@@ -59,7 +59,7 @@
                 <p th:if="${errorMessage}" th:text="${errorMessage}" class="warning" role="alert"></p>
 
                 <form method="get" th:action="@{/admin/tags}" class="toolbar">
-                    <input type="search" name="search" placeholder="Search tag name">
+                    <input type="search" name="search" th:value="${search}" placeholder="Search tag name">
                     <button type="submit">Search</button>
 
                     <select name="sortDirection" onchange="this.form.submit()"> 
@@ -86,6 +86,19 @@
                         </tr>
                     </tbody>
                 </table>
+
+            <form method="get" th:action="@{/admin/tags}" class="toolbar">  
+                <input type="hidden" name="sortDirection" th:value="${sortDirection}">
+
+                <div class="pagination" th:if="${totalPages > 0}">
+                    <button type="submit" name="page" th:value="${currentPage-1}"
+                         th:if="${hasPrevious}">Previous</button>
+                    <span th:text="'Page ' + ${currentPage} + ' of ' + ${totalPages}"></span>
+                    <button type="submit" name="page" th:value="${currentPage + 1}" th:if="${hasNext}">Next</button>
+                    </button>
+                </div>
+
+            </form>
 
             </div>
         </main>

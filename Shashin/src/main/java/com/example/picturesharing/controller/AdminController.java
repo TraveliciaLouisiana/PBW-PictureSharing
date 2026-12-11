@@ -1,17 +1,13 @@
 package com.example.picturesharing.controller;
 
-import java.util.List;
-
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
-import com.example.picturesharing.model.Tag;
 import com.example.picturesharing.service.PictureService;
 import com.example.picturesharing.service.TagService;
 import com.example.picturesharing.service.UserService;
@@ -86,10 +82,20 @@ public class AdminController {
     public String tags(
         @RequestParam(defaultValue = "") String search, 
         @RequestParam(name = "sortDirection", defaultValue = "ASC") String direction,
+        @RequestParam(defaultValue = "1") int page,
+        @RequestParam(defaultValue = "10") int size,
         Model model) {
-        List<Tag> tags = tagService.getAllTags(search, direction);
 
-        model.addAttribute("tags", tags);
+        var result = tagService.getAllTags(search, direction, page, size);
+
+        model.addAttribute("tags", result.getTags());
+        model.addAttribute("currentPage", result.getCurrentPage());
+        model.addAttribute("pageSize", result.getPageSize());
+        model.addAttribute("totalItems", result.getTotalItems());
+        model.addAttribute("totalPages", result.getTotalPages());
+        model.addAttribute("hasNext", result.isHasNext());
+        model.addAttribute("hasPrevious", result.isHasPrevious());
+        
         model.addAttribute("search", search);
         model.addAttribute("sortDirection", direction);
         return "tags";

@@ -6,7 +6,7 @@ import org.springframework.stereotype.Service;
 
 import com.example.picturesharing.model.Tag;
 import com.example.picturesharing.repository.TagRepository;
-
+import com.example.picturesharing.dto.TagPageResponse;
 @Service 
 public class TagService {
     private final TagRepository tagRepository;
@@ -17,6 +17,21 @@ public class TagService {
 
     public List<Tag> getAllTags(String search, String sortDirection){
         return tagRepository.findAllTags(search, sortDirection);
+    }
+
+    public TagPageResponse getAllTags(String search, String sortDirection, int page, int size){
+        if(page < 1){
+            throw new IllegalArgumentException("Page must be at least 1");
+        }
+        if(size < 1 || size > 100 ){
+            throw new IllegalArgumentException("Page size must be between 1 and 100");
+        }
+
+        int offset = (page-1) * size;
+        List<Tag> tags = tagRepository.findAllTags(search, sortDirection, size, offset);
+        long totalItems = tagRepository.countTags(search);
+
+        return new TagPageResponse(tags, page, size, totalItems);
     }
 
     public int addTag(String namaTag){
@@ -50,4 +65,5 @@ public class TagService {
     public int countAllTags(){
         return tagRepository.countAllTags();
     }
+    
 }
