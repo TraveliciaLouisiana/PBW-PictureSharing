@@ -40,6 +40,7 @@ backButton.addEventListener("click", () => {
 });
 // tab logic
 myPhotos.addEventListener("click", (event) => {
+  event.preventDefault();
   myPhotos.classList.add("active");
   savedPhotos.classList.remove("active");
 
@@ -48,6 +49,7 @@ myPhotos.addEventListener("click", (event) => {
 });
 
 savedPhotos.addEventListener("click", (event) => {
+  event.preventDefault();
   myPhotos.classList.remove("active");
   savedPhotos.classList.add("active");
 

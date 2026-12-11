@@ -34,9 +34,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const detailDesc = document.querySelector("#detailDesc");
   const uploader = document.querySelector("#user");
   const backButton = document.querySelector("#backButton");
+  const saveButton = document.getElementById("saveButton");
+  const csrfHeader = document.querySelector('meta[name="_csrf_header"]').content;
+  const csrfToken = document.querySelector('meta[name="_csrf"]').content;
+  let selectedPictureId = null;
+
   document.querySelectorAll(".explore-photo").forEach((image) => {
     image.addEventListener("click", async () => {
       const id = image.dataset.photoId;
+      selectedPictureId = id;
       const response = await fetch(`/explore/photo/${id}`);
       if (!response.ok) {
         console.error("gagal mengambil data foto");
@@ -97,4 +103,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
     window.location.href = url.toString();
   });
+  saveButton.addEventListener("click", async() => {
+    if(!selectedPictureId) 
+      return;
+
+    const response = await fetch(`/api/saved-photos/${selectedPictureId}`, {
+        method: "POST",
+        headers: {[csrfHeader]: csrfToken}});
+        
+        if(response.ok){
+          saveButton.textContent = "Tersimpan";
+        }
+        else{
+          console.error("Gagal menyimpan foto")
+        }
+  });
+
 });

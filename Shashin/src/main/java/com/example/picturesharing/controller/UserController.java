@@ -21,6 +21,7 @@ import com.example.picturesharing.model.Picture;
 import com.example.picturesharing.model.User;
 import com.example.picturesharing.repository.UserRepository;
 import com.example.picturesharing.service.AuthService;
+import com.example.picturesharing.service.CollectionService;
 import com.example.picturesharing.service.PictureService;
 import com.example.picturesharing.service.TagService;
 
@@ -32,13 +33,15 @@ public class UserController {
     private final UserRepository userRepository;
     private final PictureService pictureService;
     private final TagService tagService;
+    private final CollectionService collectionService;
 
     public UserController(AuthService authService, UserRepository userRepository, PictureService pictureService,
-            TagService tagService) {
+            TagService tagService, CollectionService collectionService) {
         this.authService = authService;
         this.userRepository = userRepository;
         this.pictureService = pictureService;
         this.tagService = tagService;
+        this.collectionService = collectionService;
     }
 
     @GetMapping("/")
@@ -157,6 +160,10 @@ public class UserController {
         model.addAttribute(
                 "photos",
                 pictureService.getAllPicturesByUserID(user.getIdUser()));
+        model.addAttribute(
+        "savedPhotos",
+        collectionService.getCollectionPhotosByUserId(user.getIdUser()));
+        
         return "profile";
     }
 }
