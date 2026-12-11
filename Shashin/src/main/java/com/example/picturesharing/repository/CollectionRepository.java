@@ -6,6 +6,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
 import com.example.picturesharing.model.Picture;
+import com.example.picturesharing.model.PhotoCollection;
 
 @Repository
 public class CollectionRepository {
@@ -17,12 +18,22 @@ public class CollectionRepository {
 
     public void createSavedPhotoCollection(Integer userId) {
         String sql = """
-                    INSERT INTO
-                        collection (id_pengguna, nama_list, deskripsi_list)
-                    VALUES (?,?,?)
+                INSERT INTO collection (id_pengguna, nama_list, deskripsi_list)
+                VALUES (?, ?, ?)
                 """;
 
         jdbcTemplate.update(sql, userId, "Saved Photos", "Saved photos");
+    }
+
+    public Integer createCollection(Integer userId, String namaList) {
+        String sql = """
+                INSERT INTO collection (id_pengguna, nama_list, deskripsi_list)
+                VALUES (?, ?, ?)
+                RETURNING id_list
+                """;
+
+        return jdbcTemplate.queryForObject(
+                sql, Integer.class, userId, namaList, "");
     }
 
     public boolean saveToCollectionPhotos(Integer userId, Integer pictureId) {
@@ -42,25 +53,25 @@ public class CollectionRepository {
         return jdbcTemplate.update(sql, pictureId, userId) > 0;
     }
 
-    public List<Picture> getCollectionPhotosByUserId(Integer userId){
+    public List<Picture> getCollectionPhotosByUserId(Integer userId) {
         String sql = """
-            SELECT
-                g.id_gambar,
-                g.judul,
-                g.deskripsi,
-                g.image_url,
-                g.uploaded_at
-            FROM 
-                collection c
-            JOIN 
-                collection_gambar cg ON cg.id_collection = c.id_list
-            JOIN
-                gambar g ON g.id_gambar = cg.id_gambar
-            WHERE
-                c.id_pengguna = ?  AND c.nama_list = 'Saved Photos'
-            ORDER BY
-                cg.saved_at DESC;
-        """;
+                    SELECT
+                        g.id_gambar,
+                        g.judul,
+                        g.deskripsi,
+                        g.image_url,
+                        g.uploaded_at
+                    FROM
+                        collection c
+                    JOIN
+                        collection_gambar cg ON cg.id_collection = c.id_list
+                    JOIN
+                        gambar g ON g.id_gambar = cg.id_gambar
+                    WHERE
+                        c.id_pengguna = ?  AND c.nama_list = 'Saved Photos'
+                    ORDER BY
+                        cg.saved_at DESC;
+                """;
 
         return jdbcTemplate.query(sql, (rs, rowNum) -> {
             Picture picture = new Picture();
@@ -70,6 +81,29 @@ public class CollectionRepository {
             picture.setUrl(rs.getString("image_url"));
             picture.setUploadedAt(rs.getString("uploaded_at"));
             return picture;
+        }, userId);
+    }
+
+    public List<PhotoCollection> getCollectionsByUserId(Integer userId) {
+        String sql = """
+                    SELECT c.id_list, c.id_pengguna, c.nama_list, c.deskripsi_list, c.created_at,
+                           COUNT(cg.id_gambar) AS photo_count
+                    FROM collection c
+                    LEFT JOIN collection_gambar cg ON cg.id_collection = c.id_list
+                    WHERE c.id_pengguna = ?
+                    GROUP BY c.id_list, c.id_pengguna, c.nama_list, c.deskripsi_list, c.created_at
+                    ORDER BY c.created_at DESC
+                """;
+
+        return jdbcTemplate.query(sql, (rs, rowNum) -> {
+            PhotoCollection collection = new PhotoCollection();
+            collection.setIdList(rs.getInt("id_list"));
+            collection.setIdPengguna(rs.getInt("id_pengguna"));
+            collection.setNamaList(rs.getString("nama_list"));
+            collection.setDeskripsiList(rs.getString("deskripsi_list"));
+            collection.setCreatedAt(rs.getString("created_at"));
+            collection.setPhotoCount(rs.getLong("photo_count"));
+            return collection;
         }, userId);
     }
 }

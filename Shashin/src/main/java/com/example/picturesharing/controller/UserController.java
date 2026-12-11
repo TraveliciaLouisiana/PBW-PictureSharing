@@ -156,14 +156,14 @@ public class UserController {
     public String profilePage(Model model, Authentication authentication) {
         User user = userRepository.findByUsername(authentication.getName())
                 .orElseThrow(() -> new UsernameNotFoundException("User not found"));
-
+        model.addAttribute("collections", collectionService.getCollectionsByUserId(user.getIdUser()));
         model.addAttribute(
                 "photos",
                 pictureService.getAllPicturesByUserID(user.getIdUser()));
         model.addAttribute(
-        "savedPhotos",
-        collectionService.getCollectionPhotosByUserId(user.getIdUser()));
-        
+                "savedPhotos",
+                collectionService.getCollectionPhotosByUserId(user.getIdUser()));
+
         return "profile";
     }
 }

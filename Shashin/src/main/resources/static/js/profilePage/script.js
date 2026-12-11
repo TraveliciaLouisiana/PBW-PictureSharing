@@ -61,11 +61,11 @@ const popup = document.getElementById("popup");
 const editButton = document.getElementById("edit-profile");
 const closeButton = document.getElementById("close_button");
 
-editButton.addEventListener("click", (event) => {
+editButton.addEventListener("click", () => {
   popup.style.display = "flex";
 });
 
-closeButton.addEventListener("click", (event) => {
+closeButton.addEventListener("click", () => {
   popup.style.display = "none";
 });
 

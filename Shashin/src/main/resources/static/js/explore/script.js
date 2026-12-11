@@ -35,7 +35,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const uploader = document.querySelector("#user");
   const backButton = document.querySelector("#backButton");
   const saveButton = document.getElementById("saveButton");
-  const csrfHeader = document.querySelector('meta[name="_csrf_header"]').content;
+  const csrfHeader = document.querySelector(
+    'meta[name="_csrf_header"]',
+  ).content;
   const csrfToken = document.querySelector('meta[name="_csrf"]').content;
   let selectedPictureId = null;
 
@@ -86,7 +88,7 @@ document.addEventListener("DOMContentLoaded", () => {
     window.location.href = url.toString();
   });
 
-  // description search; keep any selected tag in the URL
+  // description search
   const searchInput = document.getElementById("search");
   searchInput.addEventListener("keydown", (event) => {
     if (event.key !== "Enter") return;
@@ -103,20 +105,36 @@ document.addEventListener("DOMContentLoaded", () => {
 
     window.location.href = url.toString();
   });
-  saveButton.addEventListener("click", async() => {
-    if(!selectedPictureId) 
-      return;
 
-    const response = await fetch(`/api/saved-photos/${selectedPictureId}`, {
+  // collection selection
+  const collectionBtn = document.getElementById("collectionButton");
+  const collectionOverlay = document.querySelector(".collection-overlay");
+  collectionBtn
+    .addEventListener("click", () => {
+      collectionOverlay.style.display = "flex";
+    })
+    // save button
+    .saveButton.addEventListener("click", async () => {
+      if (!selectedPictureId) return;
+
+      const response = await fetch(`/api/saved-photos/${selectedPictureId}`, {
         method: "POST",
-        headers: {[csrfHeader]: csrfToken}});
-        
-        if(response.ok){
-          saveButton.textContent = "Tersimpan";
-        }
-        else{
-          console.error("Gagal menyimpan foto")
-        }
-  });
+        headers: { [csrfHeader]: csrfToken },
+      });
 
+      if (response.ok) {
+        saveButton.textContent = "Tersimpan";
+      } else {
+        console.error("Gagal menyimpan foto");
+      }
+    });
+});
+const createTrigger = document.querySelector(".createFolder");
+const createCollection = document.querySelector(".createContainer");
+const closeFormCreate = document.getElementById("closeCreate");
+closeFormCreate.addEventListener("click", () => {
+  createCollection.style.display = "none";
+});
+createTrigger.addEventListener("click", () => {
+  createCollection.style.display = "flex";
 });

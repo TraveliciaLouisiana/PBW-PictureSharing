@@ -38,4 +38,5 @@ out/
 ###  local picture ###
 *.jpg
 *.png
-Shashin/src/main/resources/application.properties
+/src/main/resources/application.properties
+/build.gradle.kts
