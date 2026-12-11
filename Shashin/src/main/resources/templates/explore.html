@@ -45,10 +45,8 @@
                 </div>
             </div>
             <section>
-                <img th:each="photo : ${photos}"
-                    th:src="${photo.image_url}"
-                    th:alt="${photo.judul}"
-                    th:title="${photo.judul}"
+                <img class="explore-photo" th:each="photo : ${photos}" th:src="${photo.image_url}"
+                    th:attr="data-photo-id=${photo.id_gambar}" th:alt="${photo.judul}" th:title="${photo.judul}"
                     loading="lazy">
                 <p th:if="${#lists.isEmpty(photos)}">Belum ada foto yang di-upload.</p>
             </section>
@@ -83,15 +81,20 @@
                     <input type="text" name="title" id="title">
                     <label for="description">Description</label>
                     <input type="text" name="description" id="description">
-                    <label for="tagIds">Tags</label>
-                    <select th:field="*{tagIds}" id="tagIds" multiple>
-                        <option
-                        th:each="tag : ${tags}"
-                        th:value="${tag.idTag}"
-                        th:text="${tag.namaTag}"
-                        >
-                        </option>
-                    </select>
+                    <div class="tag-picker">
+                        <label for="tagIds">Tags</label>
+                        <div class="selectedTag">
+                            <span class="tag-placeholder">select one or more tags</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="option-container">
+                            <label class="option" th:each="tag : ${tags}">
+                                <input type="checkbox" th:field="*{tagIds}" th:value="${tag.idTag}">
+                                <span th:text="${tag.namaTag}"></span>
+                            </label>
+                        </div>
+
+                    </div>
                     <div class="buttonForm">
                         <button type="submit">Upload</button>
                         <button type="button">Cancel</button>
@@ -99,6 +102,24 @@
                 </div>
             </div>
         </form>
+    </div>
+    <div class="picture-overlay">
+        <div class="pictureDetail">
+            <button id="backButton"><i class="fa-solid fa-chevron-left"></i></button>
+            <img src="" alt="" id="detailImg">
+            <div class="caption_section">
+                <h3 id="detailTitle"></h3>
+                <p id="detailDesc"></p>
+                <button id="saveButton"><i class="fa-regular fa-bookmark"></i> Simpan</button>
+                <span class="userDetail">
+                    <i class="fa-regular fa-circle-user"></i>
+                    <span id="user"></span>
+                </span>
+                <div id="tagContainer">
+                    <span id="tag"></span>
+                </div>
+            </div>
+        </div>
     </div>
     <script th:src="@{js/explore/script.js}"></script>
     <script th:src="@{/js/upload/script.js}"></script>

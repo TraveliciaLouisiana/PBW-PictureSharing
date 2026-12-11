@@ -1,7 +1,6 @@
 package com.example.picturesharing.controller;
 
 import java.io.IOException;
-import java.util.List;
 
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -10,11 +9,14 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.example.picturesharing.dto.RegisterRequest;
 import com.example.picturesharing.dto.UploadPhoto;
 import com.example.picturesharing.exception.BadRequestException;
+import com.example.picturesharing.model.Picture;
 import com.example.picturesharing.model.User;
 import com.example.picturesharing.repository.UserRepository;
 import com.example.picturesharing.service.AuthService;
@@ -72,7 +74,7 @@ public class UserController {
     public String logInView() {
         return "log-in";
     }
-   
+
     // Bagian Tag
     private void addTagToModel(Model model) {
         model.addAttribute("tags", tagService.getAllTags("", ""));
@@ -90,8 +92,23 @@ public class UserController {
         return "explore";
     }
 
+    @GetMapping("/explore/photo/{idGambar}")
+    @ResponseBody
+    public Picture photoDetail(@PathVariable int idGambar) {
+        return pictureService.getPictureDetail(idGambar);
+    }
+
+    @GetMapping("/profile/photo/{idGambar}")
+    @ResponseBody
+    public Picture pictureProfileDetail(@PathVariable int idGambar, Authentication authentication) {
+        User user = userRepository.findByUsername(authentication.getName())
+                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+        return pictureService.getPictureDetailByUserId(user.getIdUser(), idGambar);
+    }
+
     @PostMapping("/explore")
-    public String uploadPost(@Valid @ModelAttribute("postPhoto") UploadPhoto uploadPhoto, BindingResult bindingResult,
+    public String uploadPost(
+            @Valid @ModelAttribute("postPhoto") UploadPhoto uploadPhoto, BindingResult bindingResult,
             Authentication authentication, Model model) {
         if (bindingResult.hasErrors()) {
             model.addAttribute("openUploadForm", true);
@@ -121,7 +138,13 @@ public class UserController {
     }
 
     @GetMapping("/profile")
-    public String profilePage() {
+    public String profilePage(Model model, Authentication authentication) {
+        User user = userRepository.findByUsername(authentication.getName())
+                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+
+        model.addAttribute(
+                "photos",
+                pictureService.getAllPicturesByUserID(user.getIdUser()));
         return "profile";
     }
 }
