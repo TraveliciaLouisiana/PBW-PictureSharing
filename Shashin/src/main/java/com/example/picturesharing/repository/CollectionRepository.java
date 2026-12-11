@@ -1,0 +1,75 @@
+package com.example.picturesharing.repository;
+
+import java.util.List;
+
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Repository;
+
+import com.example.picturesharing.model.Picture;
+
+@Repository
+public class CollectionRepository {
+    private final JdbcTemplate jdbcTemplate;
+
+    public CollectionRepository(JdbcTemplate jdbcTemplate) {
+        this.jdbcTemplate = jdbcTemplate;
+    }
+
+    public void createSavedPhotoCollection(Integer userId) {
+        String sql = """
+                    INSERT INTO
+                        collection (id_pengguna, nama_list, deskripsi_list)
+                    VALUES (?,?,?)
+                """;
+
+        jdbcTemplate.update(sql, userId, "Saved Photos", "Saved photos");
+    }
+
+    public boolean saveToCollectionPhotos(Integer userId, Integer pictureId) {
+        String sql = """
+                    INSERT INTO
+                        collection_gambar(id_collection, id_gambar)
+                    SELECT
+                        c.id_list, ?
+                    FROM
+                        collection c
+                    WHERE
+                        c.id_pengguna = ? AND c.nama_list = 'Saved Photos'
+                    ON CONFLICT (id_collection, id_gambar)
+                    DO NOTHING
+                """;
+
+        return jdbcTemplate.update(sql, pictureId, userId) > 0;
+    }
+
+    public List<Picture> getCollectionPhotosByUserId(Integer userId){
+        String sql = """
+            SELECT
+                g.id_gambar,
+                g.judul,
+                g.deskripsi,
+                g.image_url,
+                g.uploaded_at
+            FROM 
+                collection c
+            JOIN 
+                collection_gambar cg ON cg.id_collection = c.id_list
+            JOIN
+                gambar g ON g.id_gambar = cg.id_gambar
+            WHERE
+                c.id_pengguna = ?  AND c.nama_list = 'Saved Photos'
+            ORDER BY
+                cg.saved_at DESC;
+        """;
+
+        return jdbcTemplate.query(sql, (rs, rowNum) -> {
+            Picture picture = new Picture();
+            picture.setIdGambar(rs.getInt("id_gambar"));
+            picture.setTitle(rs.getString("judul"));
+            picture.setDescription(rs.getString("deskripsi"));
+            picture.setUrl(rs.getString("image_url"));
+            picture.setUploadedAt(rs.getString("uploaded_at"));
+            return picture;
+        }, userId);
+    }
+}

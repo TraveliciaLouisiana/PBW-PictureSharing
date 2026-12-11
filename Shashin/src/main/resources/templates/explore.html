@@ -4,6 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="_csrf" th:content="${_csrf.token}">
+    <meta name="_csrf_header" th:content="${_csrf.headerName}">
+
     <title>Explore</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
         integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
@@ -17,7 +20,6 @@
             <div class="top-section">
                 <span class="sidebarTitle">Shashin</span>
                 <a th:href="@{/explore}" class="menuTab"><i class="fa-regular fa-house"></i>Home</a></i>
-                <a th:href="@{/search}" class="menuTab"><i class="fa-regular fa-compass"></i>Search</a>
                 <button type="button" id="openUpload" class="menuTab">
                     <i class="fa-regular fa-square-plus"></i>Upload
                 </button>
@@ -30,18 +32,17 @@
         <main>
             <div class="search-section">
                 <div class="searchNavigation">
-                    <input type="text" id="search" placeholder="search image">
+                    <input type="text" id="search" placeholder="search image" th:value="${query}">
                     <a th:href="@{/profile}" class="profile"><i class="fa-regular fa-circle-user"></i></a>
                 </div>
                 <div class="quick-filter">
-                    <button>All</button>
-                    <button>Typography</button>
-                    <button>Cars</button>
-                    <button>Technology</button>
-                    <button>Nature</button>
-                    <button>Food</button>
-                    <button>portrait</button>
-                    <button>wallpaper</button>
+                    <button type="button" data-tag-id=""
+                        th:classappend="${selectedTagId == null} ? 'active' : ''">All</button>
+
+                    <button type="button" th:each="tag : ${tags}" th:attr="data-tag-id=${tag.idTag}"
+                        th:text="${tag.namaTag}"
+                        th:classappend="${selectedTagId != null and selectedTagId == tag.idTag} ? 'active' : ''">
+                    </button>
                 </div>
             </div>
             <section>

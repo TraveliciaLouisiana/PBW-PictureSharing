@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.example.picturesharing.dto.RegisterRequest;
@@ -20,6 +21,7 @@ import com.example.picturesharing.model.Picture;
 import com.example.picturesharing.model.User;
 import com.example.picturesharing.repository.UserRepository;
 import com.example.picturesharing.service.AuthService;
+import com.example.picturesharing.service.CollectionService;
 import com.example.picturesharing.service.PictureService;
 import com.example.picturesharing.service.TagService;
 
@@ -31,13 +33,15 @@ public class UserController {
     private final UserRepository userRepository;
     private final PictureService pictureService;
     private final TagService tagService;
+    private final CollectionService collectionService;
 
     public UserController(AuthService authService, UserRepository userRepository, PictureService pictureService,
-            TagService tagService) {
+            TagService tagService, CollectionService collectionService) {
         this.authService = authService;
         this.userRepository = userRepository;
         this.pictureService = pictureService;
         this.tagService = tagService;
+        this.collectionService = collectionService;
     }
 
     @GetMapping("/")
@@ -85,10 +89,21 @@ public class UserController {
     }
 
     @GetMapping("/explore")
-    public String explorePage(Model model) {
+    public String explorePage(@RequestParam(required = false) Integer tagId,
+            @RequestParam(required = false) String query, Model model) {
+        String searchQuery = query == null ? "" : query.trim();
+        Integer selectedTagId = tagId != null && tagId > 0 ? tagId : null;
+        boolean hasQuery = !searchQuery.isEmpty();
+
         model.addAttribute("postPhoto", new UploadPhoto());
         addTagToModel(model);
-        addPhotosToModel(model);
+        model.addAttribute("selectedTagId", selectedTagId);
+        model.addAttribute("query", searchQuery);
+        model.addAttribute("photos", !hasQuery
+                ? (selectedTagId == null
+                        ? pictureService.getAllPicture()
+                        : pictureService.getAllPictureByTags(selectedTagId))
+                : pictureService.getAllPictureByQuery(searchQuery, selectedTagId));
         return "explore";
     }
 
@@ -145,6 +160,10 @@ public class UserController {
         model.addAttribute(
                 "photos",
                 pictureService.getAllPicturesByUserID(user.getIdUser()));
+        model.addAttribute(
+        "savedPhotos",
+        collectionService.getCollectionPhotosByUserId(user.getIdUser()));
+        
         return "profile";
     }
 }

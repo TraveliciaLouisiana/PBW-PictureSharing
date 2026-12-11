@@ -149,6 +149,52 @@ public class PictureRepository {
         }, idGambar, idUser);
     }
 
+    public List<Picture> getAllPictureByTag(int idTag) {
+        String sql = """
+                    SELECT DISTINCT
+                        g.id_gambar, g.judul, g.deskripsi, g.image_url, g.uploaded_at
+                    FROM gambar g
+                    JOIN tag_mapping tm ON tm.id_gambar = g.id_gambar
+                    WHERE tm.id_tag = ?
+                    ORDER BY g.uploaded_at DESC
+                """;
+        return jdbcTemplate.query(sql, (ResultSet rs, int rowNum) -> {
+            Picture picture = new Picture();
+            picture.setIdGambar(rs.getInt("id_gambar"));
+            picture.setTitle(rs.getString("judul"));
+            picture.setDescription(rs.getString("deskripsi"));
+            picture.setUrl(rs.getString("image_url"));
+            picture.setUploadedAt(rs.getString("uploaded_at"));
+            return picture;
+        }, idTag);
+    }
+
+    public List<Picture> getAllPictureBySearch(String query, Integer idTag) {
+        String keyword = query == null ? "" : query.trim();
+        String sql = """
+                    SELECT
+                        g.id_gambar, g.judul, g.deskripsi, g.image_url, g.uploaded_at
+                    FROM gambar g
+                    WHERE g.deskripsi ILIKE ?
+                      AND (COALESCE(?, 0) = 0 OR EXISTS (
+                          SELECT 1
+                          FROM tag_mapping tm
+                          WHERE tm.id_gambar = g.id_gambar
+                            AND tm.id_tag = ?
+                      ))
+                    ORDER BY g.uploaded_at DESC
+                """;
+        return jdbcTemplate.query(sql, (ResultSet rs, int rowNum) -> {
+            Picture picture = new Picture();
+            picture.setIdGambar(rs.getInt("id_gambar"));
+            picture.setTitle(rs.getString("judul"));
+            picture.setDescription(rs.getString("deskripsi"));
+            picture.setUrl(rs.getString("image_url"));
+            picture.setUploadedAt(rs.getString("uploaded_at"));
+            return picture;
+        }, "%" + keyword + "%", idTag, idTag);
+    }
+
     public int countAllPicture() {
         String sql = "SELECT COUNT(*) FROM gambar";
         return jdbcTemplate.queryForObject(sql, Integer.class);
