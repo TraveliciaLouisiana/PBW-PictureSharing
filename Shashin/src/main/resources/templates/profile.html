@@ -18,7 +18,6 @@
             <div class="top-section">
                 <span class="sidebarTitle">Shashin</span>
                 <a th:href="@{/explore}" class="menuTab"><i class="fa-regular fa-house"></i>Home</a></i>
-                <a th:href="@{/search}" class="menuTab"><i class="fa-regular fa-compass"></i>Search</a>
                 <a th:href="@{/upload}" class="menuTab"><i class="fa-regular fa-square-plus"></i>Upload</a>
                 <a th:href="@{/save}" class="menuTab"><i class="fa-regular fa-bookmark"></i>Bookmark</a>
             </div>
@@ -82,55 +81,63 @@
                 </div>
             </div>
             <div class="content" id="saved-content" hidden>
-                <div class="placeholderPhoto" th:if="${#lists.isEmpty(savedPhotos)}">
+                <section class="MyPhotos collection-list">
+                    <article class="photo-card" th:each="collection : ${collections}">
+                        <div class="collection-cover" aria-hidden="true"></div>
+                        <h3 th:text="${collection.nama_list}"></h3>
+                        <p class="collection-meta">
+                            <span th:text="|${collection.photo_count} elements|"></span>
+                        </p>
+                    </article>
+                </section>
+                <div class="placeholderPhoto" th:if="${#lists.isEmpty(collections)}">
                     <h2>No saved photos here</h2>
                     <p>Your saved photos will appear here</p>
                 </div>
-        
-            <section class="MyPhotos">
-                <div class="photo-card" th:each="photo : ${savedPhotos}">
-                    <img  th:src="@{/uploads/{filename}(filename=${photo.url})}"
-                          th:alt="${photo.title}"
-                          loading="lazy">
-                </div>
-            </section>
-    </div>
 
-    </main>
-
-    <div class="edit_profile" id="popup">
-        <div class="edit_content">
-            <aside class="sidebar-profile">
-                <i class="fa-regular fa-circle-xmark" id="closePopup"></i>
-                <button class="tabEdit" id="profileEdit"><i class="fa-regular fa-user"></i>Profile</button>
-                <button class="tabEdit" id="accountEdit"><i class="fa-solid fa-gear"></i>Account Details</button>
-            </aside>
-            <div class="profile_details">
-                <h2> Profile</h2>
-                <label>username</label>
-                <input type="text" name="username">
-                <label>full name</label>
-                <input type="text" name="username">
-
-                <label>Bio</label>
-                <textarea maxlength="200"></textarea>
-
-                <button id="close_button" class="button">Cancel</button>
-                <button id="save_changes" class="button">Save Changes</button>
+                <section class="MyPhotos">
+                    <div class="photo-card" th:each="photo : ${savedPhotos}">
+                        <img th:src="@{/uploads/{filename}(filename=${photo.url})}" th:alt="${photo.title}"
+                            loading="lazy">
+                    </div>
+                </section>
             </div>
-            <div class="account_details">
-                <h2>Edit Profile</h2>
-                <label>Username</label>
-                <input type="text" name="username">
 
-                <label>Email</label>
-                <input type="text" name="email">
+        </main>
 
-                <button id="close_button" class="button">Cancel</button>
-                <button id="save_changes" class="button">Save Changes</button>
+        <div class="edit_profile" id="popup">
+            <div class="edit_content">
+                <aside class="sidebar-profile">
+                    <i class="fa-regular fa-circle-xmark" id="closePopup"></i>
+                    <button class="tabEdit" id="profileEdit"><i class="fa-regular fa-user"></i>Profile</button>
+                    <button class="tabEdit" id="accountEdit"><i class="fa-solid fa-gear"></i>Account Details</button>
+                </aside>
+                <div class="profile_details">
+                    <h2> Profile</h2>
+                    <label>username</label>
+                    <input type="text" name="username">
+                    <label>full name</label>
+                    <input type="text" name="username">
+
+                    <label>Bio</label>
+                    <textarea maxlength="200"></textarea>
+
+                    <button id="close_button" class="button">Cancel</button>
+                    <button id="save_changes" class="button">Save Changes</button>
+                </div>
+                <div class="account_details">
+                    <h2>Edit Profile</h2>
+                    <label>Username</label>
+                    <input type="text" name="username">
+
+                    <label>Email</label>
+                    <input type="text" name="email">
+
+                    <button id="close_button" class="button">Cancel</button>
+                    <button id="save_changes" class="button">Save Changes</button>
+                </div>
             </div>
         </div>
-    </div>
 
 
     </div>

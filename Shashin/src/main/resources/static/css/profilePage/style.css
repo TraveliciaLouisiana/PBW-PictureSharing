@@ -236,6 +236,18 @@ button {
   display: block;
   aspect-ratio: 4/5;
 }
+
+.collection-cover {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  background-color: #f1f0ee;
+}
+
+.collection-meta {
+  color: #9b9692;
+  margin: 0.35rem 0 0;
+}
 .report-photo {
   display: flex;
   align-items: center;

@@ -111,7 +111,26 @@
             <div class="caption_section">
                 <h3 id="detailTitle"></h3>
                 <p id="detailDesc"></p>
-                <button id="saveButton"><i class="fa-regular fa-bookmark"></i> Simpan</button>
+                <div class="CTADetail">
+                    <button id="collectionButton">Collection <i class="fa-solid fa-chevron-down"></i></button>
+                    <div class="collection-overlay">
+                        <div id="collectionContent">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRIZ_b-XygQOczxAbLVS1AzYSdTEmzGBAdkat7lBt-fg&s=10"
+                                alt="">
+                            <span>Scenery</span>
+                        </div>
+                        <div id="collectionContent">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRIZ_b-XygQOczxAbLVS1AzYSdTEmzGBAdkat7lBt-fg&s=10"
+                                alt="">
+                            <span>Scenery</span>
+                        </div>
+                        <div id="collectionContent" class="createFolder">
+                            <i class="fa-regular fa-square-plus"></i>
+                            <span>Create Collections</span>
+                        </div>
+                    </div>
+                    <button id="saveButton"><i class="fa-regular fa-bookmark"></i> Simpan</button>
+                </div>
                 <span class="userDetail">
                     <i class="fa-regular fa-circle-user"></i>
                     <span id="user"></span>
@@ -121,6 +140,16 @@
                 </div>
             </div>
         </div>
+    </div>
+    <div class="createContainer">
+        <form id="createCollection" method="post" th:action="@{/api/collections/create}">
+            <div class="header">
+                <span>New collection</span>
+                <i class="fa-solid fa-xmark" id="closeCreate"></i>
+            </div>
+            <input type="text" placeholder="New Collection" name="collectionTitle">
+            <button type="submit">Create collection</button>
+        </form>
     </div>
     <script th:src="@{js/explore/script.js}"></script>
     <script th:src="@{/js/upload/script.js}"></script>
