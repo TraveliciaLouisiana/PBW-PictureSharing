@@ -86,13 +86,21 @@ public class UserController {
     }
 
     @GetMapping("/explore")
-    public String explorePage(@RequestParam(required = false) Integer tagId, Model model) {
+    public String explorePage(@RequestParam(required = false) Integer tagId,
+            @RequestParam(required = false) String query, Model model) {
+        String searchQuery = query == null ? "" : query.trim();
+        Integer selectedTagId = tagId != null && tagId > 0 ? tagId : null;
+        boolean hasQuery = !searchQuery.isEmpty();
+
         model.addAttribute("postPhoto", new UploadPhoto());
         addTagToModel(model);
-        model.addAttribute("selectedTagId", tagId);
-        model.addAttribute("photos", tagId == null
-                ? pictureService.getAllPicture()
-                : pictureService.getAllPictureByTags(tagId));
+        model.addAttribute("selectedTagId", selectedTagId);
+        model.addAttribute("query", searchQuery);
+        model.addAttribute("photos", !hasQuery
+                ? (selectedTagId == null
+                        ? pictureService.getAllPicture()
+                        : pictureService.getAllPictureByTags(selectedTagId))
+                : pictureService.getAllPictureByQuery(searchQuery, selectedTagId));
         return "explore";
     }
 

@@ -129,6 +129,21 @@ public class PictureService {
         return responses;
     }
 
+    public List<PhotoResponse> getAllPictureByQuery(String query, Integer idTag) {
+        List<Picture> photos = pictureRepository.getAllPictureBySearch(query, idTag);
+        List<PhotoResponse> responses = new ArrayList<>();
+        for (Picture picture : photos) {
+            PhotoResponse photoResponse = new PhotoResponse();
+            photoResponse.setJudul(picture.getTitle());
+            photoResponse.setId_gambar(picture.getIdGambar());
+            photoResponse.setDeskripsi(picture.getDescription());
+            photoResponse.setUploaded_at(picture.getUploadedAt());
+            photoResponse.setImage_url("/uploads/" + picture.getUrl());
+            responses.add(photoResponse);
+        }
+        return responses;
+    }
+
     public int countAllPictures() {
         return pictureRepository.countAllPicture();
     }

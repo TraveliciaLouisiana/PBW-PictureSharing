@@ -79,4 +79,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
     window.location.href = url.toString();
   });
+
+  // description search; keep any selected tag in the URL
+  const searchInput = document.getElementById("search");
+  searchInput.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter") return;
+
+    event.preventDefault();
+    const query = searchInput.value.trim();
+    const url = new URL(window.location.href);
+
+    if (query) {
+      url.searchParams.set("query", query);
+    } else {
+      url.searchParams.delete("query");
+    }
+
+    window.location.href = url.toString();
+  });
 });

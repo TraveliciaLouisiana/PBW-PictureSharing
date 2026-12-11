@@ -29,14 +29,16 @@
         <main>
             <div class="search-section">
                 <div class="searchNavigation">
-                    <input type="text" id="search" placeholder="search image">
+                    <input type="text" id="search" placeholder="search image" th:value="${query}">
                     <a th:href="@{/profile}" class="profile"><i class="fa-regular fa-circle-user"></i></a>
                 </div>
                 <div class="quick-filter">
-                    <button type="button" data-tag-id="">All</button>
+                    <button type="button" data-tag-id=""
+                        th:classappend="${selectedTagId == null} ? 'active' : ''">All</button>
 
                     <button type="button" th:each="tag : ${tags}" th:attr="data-tag-id=${tag.idTag}"
-                        th:text="${tag.namaTag}">
+                        th:text="${tag.namaTag}"
+                        th:classappend="${selectedTagId != null and selectedTagId == tag.idTag} ? 'active' : ''">
                     </button>
                 </div>
             </div>
