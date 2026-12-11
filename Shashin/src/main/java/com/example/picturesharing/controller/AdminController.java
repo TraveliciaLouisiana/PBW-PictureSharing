@@ -1,5 +1,6 @@
 package com.example.picturesharing.controller;
 
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -110,8 +111,14 @@ public class AdminController {
     }
 
     @PostMapping("/tags/add")
-    public String addTag(@RequestParam("namaTag") String namaTag) {
-        tagService.addTag(namaTag);
+    public String addTag(@RequestParam("namaTag") String namaTag, RedirectAttributes redirectAttributes) {
+        try {
+            tagService.addTag(namaTag);
+            redirectAttributes.addFlashAttribute("successMessage", "Tag added successfully");
+        }catch (DuplicateKeyException e) {
+            redirectAttributes.addFlashAttribute("errorMessage", "Tag already exist");
+        }
+     
         return "redirect:/admin/tags";
     }
 
