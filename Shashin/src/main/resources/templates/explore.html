@@ -17,7 +17,6 @@
             <div class="top-section">
                 <span class="sidebarTitle">Shashin</span>
                 <a th:href="@{/explore}" class="menuTab"><i class="fa-regular fa-house"></i>Home</a></i>
-                <a th:href="@{/search}" class="menuTab"><i class="fa-regular fa-compass"></i>Search</a>
                 <button type="button" id="openUpload" class="menuTab">
                     <i class="fa-regular fa-square-plus"></i>Upload
                 </button>
@@ -34,14 +33,11 @@
                     <a th:href="@{/profile}" class="profile"><i class="fa-regular fa-circle-user"></i></a>
                 </div>
                 <div class="quick-filter">
-                    <button>All</button>
-                    <button>Typography</button>
-                    <button>Cars</button>
-                    <button>Technology</button>
-                    <button>Nature</button>
-                    <button>Food</button>
-                    <button>portrait</button>
-                    <button>wallpaper</button>
+                    <button type="button" data-tag-id="">All</button>
+
+                    <button type="button" th:each="tag : ${tags}" th:attr="data-tag-id=${tag.idTag}"
+                        th:text="${tag.namaTag}">
+                    </button>
                 </div>
             </div>
             <section>

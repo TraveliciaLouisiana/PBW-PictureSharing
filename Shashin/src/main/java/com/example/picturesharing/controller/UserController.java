@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.example.picturesharing.dto.RegisterRequest;
@@ -85,10 +86,13 @@ public class UserController {
     }
 
     @GetMapping("/explore")
-    public String explorePage(Model model) {
+    public String explorePage(@RequestParam(required = false) Integer tagId, Model model) {
         model.addAttribute("postPhoto", new UploadPhoto());
         addTagToModel(model);
-        addPhotosToModel(model);
+        model.addAttribute("selectedTagId", tagId);
+        model.addAttribute("photos", tagId == null
+                ? pictureService.getAllPicture()
+                : pictureService.getAllPictureByTags(tagId));
         return "explore";
     }
 

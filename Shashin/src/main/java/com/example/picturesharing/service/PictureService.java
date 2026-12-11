@@ -6,7 +6,6 @@ import java.util.List;
 
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
@@ -113,6 +112,21 @@ public class PictureService {
         } catch (EmptyResultDataAccessException e) {
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Foto tidak ditemukan", e);
         }
+    }
+
+    public List<PhotoResponse> getAllPictureByTags(int idTag) {
+        List<Picture> photos = pictureRepository.getAllPictureByTag(idTag);
+        List<PhotoResponse> responses = new ArrayList<>();
+        for (Picture picture : photos) {
+            PhotoResponse photoResponse = new PhotoResponse();
+            photoResponse.setJudul(picture.getTitle());
+            photoResponse.setId_gambar(picture.getIdGambar());
+            photoResponse.setDeskripsi(picture.getDescription());
+            photoResponse.setUploaded_at(picture.getUploadedAt());
+            photoResponse.setImage_url("/uploads/" + picture.getUrl());
+            responses.add(photoResponse);
+        }
+        return responses;
     }
 
     public int countAllPictures() {
