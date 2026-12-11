@@ -83,9 +83,15 @@ public class AdminController {
 
     // menampilkan daftar tag
     @GetMapping("/tags")
-    public String tags(Model model) {
-        List<Tag> tags = tagService.getAllTags();
+    public String tags(
+        @RequestParam(defaultValue = "") String search, 
+        @RequestParam(name = "sortDirection", defaultValue = "ASC") String direction,
+        Model model) {
+        List<Tag> tags = tagService.getAllTags(search, direction);
+
         model.addAttribute("tags", tags);
+        model.addAttribute("search", search);
+        model.addAttribute("sortDirection", direction);
         return "tags";
     }
 

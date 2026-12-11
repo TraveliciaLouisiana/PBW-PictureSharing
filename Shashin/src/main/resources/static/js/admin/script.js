@@ -1,15 +1,21 @@
 const tagChart = document.getElementById("tag-chart")
+const response = await fetch(tagChart.dataset.url);
+
+if(!response.ok){
+    throw new Error("Could not get statistics")
+}
+
+const tags = await response.json();
 
 new Chart(tagChart, {
     type: "bar",
     data: {
-        labels: ["Nature", "Food", "Cars"],
-    datasets: [{
+        labels: tags.map(tag => tag.namaTag),
+         datasets: [{
             label: "Number of Images",
-            data: [100, 200, 300],
-            borderRadius: 5
-        }]
-    },
+            data : tags.map(tag => tag.count)
+            }]
+        },
     options: {
         responsive: true,
         maintainAspectRatio: false,

@@ -75,7 +75,7 @@ public class UserController {
    
     // Bagian Tag
     private void addTagToModel(Model model) {
-        model.addAttribute("tags", tagService.getAllTags());
+        model.addAttribute("tags", tagService.getAllTags("", ""));
     }
 
     private void addPhotosToModel(Model model) {

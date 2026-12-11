@@ -38,7 +38,8 @@ public class TagRepository {
         return jdbcTemplate.update(sql, idTag);
     }
 
-    public List<Tag> findAll() {
+    public List<Tag> findAllTags(String search, String sortDirection) {
+        String direction = "DESC".equalsIgnoreCase(sortDirection) ? "DESC" : "ASC";
         String sql = """
              SELECT 
                 t.id_tag, t.nama_tag, COUNT(tm.id_gambar) AS image_count
@@ -46,11 +47,12 @@ public class TagRepository {
                 tag t
             LEFT JOIN 
                 tag_mapping tm ON tm.id_tag = t.id_tag
+            WHERE 
+                t.nama_tag ILIKE ?
             GROUP BY 
                 t.id_tag, t.nama_tag
-            ORDER BY t.nama_tag
-                """;
-        return jdbcTemplate.query(sql, this::mapRow);// dari tiap SQL panggil; maprow untuk ubah jadi Object tag
+            ORDER BY t.nama_tag """ + " " + direction;
+        return jdbcTemplate.query(sql, this::mapRow, "%" + search + "%");// dari tiap SQL panggil; maprow untuk ubah jadi Object tag
     }
 
     // setting tag baru dari id kalau ada peruabhan nama tag
@@ -70,6 +72,7 @@ public class TagRepository {
         Tag tag = new Tag();
         tag.setIdTag(rs.getInt("id_tag"));
         tag.setNamaTag(rs.getString("nama_tag"));
+        tag.setCount(rs.getLong("image_count"));
         return tag;
     }
 

@@ -58,6 +58,16 @@
                     <input type="search" name="search" th:value="${search}" placeholder="Search username or name">
 
                     <button type="submit">Search</button>
+
+                    <select name="sortBy" onchange="this.form.submit()">
+                        <option value="username" th:selected="${sortBy == 'username'}">Username</option>
+                        <option value="email" th:selected="${sortBy == 'email'}">Email</option>
+                    </select>
+
+                    <select name="sortDirection" onchange="this.form.submit()">
+                        <option value="ASC" th:selected="${sortDirection == 'ASC'}">A-Z</option>
+                        <option value="DESC" th:selected="${sortDirection == 'DESC'}">Z-A</option>
+                    </select>
                 </form>
 
                 <table>
@@ -92,6 +102,15 @@
                         </tr>
                     </tbody>
                 </table>
+
+                <form id="users-filter" method="get" th:action="@{/admin/users}" class="toolbar">
+                    <div class="pagination" th:if="${totalPages > 0}">
+                        <button type="submit" name="page" th:value="${currentPage - 1}"
+                            th:if="${hasPrevious}">Previous</button>
+                        <span th:text="'Page ' + ${currentPage} + ' of ' + ${totalPages}"></span>
+                        <button type="submit" name="page" th:value="${currentPage + 1}" th:if="${hasNext}">Next</button>
+                    </div>
+                </form>
             </div>
         </main>
     </div>
