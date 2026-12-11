@@ -15,8 +15,8 @@ public class TagService {
         this.tagRepository = tagRepository;
     }
 
-    public List<Tag> getAllTags(){
-        return tagRepository.findAll();
+    public List<Tag> getAllTags(String search, String sortDirection){
+        return tagRepository.findAllTags(search, sortDirection);
     }
 
     public int addTag(String namaTag){

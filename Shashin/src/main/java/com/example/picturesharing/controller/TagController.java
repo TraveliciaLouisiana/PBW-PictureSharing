@@ -28,7 +28,7 @@ public class TagController {
     // ambil semau tag trus di return format JSON
     @GetMapping
     public List<Tag> getAllTags() {
-        return tagService.getAllTags();
+        return tagService.getAllTags("", "");
     }
 
     // nambahin tag
