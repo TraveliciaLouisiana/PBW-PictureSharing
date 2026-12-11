@@ -19,7 +19,8 @@ public class ReportService {
         this.reportRepository = reportRepository;
     }
 
-    public ReportPageResponse getReports(String category, String search, String sortBy, String sortDirection, int page, int size) {
+    public ReportPageResponse getReports(String category, String search, String sortBy, String sortDirection, int page,
+            int size) {
         if (page < 1) {
             page = 1;
         }
@@ -32,50 +33,25 @@ public class ReportService {
 
         List<Report> reports = reportRepository.findAllReports(category, search, sortBy, sortDirection, size, offset);
 
-        long totalItems = reportRepository.countReports(category, search); // menghitung total laporan 
+        long totalItems = reportRepository.countReports(category, search); // menghitung total laporan
 
         return new ReportPageResponse(reports, page, size, totalItems);
     }
 
     // menyelesaikan laporan tanpa menghapus gambar
     @Transactional
-    public boolean dismissReport(int idLaporan, String adminUsername) {
-        Integer idAdmin = reportRepository.findAdminIdByUsername(adminUsername);
-
-        if (idAdmin == null) {
-            throw new IllegalArgumentException("Admin is not found");
-        }
-
+    public boolean dismissReport(int idLaporan) {
         int updated = reportRepository.updateReportStatus(idLaporan);
-
-        if (updated == 0) {
-            return false;
-        }
-
-        reportRepository.insertReportLog(idAdmin, idLaporan,"don't delete");
-        return true;
+        return updated > 0;
     }
 
     // menghapus gambar yang dilaporkan
     @Transactional
-    public boolean deleteReportedImage(
-            int idLaporan,
-            String adminUsername) {
-
-        Integer idAdmin =
-            reportRepository.findAdminIdByUsername(adminUsername);
-
-        if (idAdmin == null) {
-            throw new IllegalArgumentException("Admin is not found");
-        }
-
+    public boolean deleteReportedImage(int idLaporan) {
         Report report = reportRepository.findReportById(idLaporan);
-
         if (report == null) {
             return false;
         }
-
-        reportRepository.insertReportLog(idAdmin, idLaporan, "delete"); 
         int deleted = reportRepository.deletePicture(report.getIdGambar());
         return deleted > 0;
     }

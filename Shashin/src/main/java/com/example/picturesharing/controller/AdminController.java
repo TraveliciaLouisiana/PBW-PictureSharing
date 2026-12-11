@@ -1,5 +1,6 @@
 package com.example.picturesharing.controller;
 
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -110,8 +111,14 @@ public class AdminController {
     }
 
     @PostMapping("/tags/add")
-    public String addTag(@RequestParam("namaTag") String namaTag) {
-        tagService.addTag(namaTag);
+    public String addTag(@RequestParam("namaTag") String namaTag, RedirectAttributes redirectAttributes) {
+        try {
+            tagService.addTag(namaTag);
+            redirectAttributes.addFlashAttribute("successMessage", "Tag added successfully");
+        }catch (DuplicateKeyException e) {
+            redirectAttributes.addFlashAttribute("errorMessage", "Tag already exist");
+        }
+     
         return "redirect:/admin/tags";
     }
 
@@ -152,8 +159,7 @@ public class AdminController {
     // menolak laporan (gambar tidak dihapus)
     @PostMapping("/reports/{idLaporan}/dismiss")
     public String dismissReport(@PathVariable int idLaporan, HttpSession session, RedirectAttributes redirectAttributes) {
-        String username = (String) session.getAttribute("username");
-        boolean success = reportService.dismissReport(idLaporan, username);
+        boolean success = reportService.dismissReport(idLaporan);
 
         if (success) {
             redirectAttributes.addFlashAttribute("success", "Report dismissed successfully.");
@@ -167,9 +173,7 @@ public class AdminController {
     // menghapus gambar yang dilaporkan
     @PostMapping("/reports/{idLaporan}/delete-image") 
     public String deleteReportedImage(@PathVariable int idLaporan, HttpSession session,RedirectAttributes redirectAttributes) {
-        String username = (String) session.getAttribute("username");
-
-        boolean success = reportService.deleteReportedImage(idLaporan, username);
+        boolean success = reportService.deleteReportedImage(idLaporan);
 
         if (success) {
             redirectAttributes.addFlashAttribute("success", "Image deleted successfully.");
