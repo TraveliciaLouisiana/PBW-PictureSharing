@@ -69,7 +69,7 @@ CREATE TABLE tag_mapping(
         references tag(id_tag)
         on delete cascade,
     CONSTRAINT pk_tag_mapping
-    PRIMARY KEY (id_tag, id_gambar)
+        PRIMARY KEY (id_tag, id_gambar)
 );
 
 create table collection(
@@ -134,3 +134,5 @@ create table log_laporan(
     CONSTRAINT jenis_action CHECK (action in('hapus', 'tidak hapus')),
     CONSTRAINT id_lapor UNIQUE (id_laporan)
 );
+
+

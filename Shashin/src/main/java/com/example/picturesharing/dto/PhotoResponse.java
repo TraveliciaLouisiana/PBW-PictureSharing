@@ -6,6 +6,7 @@ public class PhotoResponse {
     private String deskripsi;
     private String image_url;
     private String uploaded_at;
+    private String[] tags;
 
     public int getId_gambar() {
         return id_gambar;
@@ -45,6 +46,14 @@ public class PhotoResponse {
 
     public void setUploaded_at(String uploaded_at) {
         this.uploaded_at = uploaded_at;
+    }
+
+    public String[] getTags() {
+        return tags;
+    }
+
+    public void setTags(String[] tags) {
+        this.tags = tags;
     }
 
 }

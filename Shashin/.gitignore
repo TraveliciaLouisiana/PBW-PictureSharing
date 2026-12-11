@@ -38,3 +38,4 @@ out/
 ###  local picture ###
 *.jpg
 *.png
+Shashin/src/main/resources/application.properties

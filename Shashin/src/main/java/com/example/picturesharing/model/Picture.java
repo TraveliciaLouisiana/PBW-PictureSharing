@@ -8,8 +8,11 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 public class Picture {
-    private Integer idGambar;
-    private String judul;
-    private String deskripsi;
-    private String imageUrl;
+    private int idGambar;
+    private String pengguna;
+    private String title;
+    private String description;
+    private String url;
+    private String uploadedAt;
+    private String[] tags;
 }

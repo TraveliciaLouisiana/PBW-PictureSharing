@@ -4,12 +4,16 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.dao.EmptyResultDataAccessException;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.example.picturesharing.dto.PhotoResponse;
-import com.example.picturesharing.model.Photo;
+import com.example.picturesharing.model.Picture;
 import com.example.picturesharing.repository.PictureRepository;
 import com.example.picturesharing.repository.TagMappingRepository;
 
@@ -63,23 +67,55 @@ public class PictureService {
     }
 
     public List<PhotoResponse> getAllPicture() {
-        List<Photo> photos = pictureRepository.getAllPicture();
+        List<Picture> photos = pictureRepository.getAllPicture();
         List<PhotoResponse> responses = new ArrayList<>();
 
-        for (Photo photo : photos) {
+        for (Picture picture : photos) {
             PhotoResponse response = new PhotoResponse();
-            response.setId_gambar(photo.getIdGambar());
-            response.setJudul(photo.getTitle());
-            response.setDeskripsi(photo.getDescription());
-            response.setImage_url("/uploads/" + photo.getUrl());
-            response.setUploaded_at(photo.getUploadedAt());
+            response.setId_gambar(picture.getIdGambar());
+            response.setJudul(picture.getTitle());
+            response.setDeskripsi(picture.getDescription());
+            response.setImage_url("/uploads/" + picture.getUrl());
+            response.setUploaded_at(picture.getUploadedAt());
             responses.add(response);
         }
 
         return responses;
     }
 
-    public int countAllPictures(){
+    public Picture getPictureDetail(int id_gambar) {
+        try {
+            return pictureRepository.getDetailPictureByIdgambar(id_gambar);
+        } catch (EmptyResultDataAccessException e) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Foto tidak ditemukan", e);
+        }
+    }
+
+    public List<PhotoResponse> getAllPicturesByUserID(int id_user) {
+        List<Picture> photos = pictureRepository.getAllPictureByUserId(id_user);
+        List<PhotoResponse> responses = new ArrayList<>();
+        for (Picture picture : photos) {
+            PhotoResponse photoResponse = new PhotoResponse();
+            photoResponse.setJudul(picture.getTitle());
+            photoResponse.setId_gambar(picture.getIdGambar());
+            photoResponse.setDeskripsi(picture.getDescription());
+            photoResponse.setUploaded_at(picture.getUploadedAt());
+            photoResponse.setImage_url("/uploads/" + picture.getUrl());
+            photoResponse.setTags(picture.getTags());
+            responses.add(photoResponse);
+        }
+        return responses;
+    }
+
+    public Picture getPictureDetailByUserId(int idUser, int id_gambar) {
+        try {
+            return pictureRepository.getPictureDetailByUserId(idUser, id_gambar);
+        } catch (EmptyResultDataAccessException e) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Foto tidak ditemukan", e);
+        }
+    }
+
+    public int countAllPictures() {
         return pictureRepository.countAllPicture();
     }
 }
