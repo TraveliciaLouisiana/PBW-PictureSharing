@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shashin | Reports</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+        integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" th:href="@{/css/adminPage/style.css}">
+    <link rel="stylesheet" th:href="@{/css/adminPage/userStyle.css}">
+    <link rel="stylesheet" th:href="@{/css/adminPage/reportStyle.css}">
+    <script th:src="@{/js/admin/reports.js}" defer></script>
+</head>
+
+<body>
+    <div class="container">
+        <aside>
+            <div class="top-section">
+                <span class="sidebarTitle">Shashin</span>
+
+                <a th:href="@{/admin}" class="menuTab">
+                    <i class="fa-solid fa-chart-column"></i>
+                    Dashboard
+                </a>
+
+                <a th:href="@{/admin/users}" class="menuTab">
+                    <i class="fa-solid fa-users"></i>
+                    Users
+                </a>
+
+                <a th:href="@{/admin/tags}" class="menuTab">
+                    <i class="fa-solid fa-tags"></i>
+                    Tags
+                </a>
+
+                <a th:href="@{/admin/reports}" class="menuTab active">
+                    <i class="fa-solid fa-flag"></i>
+                    Reports
+                </a>
+            </div>
+
+            <div class="bottom-section">
+                <form th:action="@{/logout}" method="post">
+                    <button type="submit">Log Out</button>
+                </form>
+            </div>
+        </aside>
+
+        <main class="users-main">
+            <div class="page-title">
+                <h1>Reports Management</h1>
+                <p>View and manage reports.</p>
+            </div>
+
+            <p th:if="${successMessage}" th:text="${successMessage}"></p>
+            <p th:if="${errorMessage}" th:text="${errorMessage}" class="warning"></p>
+
+            <div class="table-container">
+                <form method="get" th:action="@{/admin/reports}" class="toolbar" id="filter-form">
+                    <input type="search" name="search" th:value="${search}" placeholder="Search reporter name">
+
+                    <select name="category">
+                        <option value="">All Category</option>
+                        <option th:each="cat : ${categories}" th:value="${cat}" th:text="${cat}"
+                            th:selected="${cat == category}"></option>
+                    </select>
+
+                    <select name="sortDirection">
+                        <option value="DESC" th:selected="${sortDirection == 'DESC'}">Newest First</option>
+                        <option value="ASC" th:selected="${sortDirection == 'ASC'}">Oldest First</option>
+                    </select>
+
+                    <button type="submit">Apply</button>
+                </form>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Picture</th>
+                            <th>Reported By</th>
+                            <th>Category</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr th:each="report : ${reports}">
+                            <td>
+                                <img class="report-thumb" th:src="@{'/uploads/' + ${report.imageUrl}}" alt="">
+                                <div class="picture-caption" th:text="${report.pictureDescription}"></div>
+                            </td>
+                            <td th:text="${report.reporterUsername}"></td>
+                            <td><span class="category" th:text="${report.kategori}"></span></td>
+                            <td th:text="${#temporals.format(report.createdAt, 'yyyy-MM-dd HH:mm')}"></td>
+                            <td class="report-actions">
+                                <button type="button" class="delete-picture-button"
+                                    th:data-id-gambar="${report.idGambar}"
+                                    th:data-image="@{'/uploads/' + ${report.imageUrl}}"
+                                    th:data-description="${report.pictureDescription}"
+                                    th:data-category="${report.kategori}"
+                                    th:data-reporter="${report.reporterUsername}">
+                                    Delete Picture
+                                </button>
+
+                                <button type="button" class="remove-report-button"
+                                    th:data-id-laporan="${report.idLaporan}"
+                                    th:data-image="@{'/uploads/' + ${report.imageUrl}}"
+                                    th:data-description="${report.pictureDescription}"
+                                    th:data-category="${report.kategori}"
+                                    th:data-reporter="${report.reporterUsername}">
+                                    Remove Report
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(reports)}">
+                            <td colspan="5">No reports found.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- form="filter-form" links these buttons to the filter form above,
+                     so search/category/sort are sent along with page -->
+                <div class="pagination" th:if="${totalPages > 0}">
+                    <button type="submit" form="filter-form" name="page" th:value="${currentPage - 1}"
+                        th:if="${hasPrevious}">Previous</button>
+                    <span th:text="'Page ' + ${currentPage} + ' of ' + ${totalPages}"></span>
+                    <button type="submit" form="filter-form" name="page" th:value="${currentPage + 1}"
+                        th:if="${hasNext}">Next</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="popup" id="delete-picture-popup">
+        <div class="popup_content">
+            <h2>Delete Picture?</h2>
+
+            <div class="report-preview">
+                <img class="popup-image" src="" alt="">
+                <div>
+                    <strong class="popup-description"></strong>
+                    <p>Reported for <strong class="popup-category"></strong> by <span class="popup-reporter"></span></p>
+                </div>
+            </div>
+
+            <p>Are you sure you want to delete this picture?</p>
+            <p class="warning">
+                The picture will be permanently deleted for its owner, and every report on it will be closed.
+            </p>
+
+            <form method="post" th:action="@{/admin/reports/delete-picture}">
+                <input type="hidden" name="idGambar" id="delete-picture-id">
+
+                <div class="popup-actions">
+                    <button type="button" class="cancel-button" id="cancel-delete-picture">Cancel</button>
+                    <button type="submit" class="delete-button-confirm">Delete Picture</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="popup" id="remove-report-popup">
+        <div class="popup_content">
+            <h2>Remove Report?</h2>
+
+            <div class="report-preview">
+                <img class="popup-image" src="" alt="">
+                <div>
+                    <strong class="popup-description"></strong>
+                    <p>Reported for <strong class="popup-category"></strong> by <span class="popup-reporter"></span></p>
+                </div>
+            </div>
+
+            <p>The picture will stay online. Only this report will be removed from the list.</p>
+
+            <form method="post" th:action="@{/admin/reports/remove}">
+                <input type="hidden" name="idLaporan" id="remove-report-id">
+
+                <div class="popup-actions">
+                    <button type="button" class="cancel-button" id="cancel-remove-report">Cancel</button>
+                    <button type="submit">Remove Report</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

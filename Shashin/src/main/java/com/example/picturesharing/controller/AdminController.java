@@ -106,4 +106,9 @@ public class AdminController {
         tagService.deleteTag(idTag);
         return "redirect:/admin/tags";
     }
+
+    @GetMapping("/reports")
+    public String report(){ 
+        return "reports";
+    }
 }

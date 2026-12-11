@@ -24,7 +24,7 @@
                     Dashboard
                 </a>
 
-                <a th:href="@{/admin/users}" class="menuTab" current="page">
+                <a th:href="@{/admin/users}" class="menuTab">
                     <i class="fa-solid fa-users" hidden="true"></i>
                     Users
                 </a>
@@ -32,6 +32,11 @@
                 <a th:href="@{/admin/tags}" class="menuTab active">
                     <i class="fa-solid fa-tags" hidden="true"></i>
                     Tags
+                </a>
+
+                <a th:href="@{/admin/reports}" class="menuTab">
+                    <i class="fa-solid fa-flag"></i>
+                    Reports
                 </a>
             </div>
 
@@ -50,19 +55,18 @@
 
             <div class="table-container">
                 <form method="post" th:action="@{/admin/tags/add}" class="toolbar">
-                    <input type="text" name="namaTag" aria-label="New tag name" placeholder="New tag name"
-                        maxlength="255" required>
+                    <input type="text" name="namaTag" placeholder="New tag name" maxlength="255" required>
                     <button type="submit">Add Tag</button>
                 </form>
 
-                <p th:if="${successMessage}" th:text="${successMessage}" role="status"></p>
-                <p th:if="${errorMessage}" th:text="${errorMessage}" class="warning" role="alert"></p>
+                <p th:if="${successMessage}" th:text="${successMessage}"></p>
+                <p th:if="${errorMessage}" th:text="${errorMessage}" class="warning"></p>
 
                 <form method="get" th:action="@{/admin/tags}" class="toolbar">
                     <input type="search" name="search" placeholder="Search tag name">
                     <button type="submit">Search</button>
 
-                    <select name="sortDirection" onchange="this.form.submit()"> 
+                    <select name="sortDirection" onchange="this.form.submit()">
                         <option value="ASC" th:selected="${sortDirection == 'ASC'}">A-Z</option>
                         <option value="DESC" th:selected="${sortDirection == 'DESC'}">Z-A</option>
                     </select>
@@ -72,7 +76,7 @@
                     <thead>
                         <tr>
                             <th>Tag</th>
-                            <th>Total Tags</th>
+                            <th>Total Images</th>
                             <th>Action</th>
                         </tr>
                     </thead>
@@ -84,6 +88,10 @@
                             <td><button type="button" class="delete-button"
                                     th:attr="data-id=${tag.idTag}, data-name=${tag.namaTag}">Delete</button></td>
                         </tr>
+
+                        <tr th:if="${#lists.isEmpty(tags)}">
+                            <td colspan="3">No tags found.</td>
+                        </tr>
                     </tbody>
                 </table>
 
@@ -91,14 +99,14 @@
         </main>
     </div>
 
-    <div class="popup" id="delete-popup" role="dialog" modal="true" labelledby="delete-title">
+    <div class="popup" id="delete-popup">
         <div class="popup_content">
             <h2 id="delete-title">Delete Tag?</h2>
 
             <p>Are you sure you want to delete <strong id="delete-name"></strong>?</p>
 
             <p class="warning">
-                All images uploaded by this user will also be permanently deleted.
+                This tag will be removed from all pictures.
             </p>
 
             <form method="post" th:action="@{/admin/tags/delete}">
