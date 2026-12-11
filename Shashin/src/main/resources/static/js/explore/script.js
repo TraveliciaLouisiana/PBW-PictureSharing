@@ -7,6 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
       link.classList.add("active");
     }
   });
+  // upload form
   const uploadOverlay = document.querySelector(".upload-overlay");
   const openUploadForm = document.getElementById("openUpload");
   if (uploadOverlay.dataset.open === "true") {
@@ -18,5 +19,46 @@ document.addEventListener("DOMContentLoaded", () => {
   const buttonClose = document.getElementById("closeForm");
   buttonClose.addEventListener("click", () => {
     uploadOverlay.style.display = "none";
+  });
+  // tag picker
+  const optionContainer = document.querySelector(".option-container");
+  const tagTrigger = document.querySelector(".selectedTag");
+  tagTrigger.addEventListener("click", () => {
+    optionContainer.classList.add("active");
+  });
+
+  // detail popover
+  const detailOverlay = document.querySelector(".picture-overlay");
+  const detailImg = document.querySelector("#detailImg");
+  const detailTitle = document.querySelector("#detailTitle");
+  const detailDesc = document.querySelector("#detailDesc");
+  const uploader = document.querySelector("#user");
+  const backButton = document.querySelector("#backButton");
+  document.querySelectorAll(".explore-photo").forEach((image) => {
+    image.addEventListener("click", async () => {
+      const id = image.dataset.photoId;
+      const response = await fetch(`/explore/photo/${id}`);
+      if (!response.ok) {
+        console.error("gagal mengambil data foto");
+        return;
+      }
+      const photo = await response.json();
+      detailImg.src = `/uploads/${photo.url}`;
+      detailTitle.textContent = photo.title;
+      detailDesc.textContent = photo.description;
+      uploader.textContent = photo.pengguna;
+      const tagList = document.getElementById("tag");
+      tagList.replaceChildren();
+      (photo.tags ?? []).forEach((tagName) => {
+        const tagChip = document.createElement("span");
+        tagChip.className = "tag-chip";
+        tagChip.textContent = tagName;
+        tagList.append(tagChip);
+      });
+      detailOverlay.classList.add("active");
+    });
+  });
+  backButton.addEventListener("click", () => {
+    detailOverlay.classList.remove("active");
   });
 });

@@ -41,20 +41,44 @@
                 <a href="#" class="tab" id="saved-photos">Saved Photos</a>
             </div>
             <div class="content" id="my-content">
-                <h2>No photos here</h2>
-                <p>Your photos will appear here</p>
-
-                <div class="photo-grid">
-                    <div? class="photo-card">
-                        <img th:src="@{/images/images.jpeg}">
+                <div class="placeholderPhoto" th:if="${#lists.isEmpty(photos)}">
+                    <h2>No photos here</h2>
+                    <p>Your photos will appear here</p>
+                </div>
+                <section class="MyPhotos">
+                    <div class="photo-card" th:each="photo: ${photos}">
+                        <img class="myPhoto" th:src="${photo.image_url}" th:alt="${photo.judul}"
+                            th:attr="data-photo-id=${photo.id_gambar}" loading="lazy">
+                        <div class="tag-container">
+                            <span class="photo-tag" th:each="tag : ${photo.tags}" th:text="${tag}"></span>
+                        </div>
                         <div class="photo-option">
                             <button type="button" class="menu-button"><i class="fa-solid fa-ellipsis"></i></button>
                             <div class="dropdown-menu">
-                                <button class="replace-photo">Replace Photo</button>
-                                <button class="delete-photo">Delete Photo</button>
+                                <button class="delete-photo"><i class="fa-regular fa-trash-can"></i> Delete
+                                    Photo</button>
+                                <button class="report-photo"><i class="fa-regular fa-flag"></i>Report Photo</button>
                             </div>
                         </div>
-                        <div class="picture-detail">Nature</div>
+                    </div>
+                </section>
+                <div class="picture-overlay">
+                    <div class="pictureDetail">
+                        <button id="backButton"><i class="fa-solid fa-chevron-left"></i></button>
+                        <img src="" alt="" id="detailImg">
+                        <div class="caption_section">
+                            <h3 id="detailTitle"></h3>
+                            <p id="detailDesc"></p>
+                            <button id="saveButton"><i class="fa-regular fa-bookmark"></i> Simpan</button>
+                            <span class="userDetail">
+                                <i class="fa-regular fa-circle-user"></i>
+                                <span id="user"></span>
+                            </span>
+                            <div id="tagContainer">
+                                <span id="detailTags"></span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="content" id="saved-content" hidden>

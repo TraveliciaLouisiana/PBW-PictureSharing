@@ -35,3 +35,7 @@ out/
 
 ### VS Code ###
 .vscode/
+###  local picture ###
+*.jpg
+*.png
+Shashin/src/main/resources/application.properties
