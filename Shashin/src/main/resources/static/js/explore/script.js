@@ -61,4 +61,40 @@ document.addEventListener("DOMContentLoaded", () => {
   backButton.addEventListener("click", () => {
     detailOverlay.classList.remove("active");
   });
+  // tag filter
+  const quickFilter = document.querySelector(".quick-filter");
+
+  quickFilter.addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-tag-id]");
+    if (!button) return;
+
+    const tagId = button.dataset.tagId;
+    const url = new URL(window.location.href);
+
+    if (tagId) {
+      url.searchParams.set("tagId", tagId);
+    } else {
+      url.searchParams.delete("tagId");
+    }
+
+    window.location.href = url.toString();
+  });
+
+  // description search; keep any selected tag in the URL
+  const searchInput = document.getElementById("search");
+  searchInput.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter") return;
+
+    event.preventDefault();
+    const query = searchInput.value.trim();
+    const url = new URL(window.location.href);
+
+    if (query) {
+      url.searchParams.set("query", query);
+    } else {
+      url.searchParams.delete("query");
+    }
+
+    window.location.href = url.toString();
+  });
 });
