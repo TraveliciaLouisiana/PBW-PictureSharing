@@ -38,7 +38,27 @@ public class TagRepository {
         return jdbcTemplate.update(sql, idTag);
     }
 
-    public List<Tag> findAllTags(String search, String sortDirection) {
+    public List<Tag> findAllTags(String search, String sortDirection){
+        String direction = "DESC".equalsIgnoreCase(sortDirection) ? "DESC" : "ASC";
+
+        String sql = 
+        """
+            SELECT 
+                t.id_tag, t.nama_tag, COUNT(tm.id_gambar) AS image_count
+            FROM 
+                tag t
+            LEFT JOIN 
+                tag_mapping tm ON tm.id_tag = t.id_tag
+            WHERE 
+                t.nama_tag ILIKE ?
+            GROUP BY 
+                t.id_tag, t.nama_tag
+            ORDER BY t.nama_tag 
+        """ + direction;
+
+        return jdbcTemplate.query(sql, this::mapRow, "%" + search + "%");
+    }
+    public List<Tag> findAllTags(String search, String sortDirection, int limit, int offset) {
         String direction = "DESC".equalsIgnoreCase(sortDirection) ? "DESC" : "ASC";
         String sql = """
              SELECT 
@@ -51,8 +71,8 @@ public class TagRepository {
                 t.nama_tag ILIKE ?
             GROUP BY 
                 t.id_tag, t.nama_tag
-            ORDER BY t.nama_tag """ + " " + direction;
-        return jdbcTemplate.query(sql, this::mapRow, "%" + search + "%");// dari tiap SQL panggil; maprow untuk ubah jadi Object tag
+            ORDER BY t.nama_tag """ + " " + direction + " LIMIT ? OFFSET ?";
+        return jdbcTemplate.query(sql, this::mapRow, "%" + search + "%", limit, offset);// dari tiap SQL panggil; maprow untuk ubah jadi Object tag
     }
 
     // setting tag baru dari id kalau ada peruabhan nama tag
@@ -79,5 +99,17 @@ public class TagRepository {
     public int countAllTags(){
         String sql = "SELECT COUNT(*) FROM tag";
         return jdbcTemplate.queryForObject(sql, Integer.class);
+    }
+
+    public long countTags(String search){
+        String sql = """
+            SELECT COUNT(*)
+            FROM
+                tag
+            WHERE
+                nama_tag ILIKE ?
+        """;
+
+        return jdbcTemplate.queryForObject(sql, Long.class, "%" + search + "%");
     }
 }
