@@ -152,8 +152,7 @@ public class AdminController {
     // menolak laporan (gambar tidak dihapus)
     @PostMapping("/reports/{idLaporan}/dismiss")
     public String dismissReport(@PathVariable int idLaporan, HttpSession session, RedirectAttributes redirectAttributes) {
-        String username = (String) session.getAttribute("username");
-        boolean success = reportService.dismissReport(idLaporan, username);
+        boolean success = reportService.dismissReport(idLaporan);
 
         if (success) {
             redirectAttributes.addFlashAttribute("success", "Report dismissed successfully.");
@@ -167,9 +166,7 @@ public class AdminController {
     // menghapus gambar yang dilaporkan
     @PostMapping("/reports/{idLaporan}/delete-image") 
     public String deleteReportedImage(@PathVariable int idLaporan, HttpSession session,RedirectAttributes redirectAttributes) {
-        String username = (String) session.getAttribute("username");
-
-        boolean success = reportService.deleteReportedImage(idLaporan, username);
+        boolean success = reportService.deleteReportedImage(idLaporan);
 
         if (success) {
             redirectAttributes.addFlashAttribute("success", "Image deleted successfully.");

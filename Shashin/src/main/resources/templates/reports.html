@@ -11,7 +11,6 @@
         crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" th:href="@{/css/adminPage/style.css}">
     <link rel="stylesheet" th:href="@{/css/adminPage/userStyle.css}">
-    <link rel="stylesheet" th:href="@{/css/adminPage/reportStyle.css}">
     <script th:src="@{/js/admin/reports.js}" defer></script>
 </head>
 
@@ -55,8 +54,8 @@
                 <p>View and manage reports.</p>
             </div>
 
-            <p th:if="${successMessage}" th:text="${successMessage}"></p>
-            <p th:if="${errorMessage}" th:text="${errorMessage}" class="warning"></p>
+            <p th:if="${success}" th:text="${success}"></p>
+            <p th:if="${error}" th:text="${error}" class="warning"></p>
 
             <div class="table-container">
                 <form method="get" th:action="@{/admin/reports}" class="toolbar" id="filter-form">
@@ -64,8 +63,10 @@
 
                     <select name="category">
                         <option value="">All Category</option>
-                        <option th:each="cat : ${categories}" th:value="${cat}" th:text="${cat}"
-                            th:selected="${cat == category}"></option>
+                        <option value="Spam" th:selected="${category == 'Spam'}">Spam</option>
+                        <option value="Inappropriate" th:selected="${category == 'Inappropriate'}">Inappropriate
+                        </option>
+                        <option value="Copyright" th:selected="${category == 'Copyright'}">Copyright</option>
                     </select>
 
                     <select name="sortDirection">
@@ -90,28 +91,26 @@
                     <tbody>
                         <tr th:each="report : ${reports}">
                             <td>
-                                <img class="report-thumb" th:src="@{'/uploads/' + ${report.imageUrl}}" alt="">
-                                <div class="picture-caption" th:text="${report.pictureDescription}"></div>
+                                <img class="report-thumb" th:src="@{'/uploads/' + ${report.imageUrl}}">
+                                <div class="picture-caption" th:text="${report.imageTitle}"></div>
                             </td>
-                            <td th:text="${report.reporterUsername}"></td>
-                            <td><span class="category" th:text="${report.kategori}"></span></td>
-                            <td th:text="${#temporals.format(report.createdAt, 'yyyy-MM-dd HH:mm')}"></td>
+                            <td th:text="${report.reportedBy}"></td>
+                            <td><span class="category" th:text="${report.category}"></span></td>
+                            <td th:text="${report.createdAt}"></td>
                             <td class="report-actions">
                                 <button type="button" class="delete-picture-button"
-                                    th:data-id-gambar="${report.idGambar}"
+                                    th:data-action="@{/admin/reports/{id}/delete-image(id=${report.idLaporan})}"
                                     th:data-image="@{'/uploads/' + ${report.imageUrl}}"
-                                    th:data-description="${report.pictureDescription}"
-                                    th:data-category="${report.kategori}"
-                                    th:data-reporter="${report.reporterUsername}">
+                                    th:data-description="${report.description}" th:data-category="${report.category}"
+                                    th:data-reporter="${report.reportedBy}">
                                     Delete Picture
                                 </button>
 
                                 <button type="button" class="remove-report-button"
-                                    th:data-id-laporan="${report.idLaporan}"
+                                    th:data-action="@{/admin/reports/{id}/dismiss(id=${report.idLaporan})}"
                                     th:data-image="@{'/uploads/' + ${report.imageUrl}}"
-                                    th:data-description="${report.pictureDescription}"
-                                    th:data-category="${report.kategori}"
-                                    th:data-reporter="${report.reporterUsername}">
+                                    th:data-description="${report.description}" th:data-category="${report.category}"
+                                    th:data-reporter="${report.reportedBy}">
                                     Remove Report
                                 </button>
                             </td>
@@ -123,8 +122,6 @@
                     </tbody>
                 </table>
 
-                <!-- form="filter-form" links these buttons to the filter form above,
-                     so search/category/sort are sent along with page -->
                 <div class="pagination" th:if="${totalPages > 0}">
                     <button type="submit" form="filter-form" name="page" th:value="${currentPage - 1}"
                         th:if="${hasPrevious}">Previous</button>
@@ -153,9 +150,7 @@
                 The picture will be permanently deleted for its owner, and every report on it will be closed.
             </p>
 
-            <form method="post" th:action="@{/admin/reports/delete-picture}">
-                <input type="hidden" name="idGambar" id="delete-picture-id">
-
+            <form method="post" th:action="@{/admin/reports/delete-picture}" id="delete-picture-form">
                 <div class="popup-actions">
                     <button type="button" class="cancel-button" id="cancel-delete-picture">Cancel</button>
                     <button type="submit" class="delete-button-confirm">Delete Picture</button>
@@ -178,8 +173,7 @@
 
             <p>The picture will stay online. Only this report will be removed from the list.</p>
 
-            <form method="post" th:action="@{/admin/reports/remove}">
-                <input type="hidden" name="idLaporan" id="remove-report-id">
+            <form method="post" th:action="@{/admin/reports/remove}" id="remove-report-form">
 
                 <div class="popup-actions">
                     <button type="button" class="cancel-button" id="cancel-remove-report">Cancel</button>
