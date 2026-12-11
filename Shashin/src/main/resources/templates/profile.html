@@ -82,9 +82,18 @@
                 </div>
             </div>
             <div class="content" id="saved-content" hidden>
-                <h2>No saved photos here</h2>
-                <p>Your saved photos will appear here</p>
-            </div>
+                <div class="placeholderPhoto" th:if="${#lists.isEmpty(savedPhotos)}">
+                    <h2>No saved photos here</h2>
+                    <p>Your saved photos will appear here</p>
+                </div>
+        
+            <section class="MyPhotos">
+                <div class="photo-card" th:each="photo : ${savedPhotos}">
+                    <img  th:src="@{/uploads/{filename}(filename=${photo.url})}"
+                          th:alt="${photo.title}"
+                          loading="lazy">
+                </div>
+            </section>
     </div>
 
     </main>
