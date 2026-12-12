@@ -64,15 +64,18 @@
                         </div>
                     </div>
                 </section>
-                <form method="get" th:action="@{/profile}" class="pagination" th:if="${totalPages > 0}">
+                <form method="get" th:action="@{/profile}" class="toolbar">
                     <input type="hidden" name="size" th:value="${pageSize}">
 
-                    <button type="submit" name="page" th:value="${currentPage - 1}"
-                        th:if="${hasPrevious}">Previous</button>
+                    <div class="pagination" th:if="${totalPages > 0}">
+                        <button type="submit" name="page" th:value="${currentPage - 1}"
+                            th:if="${hasPrevious}">Previous</button>
 
-                    <span th:text="'Page ' + ${currentPage} + ' of ' + ${totalPages}"></span>
+                        <span th:text="'Page ' + ${currentPage} + ' of ' + ${totalPages}"></span>
 
-                    <button type="submit" name="page" th:value="${currentPage + 1}" th:if="${hasNext}">Next</button>
+                        <button type="submit" name="page" th:value="${currentPage + 1}"
+                            th:if="${hasNext}">Next</button>
+                    </div>
                 </form>
                 <div class="picture-overlay">
                     <div class="pictureDetail">
