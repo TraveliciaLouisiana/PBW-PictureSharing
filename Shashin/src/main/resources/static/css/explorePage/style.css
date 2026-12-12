@@ -848,6 +848,10 @@ header {
   font-size: 18px;
 }
 
+.createContainer .errors {
+  text-align: center;
+}
+
 .photo-preview .errors {
   width: 100%;
   margin: 0;

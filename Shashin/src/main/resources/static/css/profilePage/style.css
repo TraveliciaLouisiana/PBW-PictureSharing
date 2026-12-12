@@ -328,6 +328,10 @@ a {
 #createCollection input[type="text"]::placeholder {
   color: #aaa;
 }
+.createContainer .collection-error {
+  color: red;
+  text-align: center;
+}
 #createCollection button[type="submit"] {
   font-size: 1.3rem;
   color: white;
