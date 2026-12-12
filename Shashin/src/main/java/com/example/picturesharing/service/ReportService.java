@@ -1,4 +1,3 @@
-
 package com.example.picturesharing.service;
 
 import java.util.List;
@@ -40,8 +39,7 @@ public class ReportService {
         reportRepository.saveReport(userId, report);
     }
 
-    public ReportPageResponse getReports(String category, String search, String sortBy, String sortDirection, int page,
-            int size) {
+    public ReportPageResponse getReports(String category, String search, String sortBy, String sortDirection, int page, int size) {
         if (page < 1) {
             page = 1;
         }
