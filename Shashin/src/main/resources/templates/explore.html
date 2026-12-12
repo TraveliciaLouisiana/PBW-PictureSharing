@@ -48,7 +48,7 @@
                 <img class="explore-photo" th:each="photo : ${photos}" th:src="${photo.image_url}"
                     th:attr="data-photo-id=${photo.id_gambar}" th:alt="${photo.judul}" th:title="${photo.judul}"
                     loading="lazy">
-                <p th:if="${#lists.isEmpty(photos)}">Belum ada foto yang di-upload.</p>
+                <p th:if="${#lists.isEmpty(photos)}">No photos have been upload yet.</p>
             </section>
         </main>
     </div>
