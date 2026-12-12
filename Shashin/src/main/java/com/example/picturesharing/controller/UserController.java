@@ -94,7 +94,8 @@ public class UserController {
     }
 
     @GetMapping("/explore")
-    public String explorePage(@RequestParam(required = false) Integer tagId,
+    public String explorePage(@RequestParam(required = false, defaultValue = "false") boolean openUpload,
+            @RequestParam(required = false) Integer tagId,
             @RequestParam(required = false) String query, Model model, Authentication authentication) {
         String searchQuery = query == null ? "" : query.trim();
         Integer selectedTagId = tagId != null && tagId > 0 ? tagId : null;
@@ -104,6 +105,7 @@ public class UserController {
         model.addAttribute("postPhoto", new UploadPhoto());
         model.addAttribute("collections", collectionService.getCollectionsByUserId(user.getIdUser()));
         addTagToModel(model);
+        model.addAttribute("openUploadForm", openUpload);
         model.addAttribute("selectedTagId", selectedTagId);
         model.addAttribute("query", searchQuery);
         model.addAttribute("photos", !hasQuery
@@ -160,9 +162,10 @@ public class UserController {
     }
 
     @GetMapping("/profile")
-    public String profilePage(@RequestParam(defaultValue = "1") int page, @RequestParam(defaultValue = "10") int size, Model model, Authentication authentication) {
+    public String profilePage(@RequestParam(defaultValue = "1") int page, @RequestParam(defaultValue = "10") int size,
+            Model model, Authentication authentication) {
         User user = userRepository.findByUsername(authentication.getName()).orElseThrow(
-            () -> new UsernameNotFoundException("User not found"));
+                () -> new UsernameNotFoundException("User not found"));
         model.addAttribute("userInfo", user);
         model.addAttribute("collections", collectionService.getCollectionsByUserId(user.getIdUser()));
 
