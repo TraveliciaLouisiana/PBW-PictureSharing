@@ -15,6 +15,7 @@ import com.example.picturesharing.dto.PhotoResponse;
 import com.example.picturesharing.model.Picture;
 import com.example.picturesharing.repository.PictureRepository;
 import com.example.picturesharing.repository.TagMappingRepository;
+import com.example.picturesharing.dto.PhotoPageResponse;
 
 //class untuk ngatur proses upload gambar dengan mengecekek deskripsi gambar(max 120 char), trus
 //file storage simpen file gambar, pic repo simpen metadata gambar
@@ -159,8 +160,36 @@ public class PictureService {
         try {
             fileStorageService.delete(storedFilename);
         } catch (IOException e) {
-            throw new IllegalStateException("Picture was removed from the database but its file could not be deleted", e);
+            throw new IllegalStateException("Picture was removed from the database but its file could not be deleted",
+                    e);
         }
         return true;
+    }
+
+    public PhotoPageResponse getAllPicturesByUserId(int idUser, int page, int size) {
+        if (page < 1) {
+            throw new IllegalArgumentException("Page must be at least 1");
+        }
+        if (size < 1 || size > 100) {
+            throw new IllegalArgumentException("Page size must be between 1 and 100");
+        }
+
+        int offset = (page - 1) * size;
+        List<Picture> pictures = pictureRepository.getAllPictureByUserId(idUser, size, offset);
+        List<PhotoResponse> responses = new ArrayList<>();
+
+        for (Picture picture : pictures) {
+            PhotoResponse response = new PhotoResponse();
+            response.setJudul(picture.getTitle());
+            response.setId_gambar(picture.getIdGambar());
+            response.setDeskripsi(picture.getDescription());
+            response.setUploaded_at(picture.getUploadedAt());
+            response.setImage_url("/uploads/" + picture.getUrl());
+            response.setTags(picture.getTags());
+            responses.add(response);
+        }
+
+        long totalItems = pictureRepository.countPicturesByUserId(idUser);
+        return new PhotoPageResponse(responses, page, size, totalItems);
     }
 }

@@ -2,6 +2,7 @@ package com.example.picturesharing.repository;
 
 import java.sql.ResultSet;
 import java.util.List;
+
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
@@ -85,6 +86,7 @@ public class PictureRepository {
         }, idGambar);
     }
 
+    // Tetap dipakai oleh alur lama yang mengambil semua foto user.
     public List<Picture> getAllPictureByUserId(int idUser) {
         String sql = """
                     SELECT
@@ -111,6 +113,41 @@ public class PictureRepository {
             picture.setTags((String[]) sqlTags.getArray());
             return picture;
         }, idUser);
+    }
+
+    public List<Picture> getAllPictureByUserId(int idUser, int limit, int offset) {
+        String sql = """
+                    SELECT
+                        g.id_gambar, g.judul, g.deskripsi, g.image_url, g.uploaded_at,
+                        COALESCE(
+                            array_agg(t.nama_tag) FILTER (WHERE t.id_tag IS NOT NULL),
+                            ARRAY[]::varchar[]
+                        ) AS tags
+                    FROM 
+                        gambar g
+                    LEFT JOIN 
+                        tag_mapping tm ON tm.id_gambar = g.id_gambar
+                    LEFT JOIN 
+                        tag t ON t.id_tag = tm.id_tag
+                    WHERE 
+                        g.id_pengguna = ?
+                    GROUP BY 
+                        g.id_gambar, g.judul, g.deskripsi, g.image_url, g.uploaded_at
+                    ORDER BY 
+                        g.uploaded_at DESC
+                    LIMIT ? OFFSET ?
+                """;
+        return jdbcTemplate.query(sql, (ResultSet rs, int rowNum) -> {
+            Picture picture = new Picture();
+            picture.setIdGambar(rs.getInt("id_gambar"));
+            picture.setTitle(rs.getString("judul"));
+            picture.setDescription(rs.getString("deskripsi"));
+            picture.setUploadedAt(rs.getString("uploaded_at"));
+            picture.setUrl(rs.getString("image_url"));
+            java.sql.Array sqlTags = rs.getArray("tags");
+            picture.setTags((String[]) sqlTags.getArray());
+            return picture;
+        }, idUser, limit, offset);
     }
 
     public Picture getPictureDetailByUserId(int idUser, int idGambar) {
@@ -198,6 +235,18 @@ public class PictureRepository {
     public int countAllPicture() {
         String sql = "SELECT COUNT(*) FROM gambar";
         return jdbcTemplate.queryForObject(sql, Integer.class);
+    }
+
+    public long countPicturesByUserId(int idUser) {
+        String sql = """
+        SELECT COUNT(*)
+        FROM
+            gambar
+        WHERE
+            id_pengguna = ?
+        """;
+        Long count = jdbcTemplate.queryForObject(sql, Long.class, idUser);
+        return count == null ? 0 : count;
     }
 
     public String deletePictureByUserId(Integer idGambar, Integer idUser) {
