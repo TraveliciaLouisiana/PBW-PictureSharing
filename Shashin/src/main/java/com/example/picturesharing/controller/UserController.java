@@ -134,6 +134,10 @@ public class UserController {
     public String uploadPost(
             @Valid @ModelAttribute("postPhoto") UploadPhoto uploadPhoto, BindingResult bindingResult,
             Authentication authentication, Model model) {
+
+        if(uploadPhoto.getFile() ==  null || uploadPhoto.getFile().isEmpty()){
+            bindingResult.rejectValue("file","error.postPhoto", "Please select a photo" );
+        }
         if (bindingResult.hasErrors()) {
             model.addAttribute("openUploadForm", true);
             addTagToModel(model);
