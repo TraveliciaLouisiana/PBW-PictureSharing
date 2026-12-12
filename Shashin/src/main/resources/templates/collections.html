@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${collection.nama_list}">Collection</title>
+    <link rel="stylesheet" th:href="@{/css/collections/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+        integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+
+<body>
+    <main>
+        <header>
+            <a th:href="@{/profile}">Back to profile</a>
+            <h1 th:text="${collection.nama_list}">Collection name</h1>
+            <p th:text="|@${username}|" class="username">@username</p>
+            <p th:if="${!#strings.isEmpty(collection.deskripsi_list)}" th:text="${collection.deskripsi_list}">Collection
+                description</p>
+            <p th:text="|${collection.photo_count} elements|">0 elements</p>
+
+        </header>
+        <section>
+            <article class="photo-card" th:each="photo : ${photos}">
+                <img th:src="@{/uploads/{filename}(filename=${photo.url})}" th:alt="${photo.title}" loading="lazy">
+                <div class="photo-option">
+                    <button type="button" class="menu-button" aria-label="Photo options"><i
+                            class="fa-solid fa-ellipsis"></i></button>
+                    <div class="dropdown-menu">
+                        <form method="post"
+                            th:action="@{/api/collections/{idList}/photos/{pictureId}/remove(idList=${collection.id_list},pictureId=${photo.idGambar})}"
+                            onsubmit="return confirm('Remove this photo from the collection?')">
+                            <button type="submit" class="delete-photo"><i class="fa-regular fa-trash-can"></i> Remove
+                                Photo</button>
+                        </form>
+                        <form method="post" th:action="@{/profile/photo/{idGambar}/delete(idGambar=${photo.idGambar})}"
+                            onsubmit="return confirm('Delete this photo?')">
+                            <button type="submit" class="delete-photo"><i class="fa-regular fa-trash-can"></i>
+                                Delete
+                                Photo</button>
+                        </form>
+                    </div>
+                </div>
+                <h2 th:text="${photo.title}">Photo title</h2>
+                <p th:text="${photo.description}">Photo description</p>
+                <div class="tag-container">
+                    <span class="photo-tag" th:each="tag : ${photo.tags}" th:text="${tag}"></span>
+                </div>
+            </article>
+            <p th:if="${#lists.isEmpty(photos)}">Belum ada foto di collection ini.</p>
+        </section>
+    </main>
+    <script th:src="@{/js/collections/script.js}" defer></script>
+</body>
+
+</html>

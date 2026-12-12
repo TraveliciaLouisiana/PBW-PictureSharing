@@ -2,8 +2,6 @@ package com.example.picturesharing.controller;
 
 import java.util.List;
 
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Controller;
@@ -29,24 +27,41 @@ public class CollectionController {
         this.userRepository = userRepository;
     }
 
-    @PostMapping("/{pictureId}")
-    @ResponseBody
-    public ResponseEntity<Void> savePhoto(@PathVariable Integer pictureId, Authentication authentication) {
+    @PostMapping("/{idList}/photos")
+    public String savePhotoToCollections(@PathVariable Integer idList,
+            @RequestParam Integer pictureId, Authentication authentication) {
         var user = userRepository.findByUsername(authentication.getName())
                 .orElseThrow(() -> new UsernameNotFoundException("User not found"));
 
-        boolean saved = collectionService.saveToCollectionPhotos(user.getIdUser(), pictureId);
+        collectionService.saveToCollectionPhotos(user.getIdUser(), pictureId, idList);
 
-        return saved ? ResponseEntity.status(HttpStatus.CREATED).build() : ResponseEntity.ok().build();
+        return "redirect:/explore?photoId=" + pictureId;
     }
 
-    @GetMapping
+    @GetMapping("/status/{pictureId}")
     @ResponseBody
-    public List<Picture> getSavedPhotos(Authentication authentication) {
+    public boolean isPictureSaved(@PathVariable Integer pictureId, Authentication authentication) {
+        var user = userRepository.findByUsername(authentication.getName())
+                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+        return collectionService.isPictureSavedByUser(user.getIdUser(), pictureId);
+    }
+
+    @GetMapping("/{idList}/photos")
+    @ResponseBody
+    public List<Picture> getSavedPhotos(@PathVariable Integer idList, Authentication authentication) {
         var user = userRepository.findByUsername(authentication.getName())
                 .orElseThrow(() -> new UsernameNotFoundException("User not found"));
 
-        return collectionService.getCollectionPhotosByUserId(user.getIdUser());
+        return collectionService.getCollectionPhotosByUserId(user.getIdUser(), idList);
+    }
+
+    @PostMapping("/{idList}/photos/{pictureId}/remove")
+    public String removePhotoFromCollection(@PathVariable Integer idList, @PathVariable Integer pictureId,
+            Authentication authentication) {
+        var user = userRepository.findByUsername(authentication.getName())
+                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+        collectionService.removePhotoFromCollection(user.getIdUser(), idList, pictureId);
+        return "redirect:/collection/" + idList;
     }
 
     @PostMapping("/create")

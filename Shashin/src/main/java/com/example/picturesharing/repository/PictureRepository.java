@@ -199,4 +199,11 @@ public class PictureRepository {
         String sql = "SELECT COUNT(*) FROM gambar";
         return jdbcTemplate.queryForObject(sql, Integer.class);
     }
+
+    public String deletePictureByUserId(Integer idGambar, Integer idUser) {
+        String sql = "DELETE FROM gambar WHERE id_gambar = ? AND id_pengguna = ? RETURNING image_url";
+        List<String> deletedFiles = jdbcTemplate.query(sql,
+                (rs, rowNum) -> rs.getString("image_url"), idGambar, idUser);
+        return deletedFiles.stream().findFirst().orElse(null);
+    }
 }

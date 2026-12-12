@@ -35,16 +35,21 @@ document.addEventListener("DOMContentLoaded", () => {
   const uploader = document.querySelector("#user");
   const backButton = document.querySelector("#backButton");
   const saveButton = document.getElementById("saveButton");
-  const csrfHeader = document.querySelector(
-    'meta[name="_csrf_header"]',
-  ).content;
-  const csrfToken = document.querySelector('meta[name="_csrf"]').content;
+  const saveButtonLabel = saveButton.querySelector("span");
+  const collectionPictureInputs = document.querySelectorAll(
+    ".collection-picture-id",
+  );
   let selectedPictureId = null;
 
   document.querySelectorAll(".explore-photo").forEach((image) => {
     image.addEventListener("click", async () => {
       const id = image.dataset.photoId;
       selectedPictureId = id;
+      collectionPictureInputs.forEach((input) => {
+        input.value = id;
+      });
+      saveButtonLabel.textContent = "Save";
+      saveButton.classList.remove("is-saved");
       const response = await fetch(`/explore/photo/${id}`);
       if (!response.ok) {
         console.error("gagal mengambil data foto");
@@ -63,6 +68,16 @@ document.addEventListener("DOMContentLoaded", () => {
         tagChip.textContent = tagName;
         tagList.append(tagChip);
       });
+      try {
+        const savedResponse = await fetch(`/api/collections/status/${id}`);
+        if (savedResponse.ok) {
+          const isSaved = await savedResponse.json();
+          saveButtonLabel.textContent = isSaved ? "Saved" : "Save";
+          saveButton.classList.toggle("is-saved", isSaved);
+        }
+      } catch (error) {
+        console.error("Gagal memeriksa status simpan foto", error);
+      }
       detailOverlay.classList.add("active");
     });
   });
@@ -109,32 +124,26 @@ document.addEventListener("DOMContentLoaded", () => {
   // collection selection
   const collectionBtn = document.getElementById("collectionButton");
   const collectionOverlay = document.querySelector(".collection-overlay");
-  collectionBtn
-    .addEventListener("click", () => {
-      collectionOverlay.style.display = "flex";
-    })
-    // save button
-    .saveButton.addEventListener("click", async () => {
-      if (!selectedPictureId) return;
-
-      const response = await fetch(`/api/saved-photos/${selectedPictureId}`, {
-        method: "POST",
-        headers: { [csrfHeader]: csrfToken },
-      });
-
-      if (response.ok) {
-        saveButton.textContent = "Tersimpan";
-      } else {
-        console.error("Gagal menyimpan foto");
-      }
-    });
-});
-const createTrigger = document.querySelector(".createFolder");
-const createCollection = document.querySelector(".createContainer");
-const closeFormCreate = document.getElementById("closeCreate");
-closeFormCreate.addEventListener("click", () => {
-  createCollection.style.display = "none";
-});
-createTrigger.addEventListener("click", () => {
-  createCollection.style.display = "flex";
+  collectionBtn.addEventListener("click", () => {
+    collectionOverlay.style.display = "flex";
+  });
+  const photoIdToReopen = new URLSearchParams(window.location.search).get(
+    "photoId",
+  );
+  if (photoIdToReopen) {
+    const photoToReopen = [...document.querySelectorAll(".explore-photo")].find(
+      (image) => image.dataset.photoId === photoIdToReopen,
+    );
+    photoToReopen?.click();
+  }
+  // create collections
+  const createTrigger = document.querySelector(".createFolder");
+  const createCollection = document.querySelector(".createContainer");
+  const closeFormCreate = document.getElementById("closeCreate");
+  closeFormCreate.addEventListener("click", () => {
+    createCollection.style.display = "none";
+  });
+  createTrigger.addEventListener("click", () => {
+    createCollection.style.display = "flex";
+  });
 });

@@ -147,4 +147,20 @@ public class PictureService {
     public int countAllPictures() {
         return pictureRepository.countAllPicture();
     }
+
+    public boolean deletePictureByUserId(Integer idGambar, Integer idUser) {
+        if (idGambar == null || idGambar <= 0 || idUser == null || idUser <= 0) {
+            throw new IllegalArgumentException("Invalid picture or user ID");
+        }
+        String storedFilename = pictureRepository.deletePictureByUserId(idGambar, idUser);
+        if (storedFilename == null) {
+            return false;
+        }
+        try {
+            fileStorageService.delete(storedFilename);
+        } catch (IOException e) {
+            throw new IllegalStateException("Picture was removed from the database but its file could not be deleted", e);
+        }
+        return true;
+    }
 }
