@@ -76,6 +76,9 @@
                         <button type="button" id="deletePreview"><i class="fa-regular fa-trash-can"></i></button>
                     </div>
                     <input type="file" id="fileUpload" class="file-uploader" accept="image/*" name="file">
+                    <p class="errors"
+                        th:if="${#fields.hasErrors('file')}"
+                        th:errors="*{file}"></p>
                 </div>
                 <div class="form-input">
                     <label for="title">Title</label>
