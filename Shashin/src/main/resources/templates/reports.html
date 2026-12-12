@@ -63,12 +63,11 @@
 
                     <select name="category">
                         <option value="">All Category</option>
-                        <option value="Inaccurate caption" th:selected="${category == 'Inaccurate caption'}">Inaccurate caption</option>
+                        <option value="Inaccurate caption" th:selected="${category == 'Inaccurate Caption'}">Inaccurate Caption</option>
                         <option value="Offensive" th:selected="${category == 'Offensive'}">Offensive</option>
                         <option value="Spam" th:selected="${category == 'Spam'}">Spam</option>
                         <option value="Nudity" th:selected="${category == 'Nudity'}">Nudity</option>
                         <option value="Illegal" th:selected="${category == 'Illegal'}">Illegal</option>
-                        <option value="Copyright" th:selected="${category == 'Copyright'}">Copyright</option>
                     </select>
 
                     <select name="sortDirection">
