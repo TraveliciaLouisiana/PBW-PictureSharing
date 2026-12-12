@@ -2,8 +2,25 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  font-family: "DM Sans";
+}
+@font-face {
+  font-family: "Katsumi";
+  src: url("/fonts/Katsumi/TTF/KATSUMI.ttf") format("truetype");
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/DMsans/static/DMSans-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
 }
 
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/DMsans/static/DMSans-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+}
 body {
   width: 100%;
   height: 100vh;
@@ -36,6 +53,7 @@ aside {
       font-size: 2rem;
       font-weight: 600;
       letter-spacing: 6px;
+      font-family: "Katsumi", sans-serif;
     }
     a {
       text-decoration: none;
@@ -54,6 +72,9 @@ aside {
       }
     }
   }
+  .menuTab {
+    font-family: "DM Sans", sans-serif;
+  }
   .menuTab:hover {
     background-color: #f2e3e1;
     color: #540b0e;
@@ -69,6 +90,12 @@ aside {
     justify-content: flex-end;
     flex-grow: 1;
     button {
+      font-size: 0.8rem;
+      padding: 0.5rem 1rem;
+      color: white;
+      background-color: #9e2a2b;
+      border-radius: 1rem;
+      border: none;
       cursor: pointer;
     }
   }
@@ -104,7 +131,13 @@ main {
     display: flex;
     align-items: center;
     gap: 12px;
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    flex-wrap: nowrap;
+    white-space: nowrap;
     button {
+      flex-shrink: 0;
       cursor: pointer;
       background-color: transparent;
       border-radius: 1rem;
@@ -192,7 +225,7 @@ main {
   background: rgb(39 35 33 / 45%);
   backdrop-filter: blur(3px);
 }
-form {
+form#formUpload {
   display: flex;
   flex-direction: column;
   width: min(1000px, calc(100% - 2rem));
@@ -476,6 +509,67 @@ header {
     border-radius: 100%;
     width: 60px;
     height: 60px;
+  }
+  .report {
+    position: absolute;
+    right: 0;
+    top: 0;
+    color: white;
+    background-color: #9e2a2b;
+    padding: 0.5rem 1rem;
+    border-radius: 1.2rem;
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  .report-overlay {
+    position: absolute;
+    display: flex;
+    width: 300px;
+    flex-direction: column;
+    background-color: #fffdfb;
+    box-shadow:
+      0 8px 12px rgb(39 35 33 / 24%),
+      0 4px 8px rgb(84 11 14 / 10%);
+    align-items: center;
+    border-radius: 1.2rem;
+    padding: 1rem;
+    gap: 1.5rem;
+    .titleReportForm {
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+    #reportForm {
+      background-color: none;
+      width: 100%;
+    }
+    form fieldset {
+      display: flex;
+      flex-direction: column;
+      border: none;
+      background-color: transparent;
+    }
+    .report-option-title {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    .report-option-description {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #77716c;
+    }
+  }
+}
+.report-option {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 60px;
+  justify-content: space-between;
+  .report-option-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
   }
 }
 .caption_section {
