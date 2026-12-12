@@ -8,11 +8,14 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
-import com.example.picturesharing.model.User;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
 import com.example.picturesharing.model.Picture;
+import com.example.picturesharing.model.User;
 import com.example.picturesharing.repository.UserRepository;
 import com.example.picturesharing.service.CollectionService;
 
@@ -65,10 +68,22 @@ public class CollectionController {
     }
 
     @PostMapping("/create")
-    public String createCollection(@RequestParam("collectionTitle") String namaList, Authentication authentication) {
+    public String createCollection(
+            @RequestParam("collectionTitle") String namaList,
+            @RequestHeader(value = "Referer", required = false) String referer,
+            Authentication authentication,
+            RedirectAttributes redirectAttributes) {
         User user = userRepository.findByUsername(authentication.getName())
                 .orElseThrow(() -> new UsernameNotFoundException("User not found"));
-        collectionService.createCollection(user.getIdUser(), namaList);
+
+        try {
+            collectionService.createCollection(user.getIdUser(), namaList);
+        } catch (IllegalArgumentException e) {
+            String returnPage = referer != null && referer.contains("/explore") ? "explore" : "profile";
+            redirectAttributes.addFlashAttribute("collectionError", e.getMessage());
+            redirectAttributes.addFlashAttribute("openCreateCollection", true);
+            return "redirect:/" + returnPage;
+        }
 
         return "redirect:/profile";
     }
