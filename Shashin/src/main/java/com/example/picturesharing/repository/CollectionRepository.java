@@ -1,6 +1,7 @@
 package com.example.picturesharing.repository;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
@@ -36,24 +37,46 @@ public class CollectionRepository {
                 sql, Integer.class, userId, namaList, "");
     }
 
-    public boolean saveToCollectionPhotos(Integer userId, Integer pictureId) {
+    public boolean saveToCollectionPhotos(Integer userId, Integer pictureId, Integer idList) {
         String sql = """
-                    INSERT INTO
-                        collection_gambar(id_collection, id_gambar)
-                    SELECT
-                        c.id_list, ?
-                    FROM
-                        collection c
-                    WHERE
-                        c.id_pengguna = ? AND c.nama_list = 'Saved Photos'
-                    ON CONFLICT (id_collection, id_gambar)
-                    DO NOTHING
+                INSERT INTO collection_gambar (id_collection, id_gambar)
+                SELECT c.id_list, ?
+                FROM collection c
+                WHERE c.id_list = ?
+                  AND c.id_pengguna = ?
+                ON CONFLICT (id_collection, id_gambar) DO NOTHING
                 """;
 
-        return jdbcTemplate.update(sql, pictureId, userId) > 0;
+        return jdbcTemplate.update(sql, pictureId, idList, userId) > 0;
     }
 
-    public List<Picture> getCollectionPhotosByUserId(Integer userId) {
+    public boolean removePhotoFromCollection(Integer userId, Integer idList, Integer pictureId) {
+        String sql = """
+                DELETE FROM collection_gambar cg
+                USING collection c
+                WHERE cg.id_collection = c.id_list
+                  AND c.id_pengguna = ?
+                  AND c.id_list = ?
+                  AND cg.id_gambar = ?
+                """;
+        return jdbcTemplate.update(sql, userId, idList, pictureId) > 0;
+    }
+
+    public boolean isPictureSavedByUser(Integer userId, Integer pictureId) {
+        String sql = """
+                SELECT EXISTS (
+                    SELECT 1
+                    FROM collection_gambar cg
+                    JOIN collection c ON c.id_list = cg.id_collection
+                    WHERE c.id_pengguna = ?
+                      AND cg.id_gambar = ?
+                )
+                """;
+
+        return Boolean.TRUE.equals(jdbcTemplate.queryForObject(sql, Boolean.class, userId, pictureId));
+    }
+
+    public List<Picture> getCollectionPhotosByUserId(Integer userId, Integer idList) {
         String sql = """
                     SELECT
                         g.id_gambar,
@@ -68,7 +91,7 @@ public class CollectionRepository {
                     JOIN
                         gambar g ON g.id_gambar = cg.id_gambar
                     WHERE
-                        c.id_pengguna = ?  AND c.nama_list = 'Saved Photos'
+                        c.id_pengguna = ?  AND c.id_list = ?
                     ORDER BY
                         cg.saved_at DESC;
                 """;
@@ -81,7 +104,7 @@ public class CollectionRepository {
             picture.setUrl(rs.getString("image_url"));
             picture.setUploadedAt(rs.getString("uploaded_at"));
             return picture;
-        }, userId);
+        }, userId, idList);
     }
 
     public List<PhotoCollection> getCollectionsByUserId(Integer userId) {
@@ -105,5 +128,29 @@ public class CollectionRepository {
             collection.setPhotoCount(rs.getLong("photo_count"));
             return collection;
         }, userId);
+    }
+
+    public Optional<PhotoCollection> getCollectionByIdAndUserId(Integer userId, Integer idList) {
+        String sql = """
+                    SELECT c.id_list, c.id_pengguna, c.nama_list, c.deskripsi_list, c.created_at,
+                           COUNT(cg.id_gambar) AS photo_count
+                    FROM collection c
+                    LEFT JOIN collection_gambar cg ON cg.id_collection = c.id_list
+                    WHERE c.id_pengguna = ? AND c.id_list = ?
+                    GROUP BY c.id_list, c.id_pengguna, c.nama_list, c.deskripsi_list, c.created_at
+                """;
+
+        List<PhotoCollection> results = jdbcTemplate.query(sql, (rs, rowNum) -> {
+            PhotoCollection collection = new PhotoCollection();
+            collection.setIdList(rs.getInt("id_list"));
+            collection.setIdPengguna(rs.getInt("id_pengguna"));
+            collection.setNamaList(rs.getString("nama_list"));
+            collection.setDeskripsiList(rs.getString("deskripsi_list"));
+            collection.setCreatedAt(rs.getString("created_at"));
+            collection.setPhotoCount(rs.getLong("photo_count"));
+            return collection;
+        }, userId, idList);
+
+        return results.stream().findFirst();
     }
 }

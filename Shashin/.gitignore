@@ -38,5 +38,3 @@ out/
 ###  local picture ###
 *.jpg
 *.png
-/src/main/resources/application.properties
-/build.gradle.kts

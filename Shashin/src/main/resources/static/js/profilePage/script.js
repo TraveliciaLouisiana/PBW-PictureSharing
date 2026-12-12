@@ -57,6 +57,20 @@ savedPhotos.addEventListener("click", (event) => {
   savedContent.hidden = false;
 });
 
+const openCreateCollection = document.getElementById("openCreateCollection");
+const profileCreateContainer = document.getElementById(
+  "profileCreateContainer",
+);
+const closeProfileCreate = document.getElementById("closeProfileCreate");
+
+openCreateCollection.addEventListener("click", () => {
+  profileCreateContainer.style.display = "flex";
+});
+
+closeProfileCreate.addEventListener("click", () => {
+  profileCreateContainer.style.display = "none";
+});
+
 const popup = document.getElementById("popup");
 const editButton = document.getElementById("edit-profile");
 const closeButton = document.getElementById("close_button");
@@ -82,20 +96,7 @@ menuButtons.forEach((button) => {
     }
   });
 });
-const accountEditTab = document.getElementById("accountEdit");
-const profileEditTab = document.getElementById("profileEdit");
-const profileDetail = document.querySelector(".profile_details");
-const accountDetail = document.querySelector(".account_details");
-accountEditTab.addEventListener("click", () => {
-  profileDetail.style.display = "none";
-  accountDetail.style.display = "flex";
+const closeEditPopUp = document.getElementById("closePopup");
+closeEditPopUp.addEventListener("click", () => {
+  popup.style.display = "none";
 });
-profileEditTab.addEventListener("click", () => {
-  profileDetail.style.display = "flex";
-  accountDetail.style.display = "none";
-});
-const closeEditPopUp = document
-  .getElementById("closePopup")
-  .addEventListener("click", () => {
-    popup.style.display = "none";
-  });

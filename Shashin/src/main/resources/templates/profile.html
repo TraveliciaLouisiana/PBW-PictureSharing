@@ -14,7 +14,7 @@
 
 <body>
     <div class="container">
-        <aside>
+        <aside class="sidebar">
             <div class="top-section">
                 <span class="sidebarTitle">Shashin</span>
                 <a th:href="@{/explore}" class="menuTab"><i class="fa-regular fa-house"></i>Home</a></i>
@@ -27,11 +27,10 @@
         </aside>
         <main class="profileSection">
             <div class="profile">
-                <div class="avatar">J</div>
-
-                <h2>Jose</h2>
-                <p class="username">@josejeha</p>
-                <p class="email">jose@gmail.com</p>
+                <div class="avatar" th:text="${#strings.substring(userInfo.username, 0, 1).toUpperCase()}"></div>
+                <h2 th:text="${userInfo.username}"></h2>
+                <p class="username" th:text="|@${userInfo.username}|"></p>
+                <p class="email" th:text="${userInfo.email}">jose@gmail.com</p>
             </div>
 
             <button type="button" class="edit-profile" id="edit-profile">Edit Profile</button>
@@ -54,8 +53,12 @@
                         <div class="photo-option">
                             <button type="button" class="menu-button"><i class="fa-solid fa-ellipsis"></i></button>
                             <div class="dropdown-menu">
-                                <button class="delete-photo"><i class="fa-regular fa-trash-can"></i> Delete
-                                    Photo</button>
+                                <form method="post"
+                                    th:action="@{/profile/photo/{idGambar}/delete(idGambar=${photo.id_gambar})}"
+                                    onsubmit="return confirm('Delete this photo?')">
+                                    <button type="submit" class="delete-photo"><i class="fa-regular fa-trash-can"></i>
+                                        Delete Photo</button>
+                                </form>
                                 <button class="report-photo"><i class="fa-regular fa-flag"></i>Report Photo</button>
                             </div>
                         </div>
@@ -82,13 +85,20 @@
             </div>
             <div class="content" id="saved-content" hidden>
                 <section class="MyPhotos collection-list">
-                    <article class="photo-card" th:each="collection : ${collections}">
+                    <a class="photo-card collection-card" th:each="collection : ${collections}"
+                        th:href="@{/collection/{idList}(idList=${collection.id_list})}">
                         <div class="collection-cover" aria-hidden="true"></div>
                         <h3 th:text="${collection.nama_list}"></h3>
                         <p class="collection-meta">
                             <span th:text="|${collection.photo_count} elements|"></span>
                         </p>
-                    </article>
+                    </a>
+                    <button type="button" class="new-collection-card" id="openCreateCollection">
+                        <div class="collection-cover new-collection-cover">
+                            <i class="fa-solid fa-plus"></i>
+                        </div>
+                        <h3>New collection</h3>
+                    </button>
                 </section>
                 <div class="placeholderPhoto" th:if="${#lists.isEmpty(collections)}">
                     <h2>No saved photos here</h2>
@@ -107,38 +117,33 @@
 
         <div class="edit_profile" id="popup">
             <div class="edit_content">
-                <aside class="sidebar-profile">
-                    <i class="fa-regular fa-circle-xmark" id="closePopup"></i>
-                    <button class="tabEdit" id="profileEdit"><i class="fa-regular fa-user"></i>Profile</button>
-                    <button class="tabEdit" id="accountEdit"><i class="fa-solid fa-gear"></i>Account Details</button>
-                </aside>
-                <div class="profile_details">
-                    <h2> Profile</h2>
-                    <label>username</label>
-                    <input type="text" name="username">
-                    <label>full name</label>
-                    <input type="text" name="username">
-
-                    <label>Bio</label>
-                    <textarea maxlength="200"></textarea>
-
-                    <button id="close_button" class="button">Cancel</button>
-                    <button id="save_changes" class="button">Save Changes</button>
-                </div>
-                <div class="account_details">
-                    <h2>Edit Profile</h2>
+                <form class="account_details" method="post" th:action="@{/profile}">
+                    <div class="headerModal">
+                        <h2>Edit Profile</h2>
+                        <i class="fa-regular fa-circle-xmark" id="closePopup"></i>
+                    </div>
                     <label>Username</label>
                     <input type="text" name="username">
 
                     <label>Email</label>
                     <input type="text" name="email">
 
-                    <button id="close_button" class="button">Cancel</button>
                     <button id="save_changes" class="button">Save Changes</button>
-                </div>
+                    <button id="close_button" class="button">Cancel</button>
+                </form>
             </div>
         </div>
 
+        <div class="createContainer" id="profileCreateContainer">
+            <form id="createCollection" method="post" th:action="@{/api/collections/create}">
+                <div class="header">
+                    <span>New collection</span>
+                    <i class="fa-solid fa-xmark" id="closeProfileCreate"></i>
+                </div>
+                <input type="text" placeholder="New Collection" name="collectionTitle">
+                <button type="submit">Create collection</button>
+            </form>
+        </div>
 
     </div>
 

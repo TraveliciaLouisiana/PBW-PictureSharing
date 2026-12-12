@@ -43,6 +43,17 @@ public class FileStorageService {
         return storedFilename;
     }
 
+    public void delete(String storedFilename) throws IOException {
+        if (storedFilename == null || storedFilename.isBlank()) {
+            return;
+        }
+        Path file = uploadPath.resolve(storedFilename).normalize();
+        if (!file.startsWith(uploadPath)) {
+            throw new IOException("Invalid file location");
+        }
+        Files.deleteIfExists(file);
+    }
+
     //nentuin jenis extension filenya apa base on content type
     private String getExtension(String contentType) {
         if (contentType == null)

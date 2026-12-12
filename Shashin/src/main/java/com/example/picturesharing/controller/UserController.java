@@ -24,6 +24,7 @@ import com.example.picturesharing.service.AuthService;
 import com.example.picturesharing.service.CollectionService;
 import com.example.picturesharing.service.PictureService;
 import com.example.picturesharing.service.TagService;
+import com.example.picturesharing.service.UserService;
 
 import jakarta.validation.Valid;
 
@@ -90,12 +91,14 @@ public class UserController {
 
     @GetMapping("/explore")
     public String explorePage(@RequestParam(required = false) Integer tagId,
-            @RequestParam(required = false) String query, Model model) {
+            @RequestParam(required = false) String query, Model model, Authentication authentication) {
         String searchQuery = query == null ? "" : query.trim();
         Integer selectedTagId = tagId != null && tagId > 0 ? tagId : null;
         boolean hasQuery = !searchQuery.isEmpty();
-
+        User user = userRepository.findByUsername(authentication.getName())
+                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
         model.addAttribute("postPhoto", new UploadPhoto());
+        model.addAttribute("collections", collectionService.getCollectionsByUserId(user.getIdUser()));
         addTagToModel(model);
         model.addAttribute("selectedTagId", selectedTagId);
         model.addAttribute("query", searchQuery);
@@ -156,14 +159,43 @@ public class UserController {
     public String profilePage(Model model, Authentication authentication) {
         User user = userRepository.findByUsername(authentication.getName())
                 .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+        model.addAttribute("userInfo", user);
         model.addAttribute("collections", collectionService.getCollectionsByUserId(user.getIdUser()));
         model.addAttribute(
                 "photos",
                 pictureService.getAllPicturesByUserID(user.getIdUser()));
-        model.addAttribute(
-                "savedPhotos",
-                collectionService.getCollectionPhotosByUserId(user.getIdUser()));
+        // model.addAttribute(
+        // "savedPhotos",
+        // collectionService.getCollectionPhotosByUserId(user.getIdUser()));
 
         return "profile";
+    }
+
+    @PostMapping("/profile")
+    public String updateProfile(@RequestParam String username, @RequestParam String email,
+            Authentication authentication) {
+        User user = userRepository.findByUsername(authentication.getName())
+                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+        UserService userService = new UserService(userRepository);
+        userService.updateUser(user.getIdUser(), username, email);
+        return "redirect:/profile";
+    }
+
+    @GetMapping("/collection/{idList}")
+    public String collectionPage(@PathVariable Integer idList, Model model, Authentication authentication) {
+        User user = userRepository.findByUsername(authentication.getName())
+                .orElseThrow(() -> new UsernameNotFoundException("user not found"));
+        model.addAttribute("collection", collectionService.getCollectionByIdAndUserId(user.getIdUser(), idList));
+        model.addAttribute("username", user.getUsername());
+        model.addAttribute("photos", collectionService.getCollectionPhotosByUserId(user.getIdUser(), idList));
+        return "collections";
+    }
+
+    @PostMapping("/profile/photo/{idGambar}/delete")
+    public String deleteProfilePhoto(@PathVariable Integer idGambar, Authentication authentication) {
+        User user = userRepository.findByUsername(authentication.getName())
+                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+        pictureService.deletePictureByUserId(idGambar, user.getIdUser());
+        return "redirect:/profile";
     }
 }
