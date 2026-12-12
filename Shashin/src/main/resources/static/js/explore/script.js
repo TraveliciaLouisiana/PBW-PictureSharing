@@ -39,12 +39,43 @@ document.addEventListener("DOMContentLoaded", () => {
   const collectionPictureInputs = document.querySelectorAll(
     ".collection-picture-id",
   );
+  const reportButton = document.querySelector(".report");
+  const reportOverlay = document.querySelector(".report-overlay");
+  const reportForm = document.getElementById("reportForm");
+  const reportPictureId = document.getElementById("reportPictureId");
+  const reportDescription = document.getElementById("reportDescription");
   let selectedPictureId = null;
+
+  reportButton.addEventListener("click", (event) => {
+    event.stopPropagation();
+    reportOverlay.style.display =
+      reportOverlay.style.display === "flex" ? "none" : "flex";
+  });
+
+  reportForm.querySelectorAll('input[name="category"]').forEach((option) => {
+    option.addEventListener("change", () => {
+      reportDescription.value = option.dataset.description;
+    });
+  });
+
+  reportForm.addEventListener("submit", (event) => {
+    if (!selectedPictureId) {
+      event.preventDefault();
+      return;
+    }
+    reportPictureId.value = selectedPictureId;
+    const selectedReason = reportForm.querySelector('input[name="category"]:checked');
+    reportDescription.value = selectedReason?.dataset.description ?? "";
+  });
 
   document.querySelectorAll(".explore-photo").forEach((image) => {
     image.addEventListener("click", async () => {
       const id = image.dataset.photoId;
       selectedPictureId = id;
+      reportPictureId.value = id;
+      reportForm.reset();
+      reportDescription.value = "";
+      reportOverlay.style.display = "none";
       collectionPictureInputs.forEach((input) => {
         input.value = id;
       });

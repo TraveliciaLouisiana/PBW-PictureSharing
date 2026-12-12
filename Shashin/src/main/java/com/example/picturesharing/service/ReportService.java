@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.example.picturesharing.dto.ReportPageResponse;
+import com.example.picturesharing.dto.ReportRequest;
 import com.example.picturesharing.model.Report;
 import com.example.picturesharing.repository.ReportRepository;
 
@@ -17,6 +18,26 @@ public class ReportService {
 
     public ReportService(ReportRepository reportRepository) {
         this.reportRepository = reportRepository;
+    }
+
+    @Transactional
+    public void createReport(Integer userId, ReportRequest request) {
+        if (userId == null || userId <= 0 || request == null
+                || request.getIdGambar() == null || request.getIdGambar() <= 0) {
+            throw new IllegalArgumentException("Invalid report details");
+        }
+
+        String category = request.getCategory() == null ? "" : request.getCategory().trim();
+        if (!List.of("Inaccurate caption", "Offensive", "Spam", "Nudity", "Illegal")
+                .contains(category)) {
+            throw new IllegalArgumentException("Invalid report category");
+        }
+
+        Report report = new Report();
+        report.setIdGambar(request.getIdGambar());
+        report.setCategory(category);
+        report.setDescription(request.getDescription());
+        reportRepository.saveReport(userId, report);
     }
 
     public ReportPageResponse getReports(String category, String search, String sortBy, String sortDirection, int page,

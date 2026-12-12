@@ -20,10 +20,12 @@
                 <button type="button" id="openUpload" class="menuTab">
                     <i class="fa-regular fa-square-plus"></i>Upload
                 </button>
-                <a th:href="@{/save}" class="menuTab"><i class="fa-regular fa-bookmark"></i>Bookmark</a>
+                <a th:href="@{/profile}" class="menuTab"><i class="fa-regular fa-bookmark"></i>Collections</a>
             </div>
             <div class="bottom-section">
-                <button type="">Log Out</button>
+                <form th:action="@{/logout}" method="post">
+                    <button type="submit">Log Out</button>
+                </form>
             </div>
         </aside>
         <main>
@@ -51,7 +53,8 @@
         </main>
     </div>
     <div class="upload-overlay" th:attr="data-open=${openUploadForm}">
-        <form method="post" th:object="${postPhoto}" th:action="@{/explore}" enctype="multipart/form-data">
+        <form method="post" th:object="${postPhoto}" th:action="@{/explore}" enctype="multipart/form-data"
+            id="formUpload">
             <header>
                 <div>
                     <h2>Post a photo</h2>
@@ -106,6 +109,56 @@
             <button id="backButton"><i class="fa-solid fa-chevron-left"></i></button>
             <img src="" alt="" id="detailImg">
             <div class="caption_section">
+                <button class="report"><i class="fa-regular fa-flag"></i></button>
+                <div class="report-overlay" style="display: none; top: 3.5rem; right: 0; z-index: 10001;">
+                    <span class="titleReportForm">Report Category</span>
+                    <form th:action="@{/report}" method="post" id="reportForm">
+                        <input type="hidden" name="idGambar" id="reportPictureId">
+                        <input type="hidden" name="description" id="reportDescription">
+                        <fieldset>
+                            <label class="report-option">
+                                <span class="report-option-text">
+                                    <span class="report-option-title">Inaccurate caption</span>
+                                    <span class="report-option-description">Miscredited, incorrect tags</span>
+                                </span>
+                                <input type="radio" name="category" value="Inaccurate caption"
+                                    data-description="Miscredited, incorrect tags" required>
+                            </label>
+                            <label class="report-option">
+                                <span class="report-option-text">
+                                    <span class="report-option-title">Offensive</span>
+                                    <span class="report-option-description">Harrasment, Bullying</span>
+                                </span>
+                                <input type="radio" name="category" value="Offensive"
+                                    data-description="Harassment, bullying">
+                            </label>
+                            <label class="report-option">
+                                <span class="report-option-text">
+                                    <span class="report-option-title">Spam</span>
+                                    <span class="report-option-description">Low Quality or spam content</span>
+                                </span>
+                                <input type="radio" name="category" value="Spam"
+                                    data-description="Low quality or spam content">
+                            </label>
+                            <label class="report-option">
+                                <span class="report-option-text">
+                                    <span class="report-option-title">Nudity</span>
+                                    <span class="report-option-description">explicit content</span>
+                                </span>
+                                <input type="radio" name="category" value="Nudity" data-description="Explicit content">
+                            </label>
+                            <label class="report-option">
+                                <span class="report-option-text">
+                                    <span class="report-option-title">Illegal</span>
+                                    <span class="report-option-description">animal welfare, child abuse, hateful</span>
+                                </span>
+                                <input type="radio" name="category" value="Illegal"
+                                    data-description="Animal welfare, child abuse, hateful content">
+                            </label>
+                        </fieldset>
+                        <button type="submit" id="submitReport">Submit report</button>
+                    </form>
+                </div>
                 <h3 id="detailTitle"></h3>
                 <p id="detailDesc"></p>
                 <div class="CTADetail">

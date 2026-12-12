@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.example.picturesharing.dto.RegisterRequest;
+import com.example.picturesharing.dto.ReportRequest;
 import com.example.picturesharing.dto.UploadPhoto;
 import com.example.picturesharing.exception.BadRequestException;
 import com.example.picturesharing.model.Picture;
@@ -23,6 +24,7 @@ import com.example.picturesharing.repository.UserRepository;
 import com.example.picturesharing.service.AuthService;
 import com.example.picturesharing.service.CollectionService;
 import com.example.picturesharing.service.PictureService;
+import com.example.picturesharing.service.ReportService;
 import com.example.picturesharing.service.TagService;
 import com.example.picturesharing.service.UserService;
 
@@ -35,14 +37,16 @@ public class UserController {
     private final PictureService pictureService;
     private final TagService tagService;
     private final CollectionService collectionService;
+    private final ReportService reportService;
 
     public UserController(AuthService authService, UserRepository userRepository, PictureService pictureService,
-            TagService tagService, CollectionService collectionService) {
+            TagService tagService, CollectionService collectionService, ReportService reportService) {
         this.authService = authService;
         this.userRepository = userRepository;
         this.pictureService = pictureService;
         this.tagService = tagService;
         this.collectionService = collectionService;
+        this.reportService = reportService;
     }
 
     @GetMapping("/")
@@ -199,5 +203,13 @@ public class UserController {
                 .orElseThrow(() -> new UsernameNotFoundException("User not found"));
         pictureService.deletePictureByUserId(idGambar, user.getIdUser());
         return "redirect:/profile";
+    }
+
+    @PostMapping("/report")
+    public String submitReport(@ModelAttribute ReportRequest reportRequest, Authentication authentication) {
+        User user = userRepository.findByUsername(authentication.getName())
+                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+        reportService.createReport(user.getIdUser(), reportRequest);
+        return "redirect:/explore?photoId=" + reportRequest.getIdGambar();
     }
 }

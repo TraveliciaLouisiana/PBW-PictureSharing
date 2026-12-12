@@ -18,6 +18,15 @@ public class ReportRepository {
         this.jdbcTemplate = jdbcTemplate;
     }
 
+    public int saveReport(Integer userId, Report report) {
+        String sql = """
+                INSERT INTO public.laporan
+                    (id_gambar, id_pengguna, kategori_laporan, deskripsi_laporan, status)
+                VALUES (?, ?, ?, ?, 'pending')
+                """;
+        return jdbcTemplate.update(sql, report.getIdGambar(), userId, report.getCategory(), report.getDescription());
+    }
+
     public List<Report> findAllReports(
             String category,
             String search,
