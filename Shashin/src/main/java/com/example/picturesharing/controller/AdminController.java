@@ -13,9 +13,6 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import com.example.picturesharing.service.PictureService;
 import com.example.picturesharing.service.TagService;
 import com.example.picturesharing.service.UserService;
-
-import jakarta.servlet.http.HttpSession;
-
 import com.example.picturesharing.service.ReportService;
 
 @Controller
@@ -158,7 +155,7 @@ public class AdminController {
 
     // menolak laporan (gambar tidak dihapus)
     @PostMapping("/reports/{idLaporan}/dismiss")
-    public String dismissReport(@PathVariable int idLaporan, HttpSession session, RedirectAttributes redirectAttributes) {
+    public String dismissReport(@PathVariable int idLaporan, RedirectAttributes redirectAttributes) {
         boolean success = reportService.dismissReport(idLaporan);
 
         if (success) {
@@ -172,7 +169,7 @@ public class AdminController {
 
     // menghapus gambar yang dilaporkan
     @PostMapping("/reports/{idLaporan}/delete-image") 
-    public String deleteReportedImage(@PathVariable int idLaporan, HttpSession session,RedirectAttributes redirectAttributes) {
+    public String deleteReportedImage(@PathVariable int idLaporan,RedirectAttributes redirectAttributes) {
         boolean success = reportService.deleteReportedImage(idLaporan);
 
         if (success) {
