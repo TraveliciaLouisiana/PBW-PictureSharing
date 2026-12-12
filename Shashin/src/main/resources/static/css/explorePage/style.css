@@ -842,3 +842,8 @@ header {
   padding: 0.5rem 1rem;
   border: none;
 }
+
+.errors {
+  color: red;
+  font-size: 18px;
+}
