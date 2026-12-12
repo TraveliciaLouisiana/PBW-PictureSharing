@@ -70,7 +70,6 @@
                     <div class="pagination" th:if="${totalPages > 0}">
                         <button type="submit" name="page" th:value="${currentPage - 1}"
                             th:if="${hasPrevious}">Previous</button>
-
                         <span th:text="'Page ' + ${currentPage} + ' of ' + ${totalPages}"></span>
 
                         <button type="submit" name="page" th:value="${currentPage + 1}"
@@ -147,13 +146,15 @@
             </div>
         </div>
 
-        <div class="createContainer" id="profileCreateContainer">
+        <div class="createContainer" id="profileCreateContainer"
+            th:style="${openCreateCollection} ? 'display: flex' : ''">
             <form id="createCollection" method="post" th:action="@{/api/collections/create}">
                 <div class="header">
                     <span>New collection</span>
                     <i class="fa-solid fa-xmark" id="closeProfileCreate"></i>
                 </div>
                 <input type="text" placeholder="New Collection" name="collectionTitle">
+                <p class="collection-error" th:if="${collectionError}" th:text="${collectionError}"></p>
                 <button type="submit">Create collection</button>
             </form>
         </div>
