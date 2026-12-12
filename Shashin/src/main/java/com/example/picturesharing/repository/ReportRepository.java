@@ -18,7 +18,7 @@ public class ReportRepository {
         this.jdbcTemplate = jdbcTemplate;
     }
 
-    public int saveReport(Integer userId, Report report) {
+    public int saveReport(Integer userId, Report report) { // menyimpan laporan 
         String sql = """
                 INSERT INTO public.laporan
                     (id_gambar, id_pengguna, kategori_laporan, deskripsi_laporan, status)
@@ -27,14 +27,7 @@ public class ReportRepository {
         return jdbcTemplate.update(sql, report.getIdGambar(), userId, report.getCategory(), report.getDescription());
     }
 
-    public List<Report> findAllReports(
-            String category,
-            String search,
-            String sortBy,
-            String sortDirection,
-            int limit,
-            int offset) {
-
+    public List<Report> findAllReports(String category, String search, String sortBy, String sortDirection, int limit, int offset) { // mengambil data laporan
         String sql = """
             SELECT
                 l.id_laporan,
@@ -103,8 +96,7 @@ public class ReportRepository {
         );
     }
 
-    // menghitung total laporan 
-    public long countReports(String category, String search) {
+    public long countReports(String category, String search) { // menghitung total laporan 
         String sql = """
             SELECT COUNT(*)
             FROM public.laporan l
@@ -136,8 +128,7 @@ public class ReportRepository {
         return total == null ? 0 : total;
     }
 
-    // mengambil informasi laporan berdasarkan ID laporan
-    public Report findReportById(int idLaporan) {
+    public Report findReportById(int idLaporan) {  // mengambil informasi gambar berdasarkan ID laporan
         String sql = """
             SELECT
                 l.id_laporan,
@@ -185,29 +176,7 @@ public class ReportRepository {
         return results.isEmpty() ? null : results.get(0);
     }
 
-    // mengambil ID admin berdasarkan username yang sedang login
-    public Integer findAdminIdByUsername(String username) {
-
-        String sql = """
-            SELECT a.id_user
-            FROM public.admin a
-            JOIN public.users u
-                ON a.id_user = u.id_user
-            WHERE u.username = ?
-            """;
-
-        List<Integer> results = jdbcTemplate.query(
-            sql,
-            (rs, rowNum) -> rs.getInt("id_user"),
-            username
-        );
-
-        return results.isEmpty() ? null : results.get(0);
-    }
-
-    // mengubah status laporan menjadi selesai
-    public int updateReportStatus(int idLaporan) {
-
+    public int updateReportStatus(int idLaporan) { // mengubah status laporan saat remove report
         String sql = """
             UPDATE public.laporan
             SET status = 'selesai'
@@ -218,23 +187,7 @@ public class ReportRepository {
         return jdbcTemplate.update(sql, idLaporan);
     }
 
-    // menyimpan report log admin ke tabel log_laporan
-    public void insertReportLog(
-            int idAdmin,
-            int idLaporan,
-            String action) {
-
-        String sql = """
-            INSERT INTO public.log_laporan
-                (id_admin, id_laporan, action)
-            VALUES (?, ?, ?)
-            """;
-
-        jdbcTemplate.update(sql, idAdmin, idLaporan, action);
-    }
-
-    // menghapus gambar berdasarkan ID gambar
-    public int deletePicture(int idGambar) {
+    public int deletePicture(int idGambar) { // menghapus gambar berdasarkan ID gambar
         String sql = """
             DELETE FROM public.gambar
             WHERE id_gambar = ?
