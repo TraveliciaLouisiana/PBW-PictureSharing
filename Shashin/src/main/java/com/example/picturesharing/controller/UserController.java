@@ -156,18 +156,20 @@ public class UserController {
     }
 
     @GetMapping("/profile")
-    public String profilePage(Model model, Authentication authentication) {
-        User user = userRepository.findByUsername(authentication.getName())
-                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+    public String profilePage(@RequestParam(defaultValue = "1") int page, @RequestParam(defaultValue = "10") int size, Model model, Authentication authentication) {
+        User user = userRepository.findByUsername(authentication.getName()).orElseThrow(
+            () -> new UsernameNotFoundException("User not found"));
         model.addAttribute("userInfo", user);
         model.addAttribute("collections", collectionService.getCollectionsByUserId(user.getIdUser()));
-        model.addAttribute(
-                "photos",
-                pictureService.getAllPicturesByUserID(user.getIdUser()));
-        // model.addAttribute(
-        // "savedPhotos",
-        // collectionService.getCollectionPhotosByUserId(user.getIdUser()));
 
+        var result = pictureService.getAllPicturesByUserId(user.getIdUser(), page, size);
+        model.addAttribute("photos", result.getPhotos());
+        model.addAttribute("currentPage", result.getCurrentPage());
+        model.addAttribute("pageSize", result.getPageSize());
+        model.addAttribute("totalItems", result.getTotalItems());
+        model.addAttribute("totalPages", result.getTotalPages());
+        model.addAttribute("hasNext", result.isHasNext());
+        model.addAttribute("hasPrevious", result.isHasPrevious());
         return "profile";
     }
 

@@ -64,6 +64,18 @@
                         </div>
                     </div>
                 </section>
+                <form method="get" th:action="@{/profile}" class="pagination"
+                    th:if="${totalPages > 0}">
+                    <input type="hidden" name="size" th:value="${pageSize}">
+
+                    <button type="submit" name="page" th:value="${currentPage - 1}"
+                        th:if="${hasPrevious}">Previous</button>
+
+                    <span th:text="'Page ' + ${currentPage} + ' of ' + ${totalPages}"></span>
+
+                    <button type="submit" name="page" th:value="${currentPage + 1}"
+                        th:if="${hasNext}">Next</button>
+                </form>
                 <div class="picture-overlay">
                     <div class="pictureDetail">
                         <button id="backButton"><i class="fa-solid fa-chevron-left"></i></button>
