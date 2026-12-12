@@ -3,16 +3,15 @@ CREATE DATABASE TubesPBW;
 SELECT datname
 FROM pg_database
 ORDER BY datname;
-DROP TABLE IF EXISTS users;
-DROP TABLE IF EXISTS pengguna;
-DROP TABLE IF EXISTS admin;
+DROP TABLE IF EXISTS collection_gambar;
+DROP TABLE IF EXISTS tag_mapping;
+DROP TABLE IF EXISTS laporan;
+DROP TABLE IF EXISTS collection;
 DROP TABLE IF EXISTS gambar;
 DROP TABLE IF EXISTS tag;
-DROP TABLE IF EXISTS tag_mapping;
-DROP TABLE IF EXISTS collection;
-DROP TABLE IF EXISTS laporan;
-DROP TABLE IF EXISTS log_laporan;
-DROP TABLE IF EXISTS collection_gambar;
+DROP TABLE IF EXISTS admin;
+DROP TABLE IF EXISTS pengguna;
+DROP TABLE IF EXISTS users;
 
 CREATE TABLE users (
     id_user INTEGER not null GENERATED ALWAYS AS IDENTITY,
@@ -115,24 +114,6 @@ create table laporan(
         foreign key (id_gambar) references gambar(id_gambar) on delete cascade,
     CONSTRAINT uniqLaporan UNIQUE (id_gambar, id_pengguna),
     CONSTRAINT jenis_status CHECK (status in('pending', 'selesai'))
-);
-
-create table log_laporan(
-    id_log integer primary key generated always as identity,
-    id_admin integer not null,
-    id_laporan integer not null,
-    action varchar(30) not null ,
-    created_at timestamptz default current_timestamp,
-    constraint fk_admin
-        foreign key (id_admin)
-        references admin(id_user)
-        on delete cascade,
-    constraint fk_laporan
-        foreign key (id_laporan)
-        references laporan(id_laporan)
-        on delete cascade ,
-    CONSTRAINT jenis_action CHECK (action in('hapus', 'tidak hapus')),
-    CONSTRAINT id_lapor UNIQUE (id_laporan)
 );
 
 
