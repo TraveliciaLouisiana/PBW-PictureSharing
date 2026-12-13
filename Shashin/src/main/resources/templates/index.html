@@ -12,6 +12,7 @@
 </head>
 
 <body>
+    <!-- navbar landing page -->
     <nav id="navbar">
         <span class="brand">SHASHIN</span>
         <div class="CTA">
@@ -19,39 +20,50 @@
             <button type="button" class="sign-up"><a href="sign-up">Sign up</a></button>
         </div>
     </nav>
+    <!-- hero carousel -->
     <main id="hero">
         <h1>Explore your Creativity</h1>
+        <!-- carousel container -->
         <div class="carousel-container">
+            <!-- carousel item -->
             <div class="carousel-item">
                 <img src="/images/carousel_1.jpg" alt="portrait woman">
                 <p>Portrait</p>
             </div>
+            <!-- carousel item -->
             <div class="carousel-item">
                 <img src="/images/carousel_2.jpg" alt="Architecture">
                 <p>Architecture</p>
             </div>
+            <!-- carousel item -->
             <div class="carousel-item">
                 <img src="/images/carousel_3.gif" alt="Computer tech">
                 <p>Technology</p>
             </div>
+            <!-- carousel item -->
             <div class="carousel-item">
                 <img src="/images/carousel_5.jpg" alt="Nature">
                 <p>Nature</p>
             </div>
         </div>
+        <!-- search bar dummy -->
         <div class="searchBar">
             <i class="fa-solid fa-magnifying-glass fa-2x"></i>
             <input type="search" placeholder="search picture">
         </div>
+        <!-- cta ke signup -->
         <button id="CTA_SignUp">
             <a th:href="@{/sign-up}">
                 Join for Free
             </a>
         </button>
     </main>
+    <!-- section feature -->
     <section id="feature">
         <h2>Share your Moment, find inspiration</h2>
+        <!-- feature card container -->
         <div class="carousel">
+            <!-- card feature -->
             <div class="card">
                 <div class="img_card">
                     <img src="/images/discover.png" alt="">
@@ -61,6 +73,7 @@
                     <p>Explore a variety of images and discover new creative ideas</p>
                 </div>
             </div>
+            <!-- card feature -->
             <div class="card">
                 <div class="img_card">
                     <img src="/images/collection.jpg" alt="">
@@ -70,6 +83,7 @@
                     <p>save your favorite images to a personal collection based on your interest </p>
                 </div>
             </div>
+            <!-- card feature -->
             <div class="card">
                 <div class="img_card">
                     <img src="/images/carousel_5.jpg" alt="">
@@ -79,6 +93,7 @@
                     <p>Upload your photo and share it with others</p>
                 </div>
             </div>
+            <!-- card feature -->
             <div class="card">
                 <div class="img_card">
                     <img src="/images/tag.png" alt="">
@@ -90,20 +105,26 @@
             </div>
         </div>
     </section>
+    <!-- footer -->
     <footer>
+        <!-- left section footer -->
         <div class="left_section">
             <h2>Discover what's next</h2>
+            <!-- CTA sign-up dan login -->
             <div class="CTA">
                 <button type="button" class="log-in"><a href="log-in" id="CTA_footer">Log in</a></button>
                 <button type="button" class="sign-up"><a href="sign-up" id="CTA_footer">Sign up</a></button>
             </div>
         </div>
+        <!-- right section -->
         <div class="detail_footer">
             <div class="right_section">
+                <!-- top left section -->
                 <div class="left_tagline">
                     <h4>Shashin</h4>
                     <p>a place where art and aesthetics come together</p>
                 </div>
+                <!-- top right section -->
                 <div class="stayTouch">
                     <span>Stay in touch</span>
                     <p>Get updates and creative inspiration</p>
@@ -115,12 +136,14 @@
                     </div>
                 </div>
             </div>
+            <!-- bottom right section -->
             <div class="rights">
                 <i class="fa-regular fa-copyright"></i>
                 <p>Shashin. All rights reserved.</p>
             </div>
         </div>
     </footer>
+    <!-- script js landing page -->
     <script src="/js/landingPage/script.js"></script>
 </body>
 
