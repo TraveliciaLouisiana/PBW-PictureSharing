@@ -17,23 +17,27 @@ public class AuthService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
 
-    public AuthService(UserRepository userRepository, PasswordEncoder passwordEncoder, CollectionRepository collectionRepository) {
+    // initialization for user repository, bean password encoder, and collection
+    // repository
+    public AuthService(UserRepository userRepository, PasswordEncoder passwordEncoder,
+            CollectionRepository collectionRepository) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
         this.collectionRepository = collectionRepository;
     }
 
+    // register method
     @Transactional // memastikan proses penyimpanan akun dan role menjadi satu transaksi
-    public User register(RegisterRequest request){
-        String username = request.getUsername().trim(); 
+    public User register(RegisterRequest request) {
+        String username = request.getUsername().trim();
         String email = request.getEmail().trim().toLowerCase();
         String rawPasword = request.getPassword();
 
-        if(userRepository.exsistByUsername(username)){
+        if (userRepository.exsistByUsername(username)) {
             throw new BadRequestException("Username has been used.");
         }
 
-        if(userRepository.exsistByEmail(email)){
+        if (userRepository.exsistByEmail(email)) {
             throw new BadRequestException("Email has already been used.");
         }
 
@@ -47,7 +51,7 @@ public class AuthService {
         User savedUser = userRepository.save(user); // menyimpan akun ke tabel users dan mengambil id
 
         userRepository.SaveAsRegularUser(savedUser.getIdUser()); // memasukkan id yang sama ke tabel pengguna agar role
-        collectionRepository.createSavedPhotoCollection(savedUser.getIdUser());                                              // otomatis user
+        collectionRepository.createSavedPhotoCollection(savedUser.getIdUser()); // otomatis user
         savedUser.setPasswordHash(null);
         savedUser.setRole("USER");
 

@@ -17,6 +17,7 @@ public class UserService {
         this.userRepository = userRepository;
     }
 
+    // method for get all users for admin page
     public UserPageResponse getUsers(String search, String role, String sortBy, String sortDirection, int page,
             int size) {
         if (page < 1) {
@@ -58,6 +59,7 @@ public class UserService {
         return new UserPageResponse(responseList, page, size, totalItems);
     }
 
+    // method for get user by id user
     public UserResponse getUserById(Integer idUser) {
         if (idUser == null || idUser <= 0) {
             throw new BadRequestException("Invalid user ID");
@@ -78,10 +80,12 @@ public class UserService {
         userRepository.deleteById(idUser);
     }
 
+    // count number of users
     public long countRegularUsers() {
         return userRepository.countUsers("", "USER");
     }
 
+    // method for update user data
     public void updateUser(Integer idUser, String username, String email) {
         String newUsername = username.trim();
         String newEmail = email.trim();
@@ -94,12 +98,14 @@ public class UserService {
             throw new IllegalArgumentException("Enter a valid @gmail.com address.");
         }
 
-        boolean usernameTaken = userRepository.findByUsername(newUsername).isPresent() && !userRepository.findByUsername(newUsername).get().getIdUser().equals(idUser);
+        boolean usernameTaken = userRepository.findByUsername(newUsername).isPresent()
+                && !userRepository.findByUsername(newUsername).get().getIdUser().equals(idUser);
         if (usernameTaken) {
             throw new IllegalArgumentException("Username is already in use");
         }
 
-        boolean emailTaken = userRepository.findByEmail(newEmail).isPresent() && !userRepository.findByEmail(newEmail).get().getIdUser().equals(idUser);
+        boolean emailTaken = userRepository.findByEmail(newEmail).isPresent()
+                && !userRepository.findByEmail(newEmail).get().getIdUser().equals(idUser);
         if (emailTaken) {
             throw new IllegalArgumentException("Email is already in use");
         }

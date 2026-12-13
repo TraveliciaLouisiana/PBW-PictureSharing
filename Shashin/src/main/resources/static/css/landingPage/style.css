@@ -1,11 +1,29 @@
+@font-face {
+  font-family: "Katsumi";
+  src: url("/fonts/Katsumi/TTF/KATSUMI.ttf") format("truetype");
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/DMsans/static/DMSans-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/DMsans/static/DMSans-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+}
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
   text-decoration: none;
   border: none;
-  font-family: "Quicksand", sans-serif;
+  font-family: "DM Sans", sans-serif;
 }
+
 body {
   background-color: #faf7f2;
 }
@@ -27,20 +45,10 @@ body {
   position: sticky;
   z-index: 50;
   border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-  .menu {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    a {
-      text-decoration: none;
-      font-size: 1.5rem;
-      font-weight: 600;
-      color: #272321;
-    }
-  }
   .brand {
     font-size: 2rem;
     font-weight: 600;
+    font-family: "Katsumi", sans-serif;
   }
 }
 
@@ -105,6 +113,7 @@ body {
     background-color: #9e2a2b;
     width: 800px;
     height: 80px;
+    margin-top: 0.5rem;
     i {
       width: 40px;
       height: 40px;
@@ -122,19 +131,80 @@ body {
       font-size: 1.3rem;
     }
   }
+  .carousel-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    width: min(1000px, 100%);
+    height: 300px;
+    overflow: hidden;
+  }
+  .carousel-item {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    align-items: center;
+    gap: 0.5rem;
+    top: 50%;
+    left: 50%;
+    opacity: 0.75;
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s ease;
+    background-color: white;
+    padding: 0.6rem 0.6rem 1rem 0.6rem;
+    transform: translate(-50%, -50%) scale(0.7);
+    border-radius: 1rem;
+    img {
+      display: block;
+      width: 300px;
+      height: 300px;
+      border-radius: 0.6rem;
+      aspect-ratio: 1/1;
+      object-fit: cover;
+    }
+    p {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+  }
+  .carousel-item.active {
+    z-index: 3;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  .carousel-item.prev {
+    z-index: 2;
+    opacity: 0.75;
+    transform: translate(calc(-50% - 250px), -50%) scale(0.8);
+  }
+  .carousel-item.next {
+    z-index: 2;
+    opacity: 0.75;
+    transform: translate(calc(-50% + 250px), -50%) scale(0.8);
+  }
   #CTA_SignUp {
-    margin-top: 1.2rem;
+    margin-bottom: 1rem;
     background-color: #540b0e;
     font-size: 1.6rem;
     font-weight: 600;
     border-radius: 1.8rem;
     padding-inline: 1rem;
     padding-block: 0.8rem;
-    color: white;
     transition: all 0.25s ease-out;
+    a {
+      text-decoration: none;
+      color: white;
+    }
   }
   #CTA_SignUp:hover {
     background-color: #a34a3a;
+  }
+}
+@keyframes scroll-left {
+  to {
+    transform: translateX(-50%);
   }
 }
 #feature {
@@ -169,8 +239,20 @@ body {
       background-color: #ffffff;
       display: flex;
       flex-direction: column;
+      .img_card {
+        padding: 0.5rem;
+      }
+      .img_card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        aspect-ratio: 1/1;
+      }
       .card_capt {
         background-color: #ffffff;
+        h3 {
+          font-size: 1.3rem;
+        }
       }
     }
   }
@@ -180,6 +262,8 @@ footer {
   width: 100%;
   height: 100%;
   padding: 2rem;
+  display: flex;
+  align-items: center;
   h2 {
     font-size: 4rem;
   }
@@ -188,5 +272,72 @@ footer {
     display: flex;
     flex-direction: column;
     gap: 1rem;
+    border-right: 1px solid #a34a3a;
+  }
+  .detail_footer {
+    display: flex;
+    flex-direction: column;
+  }
+  .right_section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    div {
+      padding: 1.5rem;
+    }
+    .left_tagline {
+      h4 {
+        font-weight: 600;
+        font-size: 2rem;
+        font-family: "Katsumi", sans-serif;
+      }
+      p {
+        font-size: 1.5rem;
+        font-weight: 500;
+      }
+    }
+    .stayTouch {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      span {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #a34a3a;
+      }
+      p {
+        font-size: 1rem;
+        font-weight: 600;
+        letter-spacing: 2px;
+      }
+      .social {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        a {
+          text-decoration: none;
+          font-size: 2.5rem;
+          color: #9e2a2b;
+          border: 1px solid #a34a3a;
+          border-radius: 1rem;
+        }
+      }
+    }
+  }
+  .rights {
+    padding: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    i {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #9e2a2b;
+    }
+    p {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #9e2a2b;
+    }
   }
 }
