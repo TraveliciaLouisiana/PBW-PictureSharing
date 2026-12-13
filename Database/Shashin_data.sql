@@ -1,15 +1,6 @@
--- Shashin local demo reset.
--- This script deletes existing data and recreates the selected tables.
--- Select the intended local database before executing the entire script.
-
 BEGIN;
 SET LOCAL search_path = public;
 
--- Remove the old log table if it exists from an earlier database version.
--- The log_laporan feature is not recreated or used anymore.
-DROP TABLE IF EXISTS public.log_laporan;
-
--- Drop dependent tables before their parent tables.
 DROP TABLE IF EXISTS public.collection_gambar;
 DROP TABLE IF EXISTS public.tag_mapping;
 DROP TABLE IF EXISTS public.laporan;
@@ -125,16 +116,12 @@ CREATE TABLE public.tag_mapping (
         REFERENCES public.tag(id_tag) ON DELETE CASCADE
 );
 
--- Unique username regardless of uppercase/lowercase and surrounding spaces.
 CREATE UNIQUE INDEX users_username_unik
     ON public.users (lower(btrim(username)));
 
 CREATE UNIQUE INDEX tag_nama_unik
     ON public.tag (lower(btrim(nama_tag)));
 
--- Admin account:
--- Username: johndoe
--- Password: john
 INSERT INTO public.users (username, email, password_hash)
 VALUES (
     'johndoe',
@@ -147,8 +134,6 @@ SELECT id_user
 FROM public.users
 WHERE username = 'johndoe';
 
--- Regular user accounts:
--- Each user's password is the same as their username.
 INSERT INTO public.users (username, email, password_hash)
 SELECT nama,
        nama || '@gmail.com',
@@ -183,8 +168,6 @@ WHERE username <> 'johndoe';
 
 COMMIT;
 
--- Verify account totals. Image and tag totals are zero because this
--- script creates demo accounts only; it does not create local image files.
 SELECT
     (SELECT count(*) FROM public.users) AS akun,
     (SELECT count(*) FROM public.pengguna) AS pengguna,
