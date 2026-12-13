@@ -13,15 +13,21 @@
 
 <body>
     <main>
+        <!-- header collection -->
         <header>
+            <!-- back to profile button -->
             <a th:href="@{/profile}">Back to profile</a>
+            <!-- collection name -->
             <h1 th:text="${collection.nama_list}">Collection name</h1>
+            <!-- username  -->
             <p th:text="|@${username}|" class="username">@username</p>
+            <!-- description -->
             <p th:if="${!#strings.isEmpty(collection.deskripsi_list)}" th:text="${collection.deskripsi_list}">Collection
                 description</p>
+            <!-- collection photo counter -->
             <p th:text="|${collection.photo_count} elements|">0 elements</p>
-
         </header>
+        <!-- collection image container -->
         <section>
             <article class="photo-card" th:each="photo : ${photos}">
                 <img th:src="@{/uploads/{filename}(filename=${photo.url})}" th:alt="${photo.title}" loading="lazy">
@@ -29,6 +35,7 @@
                     <button type="button" class="menu-button" aria-label="Photo options"><i
                             class="fa-solid fa-ellipsis"></i></button>
                     <div class="dropdown-menu">
+                        <!-- delete or remove photo dropdown -->
                         <form method="post"
                             th:action="@{/api/collections/{idList}/photos/{pictureId}/remove(idList=${collection.id_list},pictureId=${photo.idGambar})}"
                             onsubmit="return confirm('Remove this photo from the collection?')">

@@ -12,28 +12,40 @@
 </head>
 
 <body>
+    <!-- container content -->
     <div class="container">
+        <!-- sidebar -->
         <aside>
+            <!-- sidebar top section -->
             <div class="top-section">
+                <!-- logo sidebar -->
                 <span class="sidebarTitle">Shashin</span>
+                <!-- home menu -->
                 <a th:href="@{/explore}" class="menuTab"><i class="fa-regular fa-house"></i>Home</a></i>
+                <!-- upload menu -->
                 <button type="button" id="openUpload" class="menuTab">
                     <i class="fa-regular fa-square-plus"></i>Upload
                 </button>
+                <!-- collections menu -->
                 <a th:href="@{/profile}" class="menuTab"><i class="fa-regular fa-bookmark"></i>Collections</a>
             </div>
+            <!-- bottom section sidebar -->
             <div class="bottom-section">
+                <!-- log out button -->
                 <form th:action="@{/logout}" method="post">
                     <button type="submit">Log Out</button>
                 </form>
             </div>
         </aside>
+        <!-- main content -->
         <main>
+            <!-- search bar dan tag filter -->
             <div class="search-section">
                 <div class="searchNavigation">
                     <input type="text" id="search" placeholder="search image" th:value="${query}">
                     <a th:href="@{/profile}" class="profile"><i class="fa-regular fa-circle-user"></i></a>
                 </div>
+                <!-- tag filter -->
                 <div class="quick-filter">
                     <button type="button" data-tag-id=""
                         th:classappend="${selectedTagId == null} ? 'active' : ''">All</button>
@@ -44,6 +56,7 @@
                     </button>
                 </div>
             </div>
+            <!-- photo container -->
             <section>
                 <img class="explore-photo" th:each="photo : ${photos}" th:src="${photo.image_url}"
                     th:attr="data-photo-id=${photo.id_gambar}" th:alt="${photo.judul}" th:title="${photo.judul}"
@@ -52,7 +65,9 @@
             </section>
         </main>
     </div>
+    <!-- upload form modal -->
     <div class="upload-overlay" th:attr="data-open=${openUploadForm}">
+        <!-- form modal -->
         <form method="post" th:object="${postPhoto}" th:action="@{/explore}" enctype="multipart/form-data"
             id="formUpload">
             <header>
@@ -64,32 +79,42 @@
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </header>
+            <!-- right section form -->
             <div class="form-section">
+                <!-- preview image -->
                 <div class="photo-preview">
+                    <!-- placeholder -->
                     <div class="placeholder">
                         <i class="fa-regular fa-image"></i>
                         <p>upload your image</p>
                         <span>JPG, PNG, WebP, GIF up to 20 MB</span>
                     </div>
+                    <!-- preview container -->
                     <div class="preview-container">
                         <img src="" id="mainPreview">
                         <button type="button" id="deletePreview"><i class="fa-regular fa-trash-can"></i></button>
                     </div>
+                    <!-- input for upload image -->
                     <input type="file" id="fileUpload" class="file-uploader" accept="image/*" name="file">
                     <p class="errors" th:if="${#fields.hasErrors('file')}" th:errors="*{file}"></p>
                 </div>
+                <!-- form input data -->
                 <div class="form-input">
+                    <!-- title image -->
                     <label for="title">Title</label>
                     <input type="text" name="title" id="title">
                     <p class="errors" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></p>
+                    <!-- description image -->
                     <label for="description">Description</label>
                     <input type="text" name="description" id="description">
+                    <!-- tag picker container -->
                     <div class="tag-picker">
                         <label for="tagIds">Tags</label>
                         <div class="selectedTag">
                             <span class="tag-placeholder">select one or more tags</span>
                             <i class="fa-solid fa-chevron-down"></i>
                         </div>
+                        <!-- option tag -->
                         <div class="option-container">
                             <label class="option" th:each="tag : ${tags}">
                                 <input type="checkbox" th:field="*{tagIds}" th:value="${tag.idTag}">
@@ -98,6 +123,7 @@
                         </div>
 
                     </div>
+                    <!-- button submit and cancel -->
                     <div class="buttonForm">
                         <button type="submit">Upload</button>
                         <button type="button">Cancel</button>
@@ -106,18 +132,27 @@
             </div>
         </form>
     </div>
+    <!-- picture detail overlay -->
     <div class="picture-overlay">
         <div class="pictureDetail">
+            <!-- back button close overlay -->
             <button id="backButton"><i class="fa-solid fa-chevron-left"></i></button>
+            <!-- img -->
             <img src="" alt="" id="detailImg">
+            <!-- title, desc and tag container -->
             <div class="caption_section">
+                <!-- report button -->
                 <button class="report"><i class="fa-regular fa-flag"></i></button>
+                <!-- report overlay -->
                 <div class="report-overlay" style="display: none; top: 3.5rem; right: 0; z-index: 10001;">
                     <span class="titleReportForm">Report Category</span>
                     <form th:action="@{/report}" method="post" id="reportForm">
+                        <!-- input for id gambar and description of the report -->
                         <input type="hidden" name="idGambar" id="reportPictureId">
                         <input type="hidden" name="description" id="reportDescription">
+                        <!-- fieldseet report -->
                         <fieldset>
+                            <!-- report option -->
                             <label class="report-option">
                                 <span class="report-option-text">
                                     <span class="report-option-title">Inaccurate caption</span>
@@ -126,6 +161,7 @@
                                 <input type="radio" name="category" value="Inaccurate caption"
                                     data-description="Miscredited, incorrect tags" required>
                             </label>
+                            <!-- report option -->
                             <label class="report-option">
                                 <span class="report-option-text">
                                     <span class="report-option-title">Offensive</span>
@@ -134,6 +170,7 @@
                                 <input type="radio" name="category" value="Offensive"
                                     data-description="Harassment, bullying">
                             </label>
+                            <!-- report option -->
                             <label class="report-option">
                                 <span class="report-option-text">
                                     <span class="report-option-title">Spam</span>
@@ -142,6 +179,7 @@
                                 <input type="radio" name="category" value="Spam"
                                     data-description="Low quality or spam content">
                             </label>
+                            <!-- report option -->
                             <label class="report-option">
                                 <span class="report-option-text">
                                     <span class="report-option-title">Nudity</span>
@@ -149,6 +187,7 @@
                                 </span>
                                 <input type="radio" name="category" value="Nudity" data-description="Explicit content">
                             </label>
+                            <!-- report option -->
                             <label class="report-option">
                                 <span class="report-option-text">
                                     <span class="report-option-title">Illegal</span>
@@ -158,18 +197,26 @@
                                     data-description="Animal welfare, child abuse, hateful content">
                             </label>
                         </fieldset>
+                        <!-- button submit report -->
                         <button type="submit" id="submitReport">Submit report</button>
                     </form>
                 </div>
+                <!-- image title -->
                 <h3 id="detailTitle"></h3>
+                <!-- image desc -->
                 <p id="detailDesc"></p>
+                <!-- save to collection -->
                 <div class="CTADetail">
                     <button id="collectionButton">Collection <i class="fa-solid fa-chevron-down"></i></button>
+                    <!-- collection overlay -->
                     <div class="collection-overlay">
+                        <!-- form collection -->
                         <form class="collectionContent" th:each="collection : ${collections}"
                             th:action="@{/api/collections/{idList}/photos(idList=${collection.id_list})}"
                             th:attr="data-collection-id=${collection.id_list}" method="post">
+                            <!-- input picture id -->
                             <input type="hidden" name="pictureId" class="collection-picture-id">
+                            <!-- submit to collection btn -->
                             <button type="submit" class="collection-option">
                                 <span class="collection-option-info">
                                     <span class="collection-option-name" th:text="${collection.nama_list}"></span>
@@ -181,7 +228,7 @@
                                 </span>
                             </button>
                         </form>
-
+                        <!-- create collection option -->
                         <button type="button" class="collectionContent createFolder">
                             <span class="createFolder-icon"><i class="fa-solid fa-plus"></i></span>
                             <span class="createFolder-text">
@@ -190,30 +237,37 @@
                             </span>
                         </button>
                     </div>
+                    <!-- save indicator -->
                     <button id="saveButton"><i class="fa-regular fa-bookmark"></i> <span>Save</span></button>
                 </div>
+                <!-- user uploader -->
                 <span class="userDetail">
                     <i class="fa-regular fa-circle-user"></i>
                     <span id="user"></span>
                 </span>
+                <!-- tag img -->
                 <div id="tagContainer">
                     <span id="tag"></span>
                 </div>
             </div>
         </div>
     </div>
+    <!-- create collection container form -->
     <div class="createContainer" th:style="${openCreateCollection} ? 'display: flex' : ''">
         <form id="createCollection" method="post" th:action="@{/api/collections/create}">
             <div class="header">
                 <span>New collection</span>
                 <i class="fa-solid fa-xmark" id="closeCreate"></i>
             </div>
+            <!-- input create collection  -->
             <input type="text" placeholder="New Collection" name="collectionTitle">
             <p class="errors" th:if="${collectionError}" th:text="${collectionError}"></p>
             <button type="submit">Create collection</button>
         </form>
     </div>
+    <!-- script explore page -->
     <script th:src="@{js/explore/script.js}"></script>
+    <!-- script upload img -->
     <script th:src="@{/js/upload/script.js}"></script>
 </body>
 
