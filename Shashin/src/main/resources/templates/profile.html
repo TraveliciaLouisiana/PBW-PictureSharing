@@ -9,36 +9,43 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
         integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
         crossorigin="anonymous" referrerpolicy="no-referrer">
-    <link rel="stylesheet" th:href="@{/fonts/Katsumi/WOFF/KATSUMI.css}">
     <title>Profile</title>
 </head>
 
 <body>
     <div class="container">
+        <!-- sidebar -->
         <aside class="sidebar">
             <div class="top-section">
                 <span class="sidebarTitle">Shashin</span>
                 <a th:href="@{/explore}" class="menuTab"><i class="fa-regular fa-house"></i>Home</a></i>
-                <a th:href="@{/explore(openUpload=true)}" class="menuTab"><i class="fa-regular fa-square-plus"></i>Upload</a>
+                <a th:href="@{/explore(openUpload=true)}" class="menuTab"><i
+                        class="fa-regular fa-square-plus"></i>Upload</a>
                 <a th:href="@{/profile}" class="menuTab"><i class="fa-regular fa-bookmark"></i>Collections</a>
             </div>
             <div class="bottom-section">
-                <button type="">Log Out</button>
+                <form th:action="@{/logout}" method="post">
+                    <button type="submit">Log Out</button>
+                </form>
             </div>
         </aside>
+        <!-- profile section -->
         <main class="profileSection">
+            <!-- profile data -->
             <div class="profile">
                 <div class="avatar" th:text="${#strings.substring(userInfo.username, 0, 1).toUpperCase()}"></div>
                 <h2 th:text="${userInfo.username}"></h2>
                 <p class="username" th:text="|@${userInfo.username}|"></p>
                 <p class="email" th:text="${userInfo.email}">jose@gmail.com</p>
             </div>
-
+            <!-- edit profile button -->
             <button type="button" class="edit-profile" id="edit-profile">Edit Profile</button>
+            <!-- tabs -->
             <div class="tabs">
                 <a href="#" class="tab active" id="my-photos">My Photo</a>
                 <a href="#" class="tab" id="saved-photos">Collections</a>
             </div>
+            <!-- my photo content -->
             <div class="content" id="my-content">
                 <div class="placeholderPhoto" th:if="${#lists.isEmpty(photos)}">
                     <h2>No photos here</h2>
@@ -64,6 +71,7 @@
                         </div>
                     </div>
                 </section>
+                <!-- pagination my photo -->
                 <form method="get" th:action="@{/profile}" class="toolbar">
                     <input type="hidden" name="size" th:value="${pageSize}">
 
@@ -72,10 +80,10 @@
                             th:if="${hasPrevious}">Previous</button>
                         <span th:text="'Page ' + ${currentPage} + ' of ' + ${totalPages}"></span>
 
-                        <button type="submit" name="page" th:value="${currentPage + 1}"
-                            th:if="${hasNext}">Next</button>
+                        <button type="submit" name="page" th:value="${currentPage + 1}" th:if="${hasNext}">Next</button>
                     </div>
                 </form>
+                <!-- detail picture overlay modal -->
                 <div class="picture-overlay">
                     <div class="pictureDetail">
                         <button id="backButton"><i class="fa-solid fa-chevron-left"></i></button>
@@ -95,7 +103,9 @@
                     </div>
                 </div>
             </div>
+            <!-- collections -->
             <div class="content" id="saved-content" hidden>
+                <!-- collection list -->
                 <section class="MyPhotos collection-list">
                     <a class="photo-card collection-card" th:each="collection : ${collections}"
                         th:href="@{/collection/{idList}(idList=${collection.id_list})}">
@@ -105,6 +115,7 @@
                             <span th:text="|${collection.photo_count} elements|"></span>
                         </p>
                     </a>
+                    <!-- new collection button -->
                     <button type="button" class="new-collection-card" id="openCreateCollection">
                         <div class="collection-cover new-collection-cover">
                             <i class="fa-solid fa-plus"></i>
@@ -112,11 +123,12 @@
                         <h3>New collection</h3>
                     </button>
                 </section>
+                <!-- placeholder collection -->
                 <div class="placeholderPhoto" th:if="${#lists.isEmpty(collections)}">
                     <h2>No saved photos here</h2>
                     <p>Your saved photos will appear here</p>
                 </div>
-
+                <!-- collection img -->
                 <section class="MyPhotos">
                     <div class="photo-card" th:each="photo : ${savedPhotos}">
                         <img th:src="@{/uploads/{filename}(filename=${photo.url})}" th:alt="${photo.title}"
@@ -126,7 +138,7 @@
             </div>
 
         </main>
-
+        <!-- edit profile modal -->
         <div class="edit_profile" id="popup">
             <div class="edit_content">
                 <form class="account_details" method="post" th:action="@{/profile}">
@@ -145,7 +157,7 @@
                 </form>
             </div>
         </div>
-
+        <!-- create collection form -->
         <div class="createContainer" id="profileCreateContainer"
             th:style="${openCreateCollection} ? 'display: flex' : ''">
             <form id="createCollection" method="post" th:action="@{/api/collections/create}">
