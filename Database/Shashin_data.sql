@@ -116,11 +116,6 @@ CREATE TABLE public.tag_mapping (
         REFERENCES public.tag(id_tag) ON DELETE CASCADE
 );
 
-CREATE UNIQUE INDEX users_username_unik
-    ON public.users (lower(btrim(username)));
-
-CREATE UNIQUE INDEX tag_nama_unik
-    ON public.tag (lower(btrim(nama_tag)));
 
 INSERT INTO public.users (username, email, password_hash)
 VALUES (
@@ -129,44 +124,69 @@ VALUES (
     public.crypt('john', public.gen_salt('bf', 10))
 );
 
+-- 1 data akun
 INSERT INTO public.admin (id_user)
 SELECT id_user
 FROM public.users
 WHERE username = 'johndoe';
 
-INSERT INTO public.users (username, email, password_hash)
-SELECT nama,
-       nama || '@gmail.com',
-       public.crypt(nama, public.gen_salt('bf', 10))
-FROM (VALUES
-    ('alicebrown'),
-    ('bellajones'),
-    ('charliewong'),
-    ('dianaputri'),
-    ('elenasmith'),
-    ('felixchen'),
-    ('gracelee'),
-    ('henrytan'),
-    ('isabellalim'),
-    ('jackwilson'),
-    ('karengoh'),
-    ('leomartin'),
-    ('miagarcia'),
-    ('noahdavis'),
-    ('oliviapark'),
-    ('peterclark'),
-    ('quinnhall'),
-    ('rubykimura'),
-    ('samwilson'),
-    ('taylorng')
-) AS akun(nama);
 
-INSERT INTO public.pengguna (id_user)
+INSERT INTO users (username, email, password_hash)
+VALUES 
+('johndoe','johndoe@gmail.com', 
+public.crypt('john', public.gen_salt('bf', 10));
+NSERT INTO users (username, email, password_hash)
+VALUES
+('shashin_admin', 'shashin.admin@gmail.com',
+ crypt('Shashin123!', gen_salt('bf', 10))),
+
+('alice', 'alice.shashin@gmail.com',
+ crypt('Shashin123!', gen_salt('bf', 10))),
+
+('bella', 'bella.shashin@gmail.com',
+ crypt('Shashin123!', gen_salt('bf', 10))),
+
+('charlie', 'charlie.shashin@gmail.com',
+ crypt('Shashin123!', gen_salt('bf', 10))),
+
+('diana', 'diana.shashin@gmail.com',
+ crypt('Shashin123!', gen_salt('bf', 10))),
+
+('elena', 'elena.shashin@gmail.com',
+ crypt('Shashin123!', gen_salt('bf', 10))),
+
+('felix', 'felix.shashin@gmail.com',
+ crypt('Shashin123!', gen_salt('bf', 10))),
+
+('grace', 'grace.shashin@gmail.com',
+ crypt('Shashin123!', gen_salt('bf', 10))),
+
+('henry', 'henry.shashin@gmail.com',
+ crypt('Shashin123!', gen_salt('bf', 10))),
+
+('isabella', 'isabella.shashin@gmail.com',
+ crypt('Shashin123!', gen_salt('bf', 10)));
+
+
+-- 2. DATA ADMIN
+INSERT INTO admin (id_user)
 SELECT id_user
-FROM public.users
-WHERE username <> 'johndoe';
+FROM users
+WHERE username = 'shashin_admin';
 
-COMMIT;
+-- 3. DATA TAG
+INSERT INTO tag (nama_tag)
+VALUES
+('Nature'),
+('Photography'),
+('Landscape'),
+('Food'),
+('Travel'),
+('Animal'),
+('Architecture'),
+('Flowers'),
+('City'),
+('Sunset');
 
 SELECT
     (SELECT count(*) FROM public.users) AS akun,
