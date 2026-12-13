@@ -32,11 +32,17 @@ import jakarta.validation.Valid;
 
 @Controller
 public class UserController {
+    // authentication service
     private final AuthService authService;
+    // user repository services
     private final UserRepository userRepository;
+    // picture services
     private final PictureService pictureService;
+    // tag services
     private final TagService tagService;
+    // collection services
     private final CollectionService collectionService;
+    // report services
     private final ReportService reportService;
 
     public UserController(AuthService authService, UserRepository userRepository, PictureService pictureService,
@@ -49,17 +55,20 @@ public class UserController {
         this.reportService = reportService;
     }
 
+    // get mapping landing page
     @GetMapping("/")
     public String index() {
         return "index";
     }
 
+    // get mapping sign-up form
     @GetMapping("/sign-up")
     public String signUpView(Model model) {
         model.addAttribute("signUpForm", new RegisterRequest());
         return "sign-up";
     }
 
+    // post mapping for sign-up
     @PostMapping("/sign-up")
     public String signUp(@Valid @ModelAttribute("signUpForm") RegisterRequest registerRequest,
             BindingResult bindingResult, Model model) {
@@ -79,6 +88,7 @@ public class UserController {
         }
     }
 
+    // get mapping login form
     @GetMapping("/log-in")
     public String logInView() {
         return "log-in";
@@ -93,6 +103,7 @@ public class UserController {
         model.addAttribute("photos", pictureService.getAllPicture());
     }
 
+    // search by query and filter and retrieve all pics in explore
     @GetMapping("/explore")
     public String explorePage(@RequestParam(required = false, defaultValue = "false") boolean openUpload,
             @RequestParam(required = false) Integer tagId,
@@ -116,12 +127,14 @@ public class UserController {
         return "explore";
     }
 
+    // get detail picture in explore page
     @GetMapping("/explore/photo/{idGambar}")
     @ResponseBody
     public Picture photoDetail(@PathVariable int idGambar) {
         return pictureService.getPictureDetail(idGambar);
     }
 
+    // get detail picture in profile page
     @GetMapping("/profile/photo/{idGambar}")
     @ResponseBody
     public Picture pictureProfileDetail(@PathVariable int idGambar, Authentication authentication) {
@@ -130,13 +143,14 @@ public class UserController {
         return pictureService.getPictureDetailByUserId(user.getIdUser(), idGambar);
     }
 
+    // upload picture from explore
     @PostMapping("/explore")
     public String uploadPost(
             @Valid @ModelAttribute("postPhoto") UploadPhoto uploadPhoto, BindingResult bindingResult,
             Authentication authentication, Model model) {
 
-        if(uploadPhoto.getFile() ==  null || uploadPhoto.getFile().isEmpty()){
-            bindingResult.rejectValue("file","error.postPhoto", "Please select a photo" );
+        if (uploadPhoto.getFile() == null || uploadPhoto.getFile().isEmpty()) {
+            bindingResult.rejectValue("file", "error.postPhoto", "Please select a photo");
         }
         if (bindingResult.hasErrors()) {
             model.addAttribute("openUploadForm", true);
@@ -165,6 +179,7 @@ public class UserController {
         }
     }
 
+    // get mapping profile page
     @GetMapping("/profile")
     public String profilePage(@RequestParam(defaultValue = "1") int page, @RequestParam(defaultValue = "10") int size,
             Model model, Authentication authentication) {
@@ -184,6 +199,7 @@ public class UserController {
         return "profile";
     }
 
+    // edit data user post mapping
     @PostMapping("/profile")
     public String updateProfile(@RequestParam String username, @RequestParam String email,
             Authentication authentication) {
@@ -194,6 +210,7 @@ public class UserController {
         return "redirect:/profile";
     }
 
+    // getmapping list collection
     @GetMapping("/collection/{idList}")
     public String collectionPage(@PathVariable Integer idList, Model model, Authentication authentication) {
         User user = userRepository.findByUsername(authentication.getName())
@@ -204,6 +221,7 @@ public class UserController {
         return "collections";
     }
 
+    // delete photo in profile
     @PostMapping("/profile/photo/{idGambar}/delete")
     public String deleteProfilePhoto(@PathVariable Integer idGambar, Authentication authentication) {
         User user = userRepository.findByUsername(authentication.getName())
@@ -212,6 +230,7 @@ public class UserController {
         return "redirect:/profile";
     }
 
+    // report picture post mapping
     @PostMapping("/report")
     public String submitReport(@ModelAttribute ReportRequest reportRequest, Authentication authentication) {
         User user = userRepository.findByUsername(authentication.getName())

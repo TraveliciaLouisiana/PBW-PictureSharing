@@ -9,17 +9,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
         integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
         crossorigin="anonymous" referrerpolicy="no-referrer">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
 </head>
 
 <body>
     <nav id="navbar">
-        <div class="menu">
-            <a href="http://explore">Explore</a>
-            <a href="http://explore">Feature</a>
-        </div>
         <span class="brand">SHASHIN</span>
         <div class="CTA">
             <button type="button" class="log-in"><a href="log-in">Log in</a></button>
@@ -28,52 +21,71 @@
     </nav>
     <main id="hero">
         <h1>Explore your Creativity</h1>
+        <div class="carousel-container">
+            <div class="carousel-item">
+                <img src="/images/carousel_1.jpg" alt="portrait woman">
+                <p>Portrait</p>
+            </div>
+            <div class="carousel-item">
+                <img src="/images/carousel_2.jpg" alt="Architecture">
+                <p>Architecture</p>
+            </div>
+            <div class="carousel-item">
+                <img src="/images/carousel_3.gif" alt="Computer tech">
+                <p>Technology</p>
+            </div>
+            <div class="carousel-item">
+                <img src="/images/carousel_5.jpg" alt="Nature">
+                <p>Nature</p>
+            </div>
+        </div>
         <div class="searchBar">
             <i class="fa-solid fa-magnifying-glass fa-2x"></i>
             <input type="search" placeholder="search picture">
         </div>
         <button id="CTA_SignUp">
-            Join for Free
+            <a th:href="@{/sign-up}">
+                Join for Free
+            </a>
         </button>
     </main>
     <section id="feature">
         <h2>Share your Moment, find inspiration</h2>
         <div class="carousel">
-
             <div class="card">
                 <div class="img_card">
-
+                    <img src="/images/discover.png" alt="">
                 </div>
                 <div class="card_capt">
                     <h3>Discover inspiration</h3>
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eius, perspiciatis?</p>
+                    <p>Explore a variety of images and discover new creative ideas</p>
                 </div>
             </div>
             <div class="card">
                 <div class="img_card">
-
+                    <img src="/images/collection.jpg" alt="">
                 </div>
                 <div class="card_capt">
                     <h3>Create your Collection</h3>
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eius, perspiciatis?</p>
+                    <p>save your favorite images to a personal collection based on your interest </p>
                 </div>
             </div>
             <div class="card">
                 <div class="img_card">
-
+                    <img src="/images/carousel_5.jpg" alt="">
                 </div>
                 <div class="card_capt">
                     <h3>Share your Moment</h3>
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eius, perspiciatis?</p>
+                    <p>Upload your photo and share it with others</p>
                 </div>
             </div>
             <div class="card">
                 <div class="img_card">
-
+                    <img src="/images/tag.png" alt="">
                 </div>
                 <div class="card_capt">
                     <h3>Find your Aesthetic</h3>
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eius, perspiciatis?</p>
+                    <p>find your visual inspiration based on relevant tags</p>
                 </div>
             </div>
         </div>
@@ -86,8 +98,30 @@
                 <button type="button" class="sign-up"><a href="sign-up" id="CTA_footer">Sign up</a></button>
             </div>
         </div>
-
+        <div class="detail_footer">
+            <div class="right_section">
+                <div class="left_tagline">
+                    <h4>Shashin</h4>
+                    <p>a place where art and aesthetics come together</p>
+                </div>
+                <div class="stayTouch">
+                    <span>Stay in touch</span>
+                    <p>Get updates and creative inspiration</p>
+                    <div class="social">
+                        <a href="https://github.com/TraveliciaLouisiana/PBW-PictureSharing"><i
+                                class="fa-brands fa-github"></i></a>
+                        <a href="https://www.instagram.com/"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="rights">
+                <i class="fa-regular fa-copyright"></i>
+                <p>Shashin. All rights reserved.</p>
+            </div>
+        </div>
     </footer>
+    <script src="/js/landingPage/script.js"></script>
 </body>
 
 </html>
