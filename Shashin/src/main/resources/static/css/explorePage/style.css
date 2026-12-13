@@ -364,24 +364,6 @@ header {
       border-radius: 1rem;
       border: 1px solid #e8e1d8;
     }
-    /* #tagIds {
-      width: 100%;
-      height: 40px;
-      padding: 0.5rem;
-      appearance: none;
-      cursor: pointer;
-      background-color: #ffffff;
-      color: #272321;
-      border-radius: 8px;
-    }
-    #tagIds:focus,
-    #tagIds:hover {
-      outline: none;
-      border: 2px solid #9e2a2b;
-    }
-    #tagIds option {
-      background-color: #ffffff;
-    } */
     .buttonForm {
       display: flex;
       flex-direction: row;
@@ -503,7 +485,8 @@ header {
     left: 1.5rem;
     top: 1rem;
     border: none;
-    background-color: #f2e3e1;
+    background-color: #9e2a2b;
+    color: white;
     font-weight: 600;
     font-size: 1rem;
     border-radius: 100%;
@@ -557,6 +540,13 @@ header {
       font-size: 0.8rem;
       font-weight: 500;
       color: #77716c;
+    }
+    #submitReport {
+      color: white;
+      padding: 0.4rem 1rem;
+      background-color: #9e2a2b;
+      border-radius: 1rem;
+      border: none;
     }
   }
 }
@@ -759,18 +749,31 @@ header {
       font-size: 1.5rem;
       font-weight: 600;
     }
+    #tag {
+      color: white;
+      background-color: #9e2a2b;
+      width: min-content;
+      padding: 0.4rem 0.8rem;
+      border-radius: 1rem;
+    }
   }
   .userDetail {
     width: 100%;
     display: flex;
     align-items: center;
+    background-color: #77716c;
     gap: 0.6rem;
+    width: min-content;
+    border-radius: 1rem;
+    padding: 0.4rem 0.8rem;
     i {
       font-size: 1rem;
+      color: white;
     }
     #user {
-      font-size: 1.2rem;
+      font-size: 1rem;
       font-weight: 600;
+      color: white;
     }
   }
 }
